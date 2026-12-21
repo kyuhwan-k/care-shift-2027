@@ -1007,7 +1007,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
               <span>명령서 PDF</span>
             </button>
-            <button id="btn-ot-html" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+            <button id="btn-ot-html" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
               <i data-lucide="printer" class="w-3.5 h-3.5"></i>
               <span>인쇄용 파일</span>
             </button>
@@ -1187,11 +1187,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <form id="gate-login-form" class="space-y-3.5">
         <div>
           <label for="gate-login-id" class="block text-xs font-semibold text-slate-700 mb-1">아이디</label>
-          <input id="gate-login-id" type="text" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="gate-login-id" type="text" tabindex="1" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
           <label for="gate-login-pw" class="block text-xs font-semibold text-slate-700 mb-1">비밀번호</label>
-          <input id="gate-login-pw" type="password" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="gate-login-pw" type="password" tabindex="2" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <p id="gate-login-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
         <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-2.5 rounded-xl shadow-xs transition-colors">
@@ -1248,11 +1248,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <form id="admin-login-form" class="space-y-3">
         <div>
           <label for="admin-id-input" class="block text-xs font-semibold text-slate-700 mb-1">아이디</label>
-          <input id="admin-id-input" type="text" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="admin-id-input" type="text" tabindex="1" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
           <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700 mb-1">비밀번호</label>
-          <input id="admin-pin-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="admin-pin-input" type="password" tabindex="2" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <p id="admin-pin-error" class="hidden text-[11px] text-red-600 font-medium mt-1">아이디 또는 비밀번호가 일치하지 않습니다.</p>
         </div>
         <div class="flex justify-end gap-2">
@@ -1397,7 +1397,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
 
         <button id="btn-download-band" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-green-600 text-white hover:bg-green-700 transition-colors text-left shadow-xs">
           <div>
-            <div class="text-sm font-bold">밴드 게시용 출력 (3층·2층 통합 · 말일까지)</div>
+            <div class="text-sm font-bold">밴드 게시용 출력 (3층·2층·선임 통합 · 말일까지)</div>
             <div class="text-[11px] text-green-50 mt-0.5">월간 합계·검증표 제외, 3층+2층 전체 직원의 1일~31일 근무만 깔끔하게 이미지로 생성합니다.</div>
           </div>
           <i data-lucide="megaphone" class="w-5 h-5 shrink-0"></i>
@@ -1697,6 +1697,67 @@ service cloud.firestore {
         { id: 18, floor: '2층', name: '정주휘' }
       ];
       const VIEWER_ROSTER = ['이윤수', '정신자', '조태욱', '임현실', '정은주', '김정헌', '배미영', '박두희'];
+      const SENIOR_ROSTER = [
+        { id: 19, floor: '3층', name: '김현문', isSenior: true, title: '3층 선임' },
+        { id: 20, floor: '2층', name: '이천운', isSenior: true, title: '2층 선임' }
+      ];
+      const PARTNER_TRIGGER_CODES = new Set(['연차', '대휴', '교육', '출장', '휴']);
+
+      function isSeniorStaff(s) {
+        return Boolean(s && (s.isSenior || Number(s.id) >= 19));
+      }
+
+      function buildSeniorDefaultShifts(m) {
+        const days = INITIAL_DATA_2027[String(m)]?.days || [];
+        return days.map(d => (d.dow === '토' || d.dow === '일') ? '휴' : 'D');
+      }
+
+      function ensureSeniorStaffInMonth(m, staffArr) {
+        const list = Array.isArray(staffArr) ? staffArr.slice() : [];
+        SENIOR_ROSTER.forEach(sr => {
+          const existing = list.find(x => Number(x.id) === sr.id);
+          if (existing) {
+            existing.isSenior = true;
+            existing.floor = sr.floor;
+          } else {
+            list.push({
+              id: sr.id,
+              floor: sr.floor,
+              name: sr.name,
+              isSenior: true,
+              shifts: buildSeniorDefaultShifts(m)
+            });
+          }
+        });
+        return list;
+      }
+
+      function getShiftGroupPartners(staffId) {
+        const id = Number(staffId);
+        if (!id || id < 1 || id > 18) return [];
+        const groupStart = Math.floor((id - 1) / 3) * 3 + 1;
+        const partnerIds = [groupStart, groupStart + 1, groupStart + 2].filter(pid => pid !== id);
+        return curM().staff.filter(s => !isSeniorStaff(s) && partnerIds.includes(Number(s.id)));
+      }
+
+      function applyPartnerAutoExtension(staffId, day, newCode) {
+        if (!PARTNER_TRIGGER_CODES.has(newCode)) return [];
+        const partners = getShiftGroupPartners(staffId);
+        const changes = [];
+        const dayIdx = day - 1;
+        for (const p of partners) {
+          const curCode = p.shifts[dayIdx];
+          let nextCode = null;
+          if (curCode === 'D') nextCode = 'D3';
+          else if (curCode === 'N') nextCode = 'N3';
+          else if (curCode === 'E') nextCode = 'D3';
+          if (nextCode) {
+            p.shifts[dayIdx] = nextCode;
+            changes.push({ staffId: p.id, name: p.name, prevCode: curCode, newCode: nextCode });
+          }
+        }
+        return changes;
+      }
 
       function createDefaultAccounts(adminPw, superPw) {
         const list = [
@@ -1839,7 +1900,8 @@ service cloud.firestore {
 
       function cloneInitialStaffForMonth(m) {
         const md = INITIAL_DATA_2027[String(m)];
-        return md.staff.map(s => ({ id: s.id, floor: s.floor, name: s.name, shifts: s.shifts.slice() }));
+        const base = md.staff.map(s => ({ id: s.id, floor: s.floor, name: s.name, shifts: s.shifts.slice() }));
+        return ensureSeniorStaffInMonth(m, base);
       }
 
       function createDefaultMonthState(m) {
@@ -1890,9 +1952,9 @@ service cloud.firestore {
                 const k = String(m);
                 const pm = parsed.months[k];
                 const expectedDays = INITIAL_DATA_2027[k].days.length;
-                if (pm && Array.isArray(pm.staff) && pm.staff.length === 18 && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
+                if (pm && Array.isArray(pm.staff) && (pm.staff.length === 18 || pm.staff.length === 20) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
                   months[k] = {
-                    staff: pm.staff,
+                    staff: ensureSeniorStaffInMonth(m, pm.staff),
                     requests: Array.isArray(pm.requests) ? pm.requests : [],
                     otNotes: pm.otNotes && typeof pm.otNotes === 'object' ? pm.otNotes : {},
                     events: Array.isArray(pm.events) ? pm.events : cloneInitialEventsForMonth(m),
@@ -2129,14 +2191,16 @@ service cloud.firestore {
           warnings.push('1/4~1/9 해외문화탐방 기간 내 연차 제한 구간');
         }
 
-        // Floor daily staffing check
-        const floorStaff = curM().staff.filter(x => x.floor === s.floor);
+        // Floor daily staffing check (rotating staff only; exclude senior admins)
         let workCount = 0;
-        for (const fs of floorStaff) {
-          const code = fs.id === staffId ? newCode : fs.shifts[day - 1];
-          if (WORK_CODES.has(code)) workCount++;
+        if (!isSeniorStaff(s)) {
+          const floorStaff = curM().staff.filter(x => !isSeniorStaff(x) && x.floor === s.floor);
+          for (const fs of floorStaff) {
+            const code = fs.id === staffId ? newCode : fs.shifts[day - 1];
+            if (WORK_CODES.has(code)) workCount++;
+          }
+          if (workCount < 4) warnings.push(`${s.floor} ${curMonth()}/${day} 근무 인원이 ${workCount}명으로 최소 인원(4명) 미만`);
         }
-        if (workCount < 4) warnings.push(`${s.floor} ${curMonth()}/${day} 근무 인원이 ${workCount}명으로 최소 인원(4명) 미만`);
 
         return {
           ok: warnings.length === 0,
@@ -2152,9 +2216,11 @@ service cloud.firestore {
         for (const s of curM().staff) {
           const v = analyzeStaffViolations(s.shifts, s.id);
           map.set(s.id, v);
-          if (v.streakDays.size > 0) streakCount++;
-          if (v.reverseDays.size > 0) reverseCount++;
-          if (v.otOverWeeks > 0) otOverCount++;
+          if (!isSeniorStaff(s)) {
+            if (v.streakDays.size > 0) streakCount++;
+            if (v.reverseDays.size > 0) reverseCount++;
+            if (v.otOverWeeks > 0) otOverCount++;
+          }
         }
         return { streakCount, reverseCount, otOverCount, map };
       }
@@ -2315,6 +2381,8 @@ service cloud.firestore {
           resetPill.textContent = String(pendingResetCnt);
           resetPill.classList.toggle('hidden', !isSuperAdmin() || pendingResetCnt === 0);
         }
+        const btnOtHtml = document.getElementById('btn-ot-html');
+        if (btnOtHtml) btnOtHtml.classList.toggle('hidden', !isSuperAdmin());
 
         // Enforce floor selection by role
         const scopedFloor = getManagerScopedFloor();
@@ -2519,6 +2587,7 @@ service cloud.firestore {
         };
 
         for (const s of curM().staff) {
+          if (isSeniorStaff(s)) continue;
           const st = computeStaffStats(s.shifts);
           const acc = sumAcc[s.floor];
           acc.d += st.d; acc.e += st.e; acc.n += st.n; acc.d3 += st.d3; acc.e3 += st.e3; acc.n3 += st.n3;
@@ -2529,7 +2598,63 @@ service cloud.firestore {
           acc.hours += st.hours;
         }
 
-        visibleStaff.forEach((s, idx) => {
+        const rotatingVisible = visibleStaff.filter(s => !isSeniorStaff(s));
+        const seniorVisible = visibleStaff.filter(s => isSeniorStaff(s));
+
+        const renderStaffRowHtml = (s, isDiv) => {
+          const st = computeStaffStats(s.shifts);
+          const v = vSummary.map.get(s.id) || { streakDays: new Set(), reverseDays: new Set() };
+          const isMe = state.role === 'staff' && state.selectedStaffId !== null && s.id === state.selectedStaffId;
+          const senior = isSeniorStaff(s);
+          const floorBg = senior ? 'bg-amber-50' : (s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]');
+          const floorText = senior ? `${s.floor} 선임` : s.floor;
+
+          let row = `<tr class="${isMe ? 'row-highlight' : ''} ${isDiv ? 'floor-divider' : ''}">
+            <td class="sticky-col-1 ${isMe ? 'bg-blue-100' : floorBg} text-slate-600 font-medium py-1.5">${senior ? '선임' : s.id}</td>
+            <td class="sticky-col-2 ${isMe ? 'bg-blue-100' : floorBg} text-slate-800 font-bold py-1.5 whitespace-nowrap">${floorText}</td>
+            <td class="sticky-col-3 ${isMe ? 'bg-blue-100 text-blue-950 font-bold' : floorBg + ' text-slate-900 font-medium'} py-1.5">${s.name}</td>`;
+
+          for (let d = 1; d <= curNdays(); d++) {
+            const code = s.shifts[d - 1];
+            const cellEvents = getEventsForCell(s.id, d);
+            const isTrip = cellEvents.length > 0;
+            const isViol = !senior && (v.streakDays.has(d) || v.reverseDays.has(d));
+            const hasPending = pendingSet.has(`${s.id}-${d}`);
+            const evLabel = isTrip ? ` [행사: ${cellEvents.map(e => e.title).join(', ')}]` : '';
+            const titleText = `${floorText} ${s.name} · ${curMonth()}/${d}(${curDays()[d-1].dow}) · ${code}${evLabel}${isViol ? ' [규칙 위반]' : ''}`;
+
+            row += `<td data-cell-staff="${s.id}" data-cell-day="${d}" title="${titleText}" class="shift-cell py-1.5 ${codeClass(code)} ${isTrip ? 'cell-trip' : ''} ${isViol ? 'cell-violation' : ''}">
+              ${displayCode(code)}${hasPending ? '<span class="pending-dot" title="승인 대기"></span>' : ''}
+            </td>`;
+          }
+
+          row += `
+            <td class="bg-white text-slate-700">${st.d}</td>
+            <td class="bg-white text-slate-700">${st.e}</td>
+            <td class="bg-white text-slate-700">${st.n}</td>
+            <td class="bg-white text-slate-700">${st.d3}</td>
+            <td class="bg-white text-slate-700">${st.e3}</td>
+            <td class="bg-white text-slate-700">${st.n3}</td>
+            <td class="bg-white text-sky-700">${st.edu}</td>
+            <td class="bg-white text-emerald-700">${st.biz}</td>
+            <td class="bg-white text-purple-700">${st.altOff}</td>
+            <td class="bg-white text-slate-700">${st.leave}</td>
+            <td class="bg-white text-slate-700">${st.off}</td>
+            <td class="bg-slate-50 font-bold text-slate-900">${st.work}</td>
+            <td class="bg-blue-50/70 font-bold text-blue-900">${st.holWork}</td>
+            <td class="bg-slate-50 font-bold text-slate-900">${st.ot.toFixed(1)}</td>
+            <td class="bg-slate-50 font-bold text-slate-900">${st.night.toFixed(1)}</td>
+            <td class="bg-blue-50 font-bold text-blue-900">${st.otTotal.toFixed(1)}</td>
+            <td class="bg-slate-50 font-bold text-blue-950">${st.hours.toLocaleString()}</td>
+          </tr>`;
+          return row;
+        };
+
+        rotatingVisible.forEach((s) => {
+          const isDivider = state.floorFilter === 'ALL' && s.id === 9;
+          bodyHtml += renderStaffRowHtml(s, isDivider);
+        });
+        if (false) visibleStaff.forEach((s, idx) => {
           const st = computeStaffStats(s.shifts);
           const v = vSummary.map.get(s.id);
           const isMe = state.role === 'staff' && state.selectedStaffId !== null && s.id === state.selectedStaffId;
@@ -2592,8 +2717,9 @@ service cloud.firestore {
           subtotalRows.push({ label: '전체 합계', data: t, cls: 'bg-blue-900/10 font-bold text-blue-950' });
         }
 
-        for (const sr of subtotalRows) {
-          bodyHtml += `<tr class="${sr.cls}">
+        subtotalRows.forEach((sr, idx) => {
+          const isSeniorSep = seniorVisible.length > 0 && idx === subtotalRows.length - 1;
+          bodyHtml += `<tr class="${sr.cls} ${isSeniorSep ? 'floor-divider' : ''}">
             <td colspan="${curNdays() + 3}" class="text-right pr-3 py-1.5">${sr.label}</td>
             <td>${sr.data.d}</td>
             <td>${sr.data.e}</td>
@@ -2613,6 +2739,12 @@ service cloud.firestore {
             <td>${sr.data.otTotal.toFixed(1)}</td>
             <td>${Math.round(sr.data.hours).toLocaleString()}</td>
           </tr>`;
+        });
+
+        if (seniorVisible.length > 0) {
+          seniorVisible.forEach((s) => {
+            bodyHtml += renderStaffRowHtml(s, false);
+          });
         }
 
         tbody.innerHTML = bodyHtml;
@@ -2672,7 +2804,7 @@ service cloud.firestore {
 
         let html = '';
         for (const fl of floors) {
-          const flStaff = curM().staff.filter(s => s.floor === fl);
+          const flStaff = curM().staff.filter(s => !isSeniorStaff(s) && s.floor === fl);
           rowsSpec.forEach((spec, idx) => {
             const isLast = idx === rowsSpec.length - 1;
             const bg = fl === '3층' ? 'bg-white' : 'bg-blue-50/25';
@@ -3341,6 +3473,21 @@ service cloud.firestore {
         return { ok: true, acc };
       }
 
+      const bindIdToPwTab = (idElId, pwElId) => {
+        const idEl = document.getElementById(idElId);
+        const pwEl = document.getElementById(pwElId);
+        if (idEl && pwEl) {
+          idEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab' && !e.shiftKey) {
+              e.preventDefault();
+              pwEl.focus();
+            }
+          });
+        }
+      };
+      bindIdToPwTab('gate-login-id', 'gate-login-pw');
+      bindIdToPwTab('admin-id-input', 'admin-pin-input');
+
       document.getElementById('gate-login-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const errEl = document.getElementById('gate-login-error');
@@ -3913,6 +4060,7 @@ service cloud.firestore {
   .bg-slate-100 { background: #f1f5f9; }
   .bg-slate-50, .bg-\[\#f8fafc\] { background: #f8fafc; }
   .bg-\[\#eff6ff\], .bg-blue-50 { background: #eff6ff; }
+  .bg-amber-50 { background: #fffbeb; }
   .bg-\[\#fee2e2\] { background: #fee2e2; color: #dc2626; }
   .bg-\[\#dbeafe\] { background: #dbeafe; color: #1d4ed8; }
   .cell-trip { background: #fef9c3 !important; }
@@ -3966,6 +4114,7 @@ ${verifyHtml}
         else if (cls.includes('bg-blue-900/10')) { bg = '#e0e7ff'; color = '#1e3a8a'; bold = true; }
         else if (cls.includes('bg-slate-100')) { bg = '#f1f5f9'; }
         else if (cls.includes('bg-[#eff6ff]') || cls.includes('bg-blue-50')) { bg = '#eff6ff'; }
+        else if (cls.includes('bg-amber-50')) { bg = '#fffbeb'; }
         else if (cls.includes('bg-[#f8fafc]') || cls.includes('bg-slate-50')) { bg = '#f8fafc'; }
 
         if (cls.includes('cell-off')) { bg = '#e5e7eb'; color = '#374151'; bold = false; }
@@ -4105,7 +4254,7 @@ ${verifyHtml}
         const footerH = 22;
 
         // Column widths: 순번, 층, 성명, 31 days, 15 summary cols
-        const mainColW = [34, 40, 58, ...Array(curNdays()).fill(31), 32, 32, 32, 34, 34, 34, 34, 34, 34, 34, 36, 34, 40, 40, 50, 54];
+        const mainColW = [36, 54, 58, ...Array(curNdays()).fill(31), 32, 32, 32, 34, 34, 34, 34, 34, 34, 34, 36, 34, 40, 40, 50, 54];
         const verifyColW = [132, ...Array(curNdays()).fill(31)];
 
         const mainTable = document.getElementById('main-schedule-table');
@@ -4184,7 +4333,7 @@ ${verifyHtml}
       async function captureBandCanvas() {
         const pad = 22;
         const footerH = 26;
-        const colW = [36, 44, 62, ...Array(curNdays()).fill(35)];
+        const colW = [38, 56, 62, ...Array(curNdays()).fill(35)];
 
         // Build clean 3층+2층 table DOM strictly up to 31일
         const tableEl = document.createElement('table');
@@ -4209,13 +4358,18 @@ ${verifyHtml}
         }
         theadHtml += '</tr></thead>';
 
+        const bandRotating = curM().staff.filter(s => !isSeniorStaff(s));
+        const bandSeniors = curM().staff.filter(s => isSeniorStaff(s));
+        const bandOrdered = [...bandRotating, ...bandSeniors];
         let tbodyHtml = '<tbody>';
-        for (const s of curM().staff) {
-          const isDivider = s.id === 9;
-          const floorBg = s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]';
+        bandOrdered.forEach((s, idx) => {
+          const senior = isSeniorStaff(s);
+          const isDivider = (!senior && s.id === 9) || (!senior && idx === bandRotating.length - 1 && bandSeniors.length > 0);
+          const floorBg = senior ? 'bg-amber-50' : (s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]');
+          const floorText = senior ? `${s.floor} 선임` : s.floor;
           tbodyHtml += `<tr class="${isDivider ? 'floor-divider' : ''}">
-            <td class="${floorBg} text-slate-700 font-medium">${s.id}</td>
-            <td class="${floorBg} text-slate-900 font-bold">${s.floor}</td>
+            <td class="${floorBg} text-slate-700 font-medium">${senior ? '선임' : s.id}</td>
+            <td class="${floorBg} text-slate-900 font-bold">${floorText}</td>
             <td class="${floorBg} text-slate-900 font-semibold">${s.name}</td>`;
           for (let d = 1; d <= curNdays(); d++) {
             const code = s.shifts[d - 1];
@@ -4223,7 +4377,7 @@ ${verifyHtml}
             tbodyHtml += `<td class="${codeClass(code)} ${isTrip ? 'cell-trip' : ''}">${displayCode(code)}</td>`;
           }
           tbodyHtml += '</tr>';
-        }
+        });
         tbodyHtml += '</tbody>';
         tableEl.innerHTML = theadHtml + tbodyHtml;
 
@@ -4422,6 +4576,7 @@ ${verifyHtml}
       });
 
       document.getElementById('btn-ot-html').addEventListener('click', () => {
+        if (!isSuperAdmin()) return;
         const staffObj = curM().staff.find(s => s.id === Number(document.getElementById('ot-staff-select').value)) || curM().staff[0];
         const clone = document.getElementById('overtime-order-table').cloneNode(true);
         clone.querySelectorAll('input[data-ot-note]').forEach(inp => {
@@ -4538,10 +4693,16 @@ ${clone.outerHTML}
         const s = curM().staff.find(x => x.id === modalEditCtx.staffId);
         if (s) {
           s.shifts[modalEditCtx.day - 1] = modalEditCtx.selectedCode;
+          const pChanges = applyPartnerAutoExtension(s.id, modalEditCtx.day, modalEditCtx.selectedCode);
           saveState();
           closeAdminEditModal();
           renderAll();
-          showToast(`${s.name} ${curMonth()}/${modalEditCtx.day} 근무가 변경되었습니다.`);
+          if (pChanges.length > 0) {
+            const pText = pChanges.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
+            showToast(`${s.name} ${curMonth()}/${modalEditCtx.day} 변경 완료 · 파트너 자동연장: ${pText}`);
+          } else {
+            showToast(`${s.name} ${curMonth()}/${modalEditCtx.day} 근무가 변경되었습니다.`);
+          }
         }
       });
 
@@ -4700,10 +4861,17 @@ ${clone.outerHTML}
           const s = curM().staff.find(x => x.id === req.staffId);
           if (s) {
             s.shifts[req.day - 1] = req.requestedCode;
+            const pChanges = applyPartnerAutoExtension(s.id, req.day, req.requestedCode);
+            req.partnerChanges = pChanges;
             req.status = 'approved';
             saveState();
             renderAll();
-            showToast(`${s.name} ${curMonth()}/${req.day} 신청을 승인하여 근무표에 반영했습니다.`);
+            if (pChanges.length > 0) {
+              const pText = pChanges.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
+              showToast(`${s.name} ${curMonth()}/${req.day} 승인 완료 · 파트너 자동연장: ${pText}`);
+            } else {
+              showToast(`${s.name} ${curMonth()}/${req.day} 신청을 승인하여 근무표에 반영했습니다.`);
+            }
           }
           return;
         }
@@ -4714,6 +4882,15 @@ ${clone.outerHTML}
           const s = curM().staff.find(x => x.id === req.staffId);
           if (s) {
             s.shifts[req.day - 1] = req.currentCode;
+            if (Array.isArray(req.partnerChanges)) {
+              req.partnerChanges.forEach(pc => {
+                const p = curM().staff.find(x => x.id === pc.staffId);
+                if (p && p.shifts[req.day - 1] === pc.newCode) {
+                  p.shifts[req.day - 1] = pc.prevCode;
+                }
+              });
+              req.partnerChanges = [];
+            }
             req.status = 'pending';
             saveState();
             renderAll();
@@ -4961,9 +5138,9 @@ ${clone.outerHTML}
           const k = String(m);
           const pm = parsed.months[k];
           const expectedDays = INITIAL_DATA_2027[k].days.length;
-          if (pm && Array.isArray(pm.staff) && pm.staff.length === 18 && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
+          if (pm && Array.isArray(pm.staff) && (pm.staff.length === 18 || pm.staff.length === 20) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
             months[k] = {
-              staff: pm.staff.map(s => ({ id: Number(s.id), floor: String(s.floor), name: String(s.name), shifts: s.shifts.slice() })),
+              staff: ensureSeniorStaffInMonth(m, pm.staff.map(s => ({ id: Number(s.id), floor: String(s.floor), name: String(s.name), isSenior: Boolean(s.isSenior || Number(s.id) >= 19), shifts: s.shifts.slice() }))),
               requests: Array.isArray(pm.requests) ? pm.requests : [],
               otNotes: pm.otNotes && typeof pm.otNotes === 'object' ? pm.otNotes : {},
               events: Array.isArray(pm.events) ? pm.events : cloneInitialEventsForMonth(m),
