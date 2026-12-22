@@ -835,15 +835,13 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
             <div class="font-bold text-blue-950 text-[12px] border-b border-slate-200 pb-1">1. 근무 코드 및 시간 기준</div>
             <ul class="space-y-1 text-[11.5px] leading-relaxed">
               <li><strong class="text-slate-900">D (주간)</strong>: 06:00~15:00 · 휴게 1h · 실근무 8h</li>
-              <li><strong class="text-slate-900">E (저녁)</strong>: 12:00~21:00 · 휴게 1h · 실근무 8h</li>
+              <li><strong class="text-slate-900">E (오후)</strong>: 12:00~21:00 · 휴게 1h · 실근무 8h</li>
               <li><strong class="text-slate-900">N (야간)</strong>: 21:00~06:00 · 휴게 1h · 실근무 8h (야간가산 2.3h)</li>
-              <li><strong class="text-teal-700">D2 (주간연장2)</strong>: 06:00~17:00 · 실근무 10h (기본 8h + 연장 2h)</li>
-              <li><strong class="text-slate-700">E2 (저녁연장2)</strong>: 10:00~21:00 · 실근무 10h (기본 8h + 연장 2h)</li>
-              <li><strong class="text-blue-700">N2 (야간연장2)</strong>: 19:00~06:00 · 실근무 10h (연장 2h + 야간 2.3h)</li>
-              <li><strong class="text-blue-800">D3 (주간연장3)</strong>: 06:00~18:00 · 실근무 11h (기본 8h + 연장 3h)</li>
-              <li><strong class="text-slate-800">E3 (저녁연장3)</strong>: 09:00~21:00 · 실근무 11h (기본 8h + 연장 3h)</li>
-              <li><strong class="text-blue-800">N3 (야간연장3)</strong>: 18:00~06:00 · 실근무 11h (연장 3h + 야간 2.3h)</li>
-              <li><strong class="text-orange-700">반차</strong>: D반차(06:00~10:00 근무 · 파트너 E2/N) · E반차(12:00~16:00 근무 · 파트너 D3/N3) · 실근무 4h</li>
+              <li><strong class="text-teal-700">D2/D3 오후 연장</strong>: D2(06:00~17:00 · +2h) · D3(06:00~18:00 · +3h)</li>
+              <li><strong class="text-slate-700">E2/E3 오전 연장</strong>: E2(10:00~21:00 · +2h) · E3(09:00~21:00 · +3h)</li>
+              <li><strong class="text-blue-700">N2/N3 저녁 연장</strong>: N2(19:00~06:00 · +2h) · N3(18:00~06:00 · +3h) · 야간 2.3h</li>
+              <li><strong class="text-orange-700">D반차</strong>: 10:00~15:00 반차 (06:00~10:00 근무 · 4h · 파트너 E2/N)</li>
+              <li><strong class="text-orange-700">E반차</strong>: 16:00~21:00 반차 (12:00~16:00 근무 · 4h · 파트너 D3/N3)</li>
               <li><strong class="text-amber-800">지원조 (선임·신규)</strong>: D 09:00~18:00 · D3 06:00~09:00 연장(3h) · 외 동일</li>
               <li><strong class="text-slate-900">교육·출장</strong>: 소정근로 8h 인정 · <strong class="text-slate-900">대휴·연차·휴</strong>: 휴무(0h)</li>
             </ul>
@@ -930,7 +928,8 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <select id="req-code" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <optgroup label="휴가 · 교육 · 휴무 신청">
                   <option value="연차">연차</option>
-                  <option value="반차">반차 (D: 10~15시 / E: 16~21시)</option>
+                  <option value="D반차">D반차 (10~15시 반차 · 06~10시 근무)</option>
+                  <option value="E반차">E반차 (16~21시 반차 · 12~16시 근무)</option>
                   <option value="대휴">대휴</option>
                   <option value="교육">교육</option>
                   <option value="출장">출장</option>
@@ -1163,6 +1162,20 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       </div>
 
       <div class="grid grid-cols-4 gap-2" id="edit-code-grid"></div>
+
+      <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-700">적용 기간 (출장 등 여러 날 일괄 수정 가능)</span>
+          <span id="edit-range-badge" class="text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5">1일 적용</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <input id="edit-start-day" type="number" min="1" max="31" class="w-20 border border-slate-300 rounded-md px-2 py-1 text-center font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <span class="text-slate-500">일 ~</span>
+          <input id="edit-end-day" type="number" min="1" max="31" class="w-20 border border-slate-300 rounded-md px-2 py-1 text-center font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <span class="text-slate-500">일까지 일괄 적용</span>
+        </div>
+      </div>
+
       <div id="edit-impact-box" class="text-xs rounded-lg p-3 border"></div>
 
       <div class="flex items-center justify-end gap-2 pt-1">
@@ -1215,13 +1228,23 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   </div>
 
   <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 overflow-y-auto">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-sm w-full p-5 space-y-3">
-      <h3 class="text-base font-bold text-slate-900">초기 근무표로 되돌릴까요?</h3>
-      <p id="reset-modal-desc" class="text-xs text-slate-600">현재 선택된 월의 수정된 근무 코드와 연차·근무변경 신청 내역이 2027년 원본 상태로 초기화됩니다.</p>
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
+    <div class="bg-white rounded-xl border-2 border-red-200 shadow-xl max-w-sm w-full p-5 space-y-3.5">
+      <div class="flex items-start gap-2.5">
+        <div class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-red-700">정말 초기화하시겠습니까?</h3>
+          <p id="reset-modal-desc" class="text-xs text-slate-600 mt-1">현재 선택된 월의 수정된 근무 코드와 연차·근무변경 신청 내역이 2027년 원본 상태로 초기화됩니다.</p>
+        </div>
+      </div>
+      <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[11px] text-red-800 leading-relaxed">
+        초기화 실행 시 <strong>현재 월의 모든 수정 사항과 신청 내역이 원본으로 복구</strong>됩니다. (필요 시 <strong>변경 이력</strong>에서 복원할 수 있습니다.)
+      </div>
       <div class="flex justify-end gap-2 pt-1">
         <button id="btn-cancel-reset" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">취소</button>
-        <button id="btn-confirm-reset" type="button" class="px-4 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700">초기화</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700">초기화 실행</button>
       </div>
     </div>
   </div>
@@ -1242,11 +1265,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <form id="gate-login-form" class="space-y-3.5">
         <div>
           <label for="gate-login-id" class="block text-xs font-semibold text-slate-700 mb-1">아이디</label>
-          <input id="gate-login-id" type="text" tabindex="1" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="gate-login-id" type="text" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
           <label for="gate-login-pw" class="block text-xs font-semibold text-slate-700 mb-1">비밀번호</label>
-          <input id="gate-login-pw" type="password" tabindex="2" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="gate-login-pw" type="password" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <p id="gate-login-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
         <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-2.5 rounded-xl shadow-xs transition-colors">
@@ -1303,11 +1326,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <form id="admin-login-form" class="space-y-3">
         <div>
           <label for="admin-id-input" class="block text-xs font-semibold text-slate-700 mb-1">아이디</label>
-          <input id="admin-id-input" type="text" tabindex="1" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="admin-id-input" type="text" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
           <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700 mb-1">비밀번호</label>
-          <input id="admin-pin-input" type="password" tabindex="2" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="admin-pin-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <p id="admin-pin-error" class="hidden text-[11px] text-red-600 font-medium mt-1">아이디 또는 비밀번호가 일치하지 않습니다.</p>
         </div>
         <div class="flex justify-end gap-2">
@@ -1758,7 +1781,9 @@ service cloud.firestore {
         { id: 21, floor: '지원조', name: '신규', isSenior: true, isNewbie: true, title: '자립전담' },
         { id: 22, floor: '지원조', name: '신규', isSenior: true, isNewbie: true, title: '의료전담' }
       ];
-      const PARTNER_TRIGGER_CODES = new Set(['연차', '반차', '대휴', '교육', '출장', '휴']);
+      const HALF_LEAVE_CODES = new Set(['반차', 'D반차', 'E반차']);
+      const isHalfLeave = (c) => HALF_LEAVE_CODES.has(c);
+      const PARTNER_TRIGGER_CODES = new Set(['연차', '반차', 'D반차', 'E반차', '대휴', '교육', '출장', '휴']);
 
       function isSeniorStaff(s) {
         return Boolean(s && (s.isSenior || Number(s.id) >= 19));
@@ -1837,10 +1862,10 @@ service cloud.firestore {
         const partners = getShiftGroupPartners(staffId);
         const changes = [];
         const dayIdx = day - 1;
-        if (newCode === '반차') {
+        if (isHalfLeave(newCode)) {
           const baseCode = prevCode || getOriginalShiftFor(staffId, day);
-          const isDShift = baseCode === 'D' || baseCode === 'D2' || baseCode === 'D3';
-          const isEShift = baseCode === 'E' || baseCode === 'E2' || baseCode === 'E3';
+          const isDShift = newCode === 'D반차' || (newCode === '반차' && (baseCode === 'D' || baseCode === 'D2' || baseCode === 'D3'));
+          const isEShift = newCode === 'E반차' || (newCode === '반차' && (baseCode === 'E' || baseCode === 'E2' || baseCode === 'E3'));
           for (const p of partners) {
             const curCode = p.shifts[dayIdx];
             let nextCode = null;
@@ -2026,8 +2051,8 @@ service cloud.firestore {
           });
         }
       }
-      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '반차']);
-      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '반차', '연차', '휴', '대휴', '교육', '출장'];
+      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '반차', 'D반차', 'E반차']);
+      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', 'D반차', 'E반차', '연차', '휴', '대휴', '교육', '출장'];
 
       function dedupePendingRequests(reqs) {
         if (!Array.isArray(reqs)) return [];
@@ -2261,7 +2286,7 @@ service cloud.firestore {
         if (code === 'N2') return 'cell-n2';
         if (code === 'N3') return 'cell-n3';
         if (code === '연차') return 'cell-leave';
-        if (code === '반차') return 'cell-half-leave';
+        if (isHalfLeave(code)) return 'cell-half-leave';
         if (code === '대휴') return 'cell-alt-off';
         if (code === '교육') return 'cell-edu';
         if (code === '출장') return 'cell-biz';
@@ -2286,7 +2311,7 @@ service cloud.firestore {
           else if (c === 'D3') d3++;
           else if (c === 'E3') e3++;
           else if (c === 'N3') n3++;
-          else if (c === '반차') halfLeave++;
+          else if (isHalfLeave(c)) halfLeave++;
           else if (c === '연차') leave++;
           else if (c === '대휴') altOff++;
           else if (c === '교육') edu++;
@@ -2302,7 +2327,7 @@ service cloud.firestore {
             if (staffId && isTripSwapBaseDay(staffId, day)) continue;
             if (staffId && isKimHyunMoonSpecialOt(staffId, day)) continue;
             const sc = shifts[day - 1];
-            if (sc === '반차') wBase += 4;
+            if (isHalfLeave(sc)) wBase += 4;
             else if (WORK_CODES.has(sc)) wBase += 8;
           }
           if (wBase > 40) weeklyExcessOt += (wBase - 40);
@@ -2348,7 +2373,7 @@ service cloud.firestore {
           let wDailyOt = 0;
           for (const day of week) {
             const c = shifts[day - 1];
-            if (c === '반차') wBase += 4;
+            if (isHalfLeave(c)) wBase += 4;
             else if (WORK_CODES.has(c)) wBase += 8;
             if (c === 'D2' || c === 'E2' || c === 'N2') wDailyOt += 2;
             else if (c === 'D3' || c === 'E3' || c === 'N3') wDailyOt += 3;
@@ -2845,9 +2870,10 @@ service cloud.firestore {
           return row;
         };
 
-        rotatingVisible.forEach((s) => {
-          const isDivider = state.floorFilter === 'ALL' && s.id === 9;
-          bodyHtml += renderStaffRowHtml(s, isDivider);
+        rotatingVisible.forEach((s, idx) => {
+          const isFloorSep = state.floorFilter === 'ALL' && s.id === 9;
+          const isSeniorSep = seniorVisible.length > 0 && idx === rotatingVisible.length - 1;
+          bodyHtml += renderStaffRowHtml(s, isFloorSep || isSeniorSep);
         });
         if (false) visibleStaff.forEach((s, idx) => {
           const st = computeStaffStats(s.shifts, s.id);
@@ -2896,49 +2922,7 @@ service cloud.firestore {
           </tr>`;
         });
 
-        // Subtotals
-        const subtotalRows = [];
-        if (state.floorFilter === 'ALL' || state.floorFilter === '3층') {
-          subtotalRows.push({ label: '3층 소계', data: sumAcc['3층'], cls: 'bg-slate-100 font-bold text-slate-800' });
-        }
-        if (state.floorFilter === 'ALL' || state.floorFilter === '2층') {
-          subtotalRows.push({ label: '2층 소계', data: sumAcc['2층'], cls: 'bg-blue-50/70 font-bold text-slate-800' });
-        }
-        if (state.floorFilter === 'ALL') {
-          const t = {};
-          for (const k of Object.keys(sumAcc['3층'])) {
-            t[k] = Number((sumAcc['3층'][k] + sumAcc['2층'][k]).toFixed(1));
-          }
-          subtotalRows.push({ label: '전체 합계', data: t, cls: 'bg-blue-900/10 font-bold text-blue-950' });
-        }
-
-        subtotalRows.forEach((sr, idx) => {
-          const isSeniorSep = seniorVisible.length > 0 && idx === subtotalRows.length - 1;
-          bodyHtml += `<tr class="${sr.cls} ${isSeniorSep ? 'floor-divider' : ''}">
-            <td colspan="${curNdays() + 3}" class="text-right pr-3 py-1.5">${sr.label}</td>
-            <td class="summary-divider">${sr.data.d}</td>
-            <td>${sr.data.e}</td>
-            <td>${sr.data.n}</td>
-            <td>${sr.data.d2}</td>
-            <td>${sr.data.e2}</td>
-            <td>${sr.data.n2}</td>
-            <td>${sr.data.d3}</td>
-            <td>${sr.data.e3}</td>
-            <td>${sr.data.n3}</td>
-            <td>${sr.data.edu}</td>
-            <td>${sr.data.biz}</td>
-            <td>${sr.data.altOff}</td>
-            <td>${sr.data.halfLeave}</td>
-            <td>${sr.data.leave}</td>
-            <td>${sr.data.off}</td>
-            <td>${sr.data.work}</td>
-            <td>${sr.data.holWork}</td>
-            <td>${sr.data.ot.toFixed(1)}</td>
-            <td>${sr.data.night.toFixed(1)}</td>
-            <td>${sr.data.otTotal.toFixed(1)}</td>
-            <td>${Math.round(sr.data.hours).toLocaleString()}</td>
-          </tr>`;
-        });
+        // Subtotals removed (3층 소계, 2층 소계, 전체 합계)
 
         if (seniorVisible.length > 0) {
           seniorVisible.forEach((s) => {
@@ -3001,7 +2985,7 @@ service cloud.firestore {
           { label: 'D3', match: c => c === 'D3' },
           { label: 'E3', match: c => c === 'E3' },
           { label: 'N3', match: c => c === 'N3' },
-          { label: '반차', match: c => c === '반차' },
+          { label: '반차', match: c => isHalfLeave(c) },
           { label: '휴·연차', match: c => c === '휴' || c === '연차' || c === '대휴' }
         ];
 
@@ -3158,7 +3142,7 @@ service cloud.firestore {
       function getRequestCategoryBadge(currentCode, requestedCode) {
         const isOtReq = ['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
         const isShiftReq = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
-        const isLeaveOrEduCur = ['연차', '반차', '교육', '대휴', '출장', '휴'].includes(currentCode);
+        const isLeaveOrEduCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '출장', '휴'].includes(currentCode);
         if (isOtReq) {
           return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">연장근무 신청</span>';
         }
@@ -3193,7 +3177,7 @@ service cloud.firestore {
 
         const impact = evaluateChangeImpact(staffId, day, code);
         const origCode = getOriginalShiftFor(staffId, day);
-        const isCancelableCur = ['연차', '반차', '교육', '대휴', '출장', '휴'].includes(impact.prevCode);
+        const isCancelableCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '출장', '휴'].includes(impact.prevCode);
         if (restoreBar) {
           if (isCancelableCur) {
             const hasOrigWork = origCode && origCode !== impact.prevCode && ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(origCode);
@@ -3302,12 +3286,41 @@ service cloud.firestore {
         return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
       }
 
+      function updateEditRangeBadge() {
+        const startEl = document.getElementById('edit-start-day');
+        const endEl = document.getElementById('edit-end-day');
+        const badge = document.getElementById('edit-range-badge');
+        if (!startEl || !endEl || !badge) return;
+        const maxD = curNdays();
+        const sd = Math.max(1, Math.min(maxD, Number(startEl.value) || 1));
+        const ed = Math.max(1, Math.min(maxD, Number(endEl.value) || sd));
+        if (ed < sd) {
+          badge.textContent = '기간 확인 필요';
+          badge.className = 'text-[10.5px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded px-1.5 py-0.5';
+        } else {
+          const cnt = ed - sd + 1;
+          badge.textContent = cnt > 1 ? `${cnt}일간 일괄 적용` : '1일 적용';
+          badge.className = cnt > 1
+            ? 'text-[10.5px] font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded px-1.5 py-0.5'
+            : 'text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5';
+        }
+      }
+
       function openAdminEditModal(staffId, day) {
         const s = curM().staff.find(x => x.id === staffId);
         if (!s) return;
         modalEditCtx = { staffId, day, selectedCode: s.shifts[day - 1] };
         document.getElementById('edit-modal-title').textContent = `${s.floor} ${s.name} · ${curMonth()}월 ${day}일(${curDays()[day-1].dow})`;
-        document.getElementById('edit-modal-sub').textContent = `현재 근무 코드: ${s.shifts[day - 1]}`;
+        document.getElementById('edit-modal-sub').textContent = `현재 근무 코드: ${s.shifts[day - 1]} (아래 기간을 늘려 일괄 수정 가능)`;
+        const startEl = document.getElementById('edit-start-day');
+        const endEl = document.getElementById('edit-end-day');
+        if (startEl && endEl) {
+          startEl.max = String(curNdays());
+          endEl.max = String(curNdays());
+          startEl.value = String(day);
+          endEl.value = String(day);
+          updateEditRangeBadge();
+        }
         renderEditModalCodes();
         const modal = document.getElementById('edit-modal');
         modal.classList.remove('hidden');
@@ -3373,7 +3386,7 @@ service cloud.firestore {
             if (isTripSwapBaseDay(staffObj.id, day)) continue;
             if (isKimHyunMoonSpecialOt(staffObj.id, day)) continue;
             const sc = staffObj.shifts[day - 1];
-            if (sc === '반차') {
+            if (isHalfLeave(sc)) {
               wBase += 4;
               if (wBase > 40) weeklyExcessDays.add(day);
             } else if (WORK_CODES.has(sc)) {
@@ -3394,7 +3407,7 @@ service cloud.firestore {
 
           let timeStr = '06:00 ~ 15:00';
           let defaultDesc = '근무';
-          let holH = isHol && WORK_CODES.has(code) ? (code === '반차' ? 4 : 8) : 0;
+          let holH = isHol && WORK_CODES.has(code) ? (isHalfLeave(code) ? 4 : 8) : 0;
           let ot15 = 0;
           let ot10 = 0;
           let nightH = 0;
@@ -3438,6 +3451,14 @@ service cloud.firestore {
             timeStr = isSupport ? '09:00 ~ 18:00' : '06:00 ~ 15:00';
             defaultDesc = '식사 지원 및 위생관리';
             if (isWeeklyExcess || isSpecialKimOt) ot15 = 8;
+          } else if (code === 'D반차') {
+            timeStr = '06:00 ~ 10:00';
+            defaultDesc = '식사 지원 및 위생관리 (D반차)';
+            if (isWeeklyExcess) ot15 = 4;
+          } else if (code === 'E반차') {
+            timeStr = '12:00 ~ 16:00';
+            defaultDesc = '식사 지원 및 위생관리 (E반차)';
+            if (isWeeklyExcess) ot15 = 4;
           } else if (code === '반차') {
             timeStr = '06:00 ~ 10:00 / 12:00 ~ 16:00';
             defaultDesc = '식사 지원 및 위생관리';
@@ -3718,8 +3739,13 @@ service cloud.firestore {
         const pwEl = document.getElementById(pwElId);
         if (idEl && pwEl) {
           idEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Tab' && !e.shiftKey) {
-              e.preventDefault();
+            const isTabKey = e.key === 'Tab' || e.code === 'Tab' || e.keyCode === 9;
+            if (!isTabKey || e.shiftKey) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.isComposing) {
+              setTimeout(() => pwEl.focus(), 0);
+            } else {
               pwEl.focus();
             }
           });
@@ -4727,6 +4753,8 @@ ${verifyHtml}
           '출장': '출장 (8h 인정)',
           '휴': '휴무'
         };
+        if (code === 'D반차') return '10:00~15:00 반차 (06:00~10:00 근무)';
+        if (code === 'E반차') return '16:00~21:00 반차 (12:00~16:00 근무)';
         if (code === '반차') {
           if (prevCode === 'D' || prevCode === 'D2' || prevCode === 'D3') return '10:00~15:00 반차 (06:00~10:00 근무)';
           if (prevCode === 'E' || prevCode === 'E2' || prevCode === 'E3') return '16:00~21:00 반차 (12:00~16:00 근무)';
@@ -4737,8 +4765,8 @@ ${verifyHtml}
 
       function getRequestTypeText(currentCode, requestedCode) {
         if (['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode)) return '연장근무 신청';
-        if (['연차', '반차', '대휴', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
-        if (['연차', '반차', '대휴', '교육', '출장', '휴'].includes(requestedCode)) return `${requestedCode} 신청`;
+        if (['연차', '반차', 'D반차', 'E반차', '대휴', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
+        if (['연차', '반차', 'D반차', 'E반차', '대휴', '교육', '출장', '휴'].includes(requestedCode)) return `${requestedCode} 신청`;
         return '근무변경 신청';
       }
 
@@ -4983,7 +5011,7 @@ ${verifyHtml}
             ctx.fillRect(fx, y, cellW, 38);
             ctx.strokeStyle = '#cbd5e1';
             ctx.strokeRect(fx, y, cellW, 38);
-            ctx.fillStyle = isTarget ? '#1d4ed8' : (code === '연차' || code === '반차' ? '#ea580c' : '#0f172a');
+            ctx.fillStyle = isTarget ? '#1d4ed8' : (code === '연차' || isHalfLeave(code) ? '#ea580c' : '#0f172a');
             ctx.font = `700 13.5px ${font}`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -5303,33 +5331,67 @@ ${clone.outerHTML}
 
       document.getElementById('btn-close-edit-modal').addEventListener('click', closeAdminEditModal);
       document.getElementById('btn-cancel-edit-modal').addEventListener('click', closeAdminEditModal);
+      const editStartEl = document.getElementById('edit-start-day');
+      const editEndEl = document.getElementById('edit-end-day');
+      if (editStartEl) editStartEl.addEventListener('input', updateEditRangeBadge);
+      if (editEndEl) editEndEl.addEventListener('input', updateEditRangeBadge);
+
       document.getElementById('btn-save-edit-modal').addEventListener('click', () => {
         if (!modalEditCtx) return;
         const s = curM().staff.find(x => x.id === modalEditCtx.staffId);
-        if (s) {
-          const beforeSnap = captureMonthSnapshot(curMonth());
-          const prevCode = s.shifts[modalEditCtx.day - 1];
-          s.shifts[modalEditCtx.day - 1] = modalEditCtx.selectedCode;
-          const pChanges = applyPartnerAutoExtension(s.id, modalEditCtx.day, modalEditCtx.selectedCode, prevCode);
-          const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, modalEditCtx.day, prevCode, modalEditCtx.selectedCode) : [];
-          if (prevCode !== modalEditCtx.selectedCode || pChanges.length > 0 || pReverts.length > 0) {
-            let desc = `${s.name} ${curMonth()}/${modalEditCtx.day}: ${prevCode} → ${modalEditCtx.selectedCode}`;
-            if (pChanges.length > 0) desc += ` (파트너 자동연장: ${pChanges.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
-            else if (pReverts.length > 0) desc += ` (파트너 복귀: ${pReverts.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+        if (!s) return;
+        const maxD = curNdays();
+        const sd = editStartEl ? Math.max(1, Math.min(maxD, Number(editStartEl.value) || modalEditCtx.day)) : modalEditCtx.day;
+        const ed = editEndEl ? Math.max(1, Math.min(maxD, Number(editEndEl.value) || sd)) : modalEditCtx.day;
+        if (ed < sd) {
+          showToast('종료일은 시작일과 같거나 이후여야 합니다.', 'warn');
+          return;
+        }
+        const beforeSnap = captureMonthSnapshot(curMonth());
+        const targetCode = modalEditCtx.selectedCode;
+        const isBulk = ed > sd;
+        let allPChanges = [];
+        let allPReverts = [];
+        let changedCount = 0;
+        let singlePrev = s.shifts[sd - 1];
+
+        for (let d = sd; d <= ed; d++) {
+          const prevCode = s.shifts[d - 1];
+          s.shifts[d - 1] = targetCode;
+          const pChanges = applyPartnerAutoExtension(s.id, d, targetCode, prevCode);
+          const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, d, prevCode, targetCode) : [];
+          if (prevCode !== targetCode || pChanges.length > 0 || pReverts.length > 0) changedCount++;
+          if (pChanges.length > 0) allPChanges.push(...pChanges.map(c => ({ ...c, day: d })));
+          if (pReverts.length > 0) allPReverts.push(...pReverts.map(c => ({ ...c, day: d })));
+        }
+
+        if (changedCount > 0) {
+          let desc;
+          if (isBulk) {
+            desc = `${s.name} ${curMonth()}/${sd}~${curMonth()}/${ed} (${ed - sd + 1}일간): ${targetCode} 일괄 적용`;
+            if (allPChanges.length > 0) desc += ` (파트너 자동연장 ${allPChanges.length}건)`;
+            else if (allPReverts.length > 0) desc += ` (파트너 복귀 ${allPReverts.length}건)`;
+            recordChangeHistory('기간 일괄 수정', desc, curMonth(), beforeSnap);
+          } else {
+            desc = `${s.name} ${curMonth()}/${sd}: ${singlePrev} → ${targetCode}`;
+            if (allPChanges.length > 0) desc += ` (파트너 자동연장: ${allPChanges.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+            else if (allPReverts.length > 0) desc += ` (파트너 복귀: ${allPReverts.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
             recordChangeHistory('근무 수정', desc, curMonth(), beforeSnap);
           }
-          saveState();
-          closeAdminEditModal();
-          renderAll();
-          if (pChanges.length > 0) {
-            const pText = pChanges.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
-            showToast(`${s.name} ${curMonth()}/${modalEditCtx.day} 변경 완료 · 파트너 자동연장: ${pText}`);
-          } else if (pReverts.length > 0) {
-            const pText = pReverts.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
-            showToast(`${s.name} ${curMonth()}/${modalEditCtx.day} 복귀 반영 · 파트너 원상복귀: ${pText}`);
-          } else {
-            showToast(`${s.name} ${curMonth()}/${modalEditCtx.day} 근무가 변경되었습니다.`);
-          }
+        }
+        saveState();
+        closeAdminEditModal();
+        renderAll();
+        if (isBulk) {
+          showToast(`${s.name} ${curMonth()}/${sd}~${curMonth()}/${ed} (${ed - sd + 1}일간) ${targetCode} 일괄 적용 완료`);
+        } else if (allPChanges.length > 0) {
+          const pText = allPChanges.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
+          showToast(`${s.name} ${curMonth()}/${sd} 변경 완료 · 파트너 자동연장: ${pText}`);
+        } else if (allPReverts.length > 0) {
+          const pText = allPReverts.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
+          showToast(`${s.name} ${curMonth()}/${sd} 복귀 반영 · 파트너 원상복귀: ${pText}`);
+        } else {
+          showToast(`${s.name} ${curMonth()}/${sd} 근무가 변경되었습니다.`);
         }
       });
 
@@ -5769,17 +5831,40 @@ ${clone.outerHTML}
         showToast(`${entry.month}월 근무표가 선택한 변경 직전 상태로 복원되었습니다.`);
       });
 
-      // Reset modal
+      // Reset modal (2-step in-page confirmation)
+      let resetConfirmStep = 0;
+      const setResetModalStep = (step) => {
+        resetConfirmStep = step;
+        const cm = curMonth();
+        const desc = document.getElementById('reset-modal-desc');
+        const btn = document.getElementById('btn-confirm-reset');
+        if (step === 2) {
+          if (desc) desc.innerHTML = `<strong class="text-red-700">최종 확인:</strong> 2027년 ${cm}월 근무표와 신청 내역을 지금 바로 원본으로 되돌립니다. 계속하시겠습니까?`;
+          if (btn) {
+            btn.textContent = '예, 초기화합니다';
+            btn.className = 'px-4 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold hover:bg-red-800';
+          }
+        } else {
+          if (desc) desc.textContent = `현재 선택된 ${cm}월의 수정된 근무 코드와 연차·근무변경 신청 내역이 2027년 원본 상태로 초기화됩니다.`;
+          if (btn) {
+            btn.textContent = '초기화 실행';
+            btn.className = 'px-4 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700';
+          }
+        }
+      };
+
       document.getElementById('btn-reset-open').addEventListener('click', () => {
         if (!isSuperAdmin()) {
           showToast('최고관리자만 초기화할 수 있습니다.', 'warn');
           return;
         }
+        setResetModalStep(1);
         const m = document.getElementById('reset-modal');
         m.classList.remove('hidden');
         m.classList.add('flex');
       });
       document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        setResetModalStep(1);
         const m = document.getElementById('reset-modal');
         m.classList.add('hidden');
         m.classList.remove('flex');
@@ -5789,6 +5874,11 @@ ${clone.outerHTML}
           showToast('최고관리자만 초기화할 수 있습니다.', 'warn');
           return;
         }
+        if (resetConfirmStep < 2) {
+          setResetModalStep(2);
+          return;
+        }
+        setResetModalStep(1);
         const cm = curMonth();
         const beforeSnap = captureMonthSnapshot(cm);
         state.months[String(cm)] = createDefaultMonthState(cm);
