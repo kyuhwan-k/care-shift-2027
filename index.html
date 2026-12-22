@@ -727,6 +727,10 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>동기화</span>
         </button>
+        <button id="btn-open-history" type="button" title="변경 이력을 확인하고 원하는 시점으로 되돌립니다" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border border-indigo-300 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors">
+          <i data-lucide="history" class="w-3.5 h-3.5"></i>
+          <span>변경 이력</span>
+        </button>
         <button id="btn-export-backup" type="button" title="현재 수정된 1~12월 전체 근무표·신청·행사 데이터를 JSON 파일로 저장합니다" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors">
           <i data-lucide="save" class="w-3.5 h-3.5"></i>
           <span>백업 저장</span>
@@ -1177,6 +1181,35 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <div class="flex justify-end gap-2">
         <button id="btn-cancel-reject" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">취소</button>
         <button id="btn-confirm-reject" type="button" class="px-4 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700">반려 확정</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change History & Rollback Modal -->
+  <div id="history-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 overflow-y-auto">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-2xl w-full p-5 space-y-3 my-auto max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">변경 이력 및 시점 복원</h3>
+          <p class="text-xs text-slate-500 mt-0.5">수정한 사람, 일시, 변경 내용을 확인하고 원하는 변경 직전 상태로 되돌릴 수 있습니다. (최근 60건 자동 저장)</p>
+        </div>
+        <button id="btn-close-history" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+          <input id="chk-history-cur-month" type="checkbox" class="rounded border-slate-300 text-blue-900 focus:ring-blue-500" />
+          <span>현재 월만 보기</span>
+        </label>
+        <button id="btn-download-history-log" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>이력 로그(.txt) 저장</span>
+        </button>
+      </div>
+      <div id="history-list" class="space-y-2 overflow-y-auto flex-1 pr-1 min-h-[160px]"></div>
+      <div class="flex justify-end pt-2 border-t border-slate-100">
+        <button id="btn-close-history-foot" type="button" class="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">닫기</button>
       </div>
     </div>
   </div>
@@ -2113,6 +2146,7 @@ service cloud.firestore {
                 currentUserUid: curUid,
                 accounts,
                 resetRequests: Array.isArray(parsed.resetRequests) ? parsed.resetRequests : [],
+                changeHistory: Array.isArray(parsed.changeHistory) ? parsed.changeHistory.slice(0, 60) : [],
                 adminPin,
                 superAdminPin,
                 currentMonth: validMonth,
@@ -2414,6 +2448,8 @@ service cloud.firestore {
           const el = document.getElementById(id);
           if (el) el.classList.toggle('hidden', !isSuperAdmin());
         });
+        const histBtn = document.getElementById('btn-open-history');
+        if (histBtn) histBtn.classList.toggle('hidden', !isSuperAdmin());
 
         if (user && user.role === 'superadmin') {
           state.role = 'superadmin';
@@ -5271,10 +5307,17 @@ ${clone.outerHTML}
         if (!modalEditCtx) return;
         const s = curM().staff.find(x => x.id === modalEditCtx.staffId);
         if (s) {
+          const beforeSnap = captureMonthSnapshot(curMonth());
           const prevCode = s.shifts[modalEditCtx.day - 1];
           s.shifts[modalEditCtx.day - 1] = modalEditCtx.selectedCode;
           const pChanges = applyPartnerAutoExtension(s.id, modalEditCtx.day, modalEditCtx.selectedCode, prevCode);
           const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, modalEditCtx.day, prevCode, modalEditCtx.selectedCode) : [];
+          if (prevCode !== modalEditCtx.selectedCode || pChanges.length > 0 || pReverts.length > 0) {
+            let desc = `${s.name} ${curMonth()}/${modalEditCtx.day}: ${prevCode} → ${modalEditCtx.selectedCode}`;
+            if (pChanges.length > 0) desc += ` (파트너 자동연장: ${pChanges.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+            else if (pReverts.length > 0) desc += ` (파트너 복귀: ${pReverts.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+            recordChangeHistory('근무 수정', desc, curMonth(), beforeSnap);
+          }
           saveState();
           closeAdminEditModal();
           renderAll();
@@ -5475,6 +5518,7 @@ ${clone.outerHTML}
           if (!req || req.status !== 'pending') return;
           const s = curM().staff.find(x => x.id === req.staffId);
           if (s) {
+            const beforeSnap = captureMonthSnapshot(curMonth());
             const prevCode = s.shifts[req.day - 1];
             s.shifts[req.day - 1] = req.requestedCode;
             const pChanges = applyPartnerAutoExtension(s.id, req.day, req.requestedCode, prevCode);
@@ -5483,6 +5527,10 @@ ${clone.outerHTML}
             req.partnerReverts = pReverts;
             req.approvedAt = new Date().toISOString();
             req.status = 'approved';
+            let desc = `${s.name} ${curMonth()}/${req.day}: ${prevCode} → ${req.requestedCode} (승인 반영)`;
+            if (pChanges.length > 0) desc += ` (파트너 자동연장: ${pChanges.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+            else if (pReverts.length > 0) desc += ` (파트너 복귀: ${pReverts.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+            recordChangeHistory('신청 승인', desc, curMonth(), beforeSnap);
             saveState();
             renderAll();
             if (pChanges.length > 0) {
@@ -5503,7 +5551,9 @@ ${clone.outerHTML}
           if (!req || req.status !== 'approved') return;
           const s = curM().staff.find(x => x.id === req.staffId);
           if (s) {
+            const beforeSnap = captureMonthSnapshot(curMonth());
             s.shifts[req.day - 1] = req.currentCode;
+            recordChangeHistory('승인 취소', `${s.name} ${curMonth()}/${req.day}: ${req.requestedCode} → ${req.currentCode} (승인 취소·원복)`, curMonth(), beforeSnap);
             if (Array.isArray(req.partnerChanges) && req.partnerChanges.length > 0) {
               req.partnerChanges.forEach(pc => {
                 const p = curM().staff.find(x => x.id === pc.staffId);
@@ -5562,6 +5612,163 @@ ${clone.outerHTML}
         showToast('신청이 반려 처리되었습니다.', 'warn');
       });
 
+      function captureMonthSnapshot(m) {
+        const md = state.months[String(m)];
+        if (!md) return null;
+        return {
+          staff: md.staff.map(s => ({
+            id: s.id,
+            floor: s.floor,
+            name: s.name,
+            isSenior: Boolean(s.isSenior),
+            shifts: s.shifts.slice()
+          })),
+          partnerAutoLogs: JSON.parse(JSON.stringify(md.partnerAutoLogs || {}))
+        };
+      }
+
+      function formatLogTimestamp(iso) {
+        const d = iso ? new Date(iso) : new Date();
+        const pad2 = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+      }
+
+      function recordChangeHistory(action, detail, monthNum, beforeSnapshot) {
+        const u = getCurrentUser();
+        const actorName = u ? u.name : '미확인';
+        const actorRole = u ? (u.title || (u.role === 'superadmin' ? '최고관리자' : (u.role === 'admin' ? '관리자' : '직원'))) : '';
+        if (!Array.isArray(state.changeHistory)) state.changeHistory = [];
+        state.changeHistory.unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          at: new Date().toISOString(),
+          month: Number(monthNum || curMonth()),
+          action,
+          detail,
+          actorName,
+          actorRole,
+          beforeSnapshot: beforeSnapshot || null
+        });
+        if (state.changeHistory.length > 60) {
+          state.changeHistory = state.changeHistory.slice(0, 60);
+        }
+      }
+
+      function renderHistoryModal() {
+        const listEl = document.getElementById('history-list');
+        if (!listEl) return;
+        const onlyCur = document.getElementById('chk-history-cur-month')?.checked;
+        const items = (Array.isArray(state.changeHistory) ? state.changeHistory : [])
+          .filter(h => !onlyCur || Number(h.month) === curMonth());
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="rounded-lg border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">
+            아직 기록된 변경 이력이 없습니다.<br/>근무 수정·승인·취소·초기화가 발생하면 이곳에 자동으로 기록됩니다.
+          </div>`;
+          return;
+        }
+
+        const badgeCls = (act) => {
+          if (act === '근무 수정') return 'bg-blue-100 text-blue-800';
+          if (act === '신청 승인') return 'bg-emerald-100 text-emerald-800';
+          if (act === '승인 취소') return 'bg-amber-100 text-amber-800';
+          if (act === '초기화') return 'bg-red-100 text-red-700';
+          if (act === '시점 복원') return 'bg-purple-100 text-purple-800';
+          return 'bg-slate-100 text-slate-700';
+        };
+
+        listEl.innerHTML = items.map(h => `
+          <div class="rounded-lg border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50/50">
+            <div class="space-y-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold bg-slate-800 text-white">${h.month}월</span>
+                <span class="px-1.5 py-0.5 rounded text-[10.5px] font-bold ${badgeCls(h.action)}">${escapeHtml(h.action)}</span>
+                <span class="text-xs font-semibold text-slate-800">${escapeHtml(h.actorName)}${h.actorRole ? ` (${escapeHtml(h.actorRole)})` : ''}</span>
+                <span class="text-[11px] text-slate-400">${formatLogTimestamp(h.at)}</span>
+              </div>
+              <p class="text-xs text-slate-700 break-words">${escapeHtml(h.detail)}</p>
+            </div>
+            ${h.beforeSnapshot ? `
+              <button type="button" data-rollback-id="${escapeHtml(h.id)}" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-300 bg-white text-indigo-800 hover:bg-indigo-50 transition-colors">
+                이 변경 전으로 복원
+              </button>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+      function openHistoryModal() {
+        if (!isSuperAdmin()) {
+          showToast('최고관리자만 변경 이력을 확인할 수 있습니다.', 'warn');
+          return;
+        }
+        renderHistoryModal();
+        const m = document.getElementById('history-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeHistoryModal() {
+        const m = document.getElementById('history-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      document.getElementById('btn-open-history').addEventListener('click', openHistoryModal);
+      document.getElementById('btn-close-history').addEventListener('click', closeHistoryModal);
+      document.getElementById('btn-close-history-foot').addEventListener('click', closeHistoryModal);
+      document.getElementById('chk-history-cur-month').addEventListener('change', renderHistoryModal);
+
+      document.getElementById('btn-download-history-log').addEventListener('click', () => {
+        if (!isSuperAdmin()) {
+          showToast('최고관리자만 이력 로그를 저장할 수 있습니다.', 'warn');
+          return;
+        }
+        const items = Array.isArray(state.changeHistory) ? state.changeHistory : [];
+        if (items.length === 0) {
+          showToast('저장할 변경 이력이 없습니다.', 'warn');
+          return;
+        }
+        const lines = items.map((h, i) => `[${i + 1}] ${formatLogTimestamp(h.at)} | ${h.month}월 | ${h.action} | ${h.actorName}(${h.actorRole || '-'}) | ${h.detail}`);
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `2027년_생활실_근무표_변경이력로그.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('변경 이력 로그(.txt) 파일이 저장되었습니다.');
+      });
+
+      document.getElementById('history-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rollback-id]');
+        if (!btn) return;
+        if (!isSuperAdmin()) {
+          showToast('최고관리자만 시점 복원을 실행할 수 있습니다.', 'warn');
+          return;
+        }
+        const entry = (state.changeHistory || []).find(h => String(h.id) === btn.dataset.rollbackId);
+        if (!entry || !entry.beforeSnapshot) return;
+        const mKey = String(entry.month);
+        if (!state.months[mKey]) return;
+        const curSnap = captureMonthSnapshot(entry.month);
+        state.months[mKey].staff = ensureSeniorStaffInMonth(entry.month, entry.beforeSnapshot.staff.map(s => ({
+          id: s.id,
+          floor: s.floor,
+          name: s.name,
+          isSenior: Boolean(s.isSenior),
+          shifts: s.shifts.slice()
+        })));
+        state.months[mKey].partnerAutoLogs = JSON.parse(JSON.stringify(entry.beforeSnapshot.partnerAutoLogs || {}));
+        recordChangeHistory('시점 복원', `${formatLogTimestamp(entry.at)} '${entry.detail}' 변경 직전 상태로 복원`, entry.month, curSnap);
+        state.currentMonth = Number(entry.month);
+        saveState();
+        renderAll();
+        renderHistoryModal();
+        showToast(`${entry.month}월 근무표가 선택한 변경 직전 상태로 복원되었습니다.`);
+      });
+
       // Reset modal
       document.getElementById('btn-reset-open').addEventListener('click', () => {
         if (!isSuperAdmin()) {
@@ -5583,7 +5790,9 @@ ${clone.outerHTML}
           return;
         }
         const cm = curMonth();
+        const beforeSnap = captureMonthSnapshot(cm);
         state.months[String(cm)] = createDefaultMonthState(cm);
+        recordChangeHistory('초기화', `${cm}월 근무표 원본 상태로 초기화`, cm, beforeSnap);
         state.activeTab = 'schedule';
         state.selectedStaffId = null;
         state.reqFilter = 'pending';
@@ -5800,6 +6009,7 @@ ${clone.outerHTML}
           currentUserUid: state.currentUserUid || null,
           accounts,
           resetRequests: Array.isArray(parsed.resetRequests) ? parsed.resetRequests : [],
+          changeHistory: Array.isArray(parsed.changeHistory) ? parsed.changeHistory.slice(0, 60) : [],
           adminPin,
           superAdminPin,
           currentMonth: validMonth,
