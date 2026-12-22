@@ -453,6 +453,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
     .shift-table {
       border-collapse: separate;
       border-spacing: 0;
+      border: 2.5px solid #1e3a8a;
     }
     .shift-table th,
     .shift-table td {
@@ -477,6 +478,9 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
     }
     .summary-divider {
       border-left: 3px solid #ea580c !important;
+    }
+    .header-divider {
+      border-bottom: 2.5px solid #1e3a8a !important;
     }
 
     .shift-cell {
@@ -512,6 +516,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
     .cell-n2 { color: #2563eb; font-weight: 700; }
     .cell-n3 { color: #1d4ed8; font-weight: 700; }
     .cell-leave { color: #c2410c; font-weight: 700; }
+    .cell-half-leave { background-color: #fff7ed; color: #ea580c; font-weight: 700; }
     .cell-alt-off { background-color: #faf5ff; color: #7e22ce; font-weight: 700; }
     .cell-edu { background-color: #f0f9ff; color: #0369a1; font-weight: 700; }
     .cell-biz { background-color: #ecfdf5; color: #047857; font-weight: 700; }
@@ -834,6 +839,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <li><strong class="text-blue-800">D3 (주간연장3)</strong>: 06:00~18:00 · 실근무 11h (기본 8h + 연장 3h)</li>
               <li><strong class="text-slate-800">E3 (저녁연장3)</strong>: 09:00~21:00 · 실근무 11h (기본 8h + 연장 3h)</li>
               <li><strong class="text-blue-800">N3 (야간연장3)</strong>: 18:00~06:00 · 실근무 11h (연장 3h + 야간 2.3h)</li>
+              <li><strong class="text-orange-700">반차</strong>: D반차(06:00~10:00 근무 · 파트너 E2/N) · E반차(12:00~16:00 근무 · 파트너 D3/N3) · 실근무 4h</li>
               <li><strong class="text-slate-900">교육·출장</strong>: 소정근로 8h 인정 · <strong class="text-slate-900">대휴·연차·휴</strong>: 휴무(0h)</li>
             </ul>
           </div>
@@ -919,6 +925,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <select id="req-code" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <optgroup label="휴가 · 교육 · 휴무 신청">
                   <option value="연차">연차</option>
+                  <option value="반차">반차 (D: 10~15시 / E: 16~21시)</option>
                   <option value="대휴">대휴</option>
                   <option value="교육">교육</option>
                   <option value="출장">출장</option>
@@ -1713,9 +1720,10 @@ service cloud.firestore {
       const VIEWER_ROSTER = ['이윤수', '정신자', '조태욱', '임현실', '정은주', '김정헌', '배미영', '박두희'];
       const SENIOR_ROSTER = [
         { id: 19, floor: '3층', name: '김현문', isSenior: true, title: '3층 선임' },
-        { id: 20, floor: '2층', name: '이천운', isSenior: true, title: '2층 선임' }
+        { id: 20, floor: '2층', name: '이천운', isSenior: true, title: '2층 선임' },
+        { id: 21, floor: '신규', name: '신규종사자', isSenior: true, isNewbie: true, title: '신규종사자' }
       ];
-      const PARTNER_TRIGGER_CODES = new Set(['연차', '대휴', '교육', '출장', '휴']);
+      const PARTNER_TRIGGER_CODES = new Set(['연차', '반차', '대휴', '교육', '출장', '휴']);
 
       function isSeniorStaff(s) {
         return Boolean(s && (s.isSenior || Number(s.id) >= 19));
@@ -1754,22 +1762,42 @@ service cloud.firestore {
         return curM().staff.filter(s => !isSeniorStaff(s) && partnerIds.includes(Number(s.id)));
       }
 
-      function applyPartnerAutoExtension(staffId, day, newCode) {
+      function applyPartnerAutoExtension(staffId, day, newCode, prevCode) {
         if (!PARTNER_TRIGGER_CODES.has(newCode)) return [];
         const dayMeta = curDays()[day - 1];
         if (dayMeta && dayMeta.dow === '월' && !dayMeta.isHoliday) return [];
         const partners = getShiftGroupPartners(staffId);
         const changes = [];
         const dayIdx = day - 1;
-        for (const p of partners) {
-          const curCode = p.shifts[dayIdx];
-          let nextCode = null;
-          if (curCode === 'D') nextCode = 'D3';
-          else if (curCode === 'N') nextCode = 'N3';
-          else if (curCode === 'E') nextCode = 'D3';
-          if (nextCode) {
-            p.shifts[dayIdx] = nextCode;
-            changes.push({ staffId: p.id, name: p.name, prevCode: curCode, newCode: nextCode });
+        if (newCode === '반차') {
+          const baseCode = prevCode || getOriginalShiftFor(staffId, day);
+          const isDShift = baseCode === 'D' || baseCode === 'D2' || baseCode === 'D3';
+          const isEShift = baseCode === 'E' || baseCode === 'E2' || baseCode === 'E3';
+          for (const p of partners) {
+            const curCode = p.shifts[dayIdx];
+            let nextCode = null;
+            if (isDShift) {
+              if (curCode === 'E') nextCode = 'E2';
+            } else if (isEShift) {
+              if (curCode === 'D') nextCode = 'D3';
+              else if (curCode === 'N') nextCode = 'N3';
+            }
+            if (nextCode) {
+              p.shifts[dayIdx] = nextCode;
+              changes.push({ staffId: p.id, name: p.name, prevCode: curCode, newCode: nextCode });
+            }
+          }
+        } else {
+          for (const p of partners) {
+            const curCode = p.shifts[dayIdx];
+            let nextCode = null;
+            if (curCode === 'D') nextCode = 'D3';
+            else if (curCode === 'N') nextCode = 'N3';
+            else if (curCode === 'E') nextCode = 'D3';
+            if (nextCode) {
+              p.shifts[dayIdx] = nextCode;
+              changes.push({ staffId: p.id, name: p.name, prevCode: curCode, newCode: nextCode });
+            }
           }
         }
         if (changes.length > 0) {
@@ -1804,9 +1832,9 @@ service cloud.firestore {
         if (dayMeta && dayMeta.dow === '월' && !dayMeta.isHoliday) return [];
         for (const p of partners) {
           const curCode = p.shifts[dayIdx];
-          if (curCode === 'D3' || curCode === 'N3') {
+          if (curCode === 'D3' || curCode === 'N3' || curCode === 'E2') {
             const orig = getOriginalShiftFor(p.id, day);
-            const restoreCode = (orig === 'D' || orig === 'E' || orig === 'N') ? orig : (curCode === 'D3' ? 'D' : 'N');
+            const restoreCode = (orig === 'D' || orig === 'E' || orig === 'N') ? orig : (curCode === 'E2' ? 'E' : (curCode === 'D3' ? 'D' : 'N'));
             p.shifts[dayIdx] = restoreCode;
             reverts.push({ staffId: p.id, name: p.name, prevCode: curCode, newCode: restoreCode });
           }
@@ -1930,8 +1958,8 @@ service cloud.firestore {
           });
         }
       }
-      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장']);
-      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '연차', '휴', '대휴', '교육', '출장'];
+      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '반차']);
+      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '반차', '연차', '휴', '대휴', '교육', '출장'];
 
       function dedupePendingRequests(reqs) {
         if (!Array.isArray(reqs)) return [];
@@ -2024,7 +2052,7 @@ service cloud.firestore {
                 const k = String(m);
                 const pm = parsed.months[k];
                 const expectedDays = INITIAL_DATA_2027[k].days.length;
-                if (pm && Array.isArray(pm.staff) && (pm.staff.length === 18 || pm.staff.length === 20) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
+                if (pm && Array.isArray(pm.staff) && (pm.staff.length >= 18 && pm.staff.length <= 21) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
                   months[k] = {
                     staff: ensureSeniorStaffInMonth(m, pm.staff),
                     requests: dedupePendingRequests(pm.requests),
@@ -2164,6 +2192,7 @@ service cloud.firestore {
         if (code === 'N2') return 'cell-n2';
         if (code === 'N3') return 'cell-n3';
         if (code === '연차') return 'cell-leave';
+        if (code === '반차') return 'cell-half-leave';
         if (code === '대휴') return 'cell-alt-off';
         if (code === '교육') return 'cell-edu';
         if (code === '출장') return 'cell-biz';
@@ -2171,7 +2200,7 @@ service cloud.firestore {
       }
 
       function computeStaffStats(shifts) {
-        let d = 0, e = 0, n = 0, d2 = 0, e2 = 0, n2 = 0, d3 = 0, e3 = 0, n3 = 0, leave = 0, altOff = 0, edu = 0, biz = 0, off = 0, holWork = 0;
+        let d = 0, e = 0, n = 0, d2 = 0, e2 = 0, n2 = 0, d3 = 0, e3 = 0, n3 = 0, halfLeave = 0, leave = 0, altOff = 0, edu = 0, biz = 0, off = 0, holWork = 0;
         const daysMeta = curDays();
         for (let i = 0; i < shifts.length; i++) {
           const c = shifts[i];
@@ -2185,27 +2214,30 @@ service cloud.firestore {
           else if (c === 'D3') d3++;
           else if (c === 'E3') e3++;
           else if (c === 'N3') n3++;
+          else if (c === '반차') halfLeave++;
           else if (c === '연차') leave++;
           else if (c === '대휴') altOff++;
           else if (c === '교육') edu++;
           else if (c === '출장') biz++;
           else if (c === '휴') off++;
         }
-        const work = d + e + n + d2 + e2 + n2 + d3 + e3 + n3 + edu + biz;
+        const work = Number((d + e + n + d2 + e2 + n2 + d3 + e3 + n3 + edu + biz + halfLeave * 0.5).toFixed(1));
         const dailyOt = (d2 + e2 + n2) * 2.0 + (d3 + e3 + n3) * 3.0;
         let weeklyExcessOt = 0;
         for (const week of getWeekBuckets(curDays())) {
           let wBase = 0;
           for (const day of week) {
-            if (WORK_CODES.has(shifts[day - 1])) wBase += 8;
+            const sc = shifts[day - 1];
+            if (sc === '반차') wBase += 4;
+            else if (WORK_CODES.has(sc)) wBase += 8;
           }
           if (wBase > 40) weeklyExcessOt += (wBase - 40);
         }
         const ot = dailyOt + weeklyExcessOt;
         const night = Number(((n + n2 + n3) * 2.3).toFixed(1));
         const otTotal = Number((ot + night).toFixed(1));
-        const hours = work * 8 + dailyOt;
-        return { d, e, n, d2, e2, n2, d3, e3, n3, leave, altOff, edu, biz, off, work, holWork, ot, night, otTotal, hours };
+        const hours = Number((work * 8 + dailyOt).toFixed(1));
+        return { d, e, n, d2, e2, n2, d3, e3, n3, halfLeave, leave, altOff, edu, biz, off, work, holWork, ot, night, otTotal, hours };
       }
 
       function analyzeStaffViolations(shifts, staffId) {
@@ -2242,7 +2274,8 @@ service cloud.firestore {
           let wDailyOt = 0;
           for (const day of week) {
             const c = shifts[day - 1];
-            if (WORK_CODES.has(c)) wBase += 8;
+            if (c === '반차') wBase += 4;
+            else if (WORK_CODES.has(c)) wBase += 8;
             if (c === 'D2' || c === 'E2' || c === 'N2') wDailyOt += 2;
             else if (c === 'D3' || c === 'E3' || c === 'N3') wDailyOt += 3;
           }
@@ -2607,14 +2640,14 @@ service cloud.firestore {
         // Header Row 1: Title merged over 3 + 31 cols, blank over summary cols
         let h1 = `<tr>
           <th colspan="${curNdays() + 3}" class="bg-blue-900 text-white font-bold text-xs sm:text-sm py-2 px-3 text-center">2027년 ${curMonth()}월 생활실 근무표</th>
-          <th colspan="20" class="summary-divider bg-slate-800 text-white font-bold text-[11px] py-2 text-center">월간 합계 (자동계산)</th>
+          <th colspan="21" class="summary-divider bg-slate-800 text-white font-bold text-[11px] py-2 text-center">월간 합계 (자동계산)</th>
         </tr>`;
 
         // Header Row 2 & 3
         let h2 = `<tr>
-          <th rowspan="2" class="sticky-col-1 bg-blue-900 text-white font-semibold w-[34px] min-w-[34px]">순번</th>
-          <th rowspan="2" class="sticky-col-2 bg-blue-900 text-white font-semibold w-[40px] min-w-[40px]">층</th>
-          <th rowspan="2" class="sticky-col-3 bg-blue-900 text-white font-semibold w-[58px] min-w-[58px]">성명</th>`;
+          <th rowspan="2" class="header-divider sticky-col-1 bg-blue-900 text-white font-semibold w-[34px] min-w-[34px]">순번</th>
+          <th rowspan="2" class="header-divider sticky-col-2 bg-blue-900 text-white font-semibold w-[40px] min-w-[40px]">층</th>
+          <th rowspan="2" class="header-divider sticky-col-3 bg-blue-900 text-white font-semibold w-[58px] min-w-[58px]">성명</th>`;
 
         for (const d of curDays()) {
           let cls = 'bg-white text-slate-900';
@@ -2623,9 +2656,9 @@ service cloud.firestore {
           h2 += `<th class="${cls} font-bold py-1 min-w-[27px]">${d.day}</th>`;
         }
 
-        const sumHeaders = ['D','E','N','D2','E2','N2','D3','E3','N3','교육','출장','대휴','연차','휴무','근무','휴일','연장','야간','연장합계','근무시간'];
+        const sumHeaders = ['D','E','N','D2','E2','N2','D3','E3','N3','교육','출장','대휴','반차','연차','휴무','근무','휴일','연장','야간','연장합계','근무시간'];
         sumHeaders.forEach((sh, idx) => {
-          h2 += `<th rowspan="2" class="${idx === 0 ? 'summary-divider ' : ''}bg-slate-700 text-white font-semibold px-1.5 min-w-[34px]">${sh}</th>`;
+          h2 += `<th rowspan="2" class="header-divider ${idx === 0 ? 'summary-divider ' : ''}bg-slate-700 text-white font-semibold px-1.5 min-w-[34px]">${sh}</th>`;
         });
         h2 += '</tr>';
 
@@ -2634,7 +2667,7 @@ service cloud.firestore {
           let cls = 'bg-white text-slate-700';
           if (d.isHoliday || d.dow === '일') cls = 'bg-[#fee2e2] text-[#dc2626]';
           else if (d.dow === '토') cls = 'bg-[#dbeafe] text-[#1d4ed8]';
-          h3 += `<th class="${cls} font-semibold py-0.5 text-[10px]">${d.dow}</th>`;
+          h3 += `<th class="header-divider ${cls} font-semibold py-0.5 text-[10px]">${d.dow}</th>`;
         }
         h3 += '</tr>';
 
@@ -2645,10 +2678,10 @@ service cloud.firestore {
 
         const visibleStaff = (!isManager() && !isViewer() && !isPayroll() && !state.floorFilter)
           ? []
-          : curM().staff.filter(s => state.floorFilter === 'ALL' || s.floor === state.floorFilter);
+          : curM().staff.filter(s => state.floorFilter === 'ALL' || s.floor === state.floorFilter || s.floor === '신규');
         let bodyHtml = '';
         if (visibleStaff.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${curNdays() + 23}" class="py-12 text-center bg-slate-50/70">
+          tbody.innerHTML = `<tr><td colspan="${curNdays() + 24}" class="py-12 text-center bg-slate-50/70">
             <div class="inline-flex flex-col items-center gap-2.5">
               <p class="text-sm font-semibold text-slate-700">근무 층이 아직 선택되지 않았습니다.</p>
               <p class="text-xs text-slate-500">아래 버튼 또는 우측 상단에서 본인 근무 층을 선택해 주세요.</p>
@@ -2662,8 +2695,8 @@ service cloud.firestore {
         }
 
         const sumAcc = {
-          '3층': { d:0,e:0,n:0,d2:0,e2:0,n2:0,d3:0,e3:0,n3:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 },
-          '2층': { d:0,e:0,n:0,d2:0,e2:0,n2:0,d3:0,e3:0,n3:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 }
+          '3층': { d:0,e:0,n:0,d2:0,e2:0,n2:0,d3:0,e3:0,n3:0,halfLeave:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 },
+          '2층': { d:0,e:0,n:0,d2:0,e2:0,n2:0,d3:0,e3:0,n3:0,halfLeave:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 }
         };
 
         for (const s of curM().staff) {
@@ -2671,8 +2704,8 @@ service cloud.firestore {
           const st = computeStaffStats(s.shifts);
           const acc = sumAcc[s.floor];
           acc.d += st.d; acc.e += st.e; acc.n += st.n; acc.d2 += st.d2; acc.e2 += st.e2; acc.n2 += st.n2; acc.d3 += st.d3; acc.e3 += st.e3; acc.n3 += st.n3;
-          acc.leave += st.leave; acc.altOff += st.altOff; acc.edu += st.edu; acc.biz += st.biz;
-          acc.off += st.off; acc.work += st.work; acc.holWork += st.holWork;
+          acc.halfLeave += st.halfLeave; acc.leave += st.leave; acc.altOff += st.altOff; acc.edu += st.edu; acc.biz += st.biz;
+          acc.off += st.off; acc.work = Number((acc.work + st.work).toFixed(1)); acc.holWork += st.holWork;
           acc.ot += st.ot; acc.night = Number((acc.night + st.night).toFixed(1));
           acc.otTotal = Number((acc.otTotal + st.otTotal).toFixed(1));
           acc.hours += st.hours;
@@ -2686,11 +2719,13 @@ service cloud.firestore {
           const v = vSummary.map.get(s.id) || { streakDays: new Set(), reverseDays: new Set() };
           const isMe = state.role === 'staff' && state.selectedStaffId !== null && s.id === state.selectedStaffId;
           const senior = isSeniorStaff(s);
-          const floorBg = senior ? 'bg-amber-50' : (s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]');
-          const floorText = senior ? `${s.floor} 선임` : s.floor;
+          const isNewbie = Number(s.id) === 21 || s.floor === '신규';
+          const floorBg = isNewbie ? 'bg-emerald-50' : (senior ? 'bg-amber-50' : (s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]'));
+          const floorText = isNewbie ? '신규' : (senior ? `${s.floor} 선임` : s.floor);
+          const seqText = isNewbie ? '신규' : (senior ? '선임' : s.id);
 
           let row = `<tr class="${isMe ? 'row-highlight' : ''} ${isDiv ? 'floor-divider' : ''}">
-            <td class="sticky-col-1 ${isMe ? 'bg-blue-100' : floorBg} text-slate-600 font-medium py-1.5">${senior ? '선임' : s.id}</td>
+            <td class="sticky-col-1 ${isMe ? 'bg-blue-100' : floorBg} text-slate-600 font-medium py-1.5">${seqText}</td>
             <td class="sticky-col-2 ${isMe ? 'bg-blue-100' : floorBg} text-slate-800 font-bold py-1.5 whitespace-nowrap">${floorText}</td>
             <td class="sticky-col-3 ${isMe ? 'bg-blue-100 text-blue-950 font-bold' : floorBg + ' text-slate-900 font-medium'} py-1.5">${s.name}</td>`;
 
@@ -2721,6 +2756,7 @@ service cloud.firestore {
             <td class="bg-white text-sky-700">${st.edu}</td>
             <td class="bg-white text-emerald-700">${st.biz}</td>
             <td class="bg-white text-purple-700">${st.altOff}</td>
+            <td class="bg-white text-orange-600">${st.halfLeave}</td>
             <td class="bg-white text-slate-700">${st.leave}</td>
             <td class="bg-white text-slate-700">${st.off}</td>
             <td class="bg-slate-50 font-bold text-slate-900">${st.work}</td>
@@ -2816,6 +2852,7 @@ service cloud.firestore {
             <td>${sr.data.edu}</td>
             <td>${sr.data.biz}</td>
             <td>${sr.data.altOff}</td>
+            <td>${sr.data.halfLeave}</td>
             <td>${sr.data.leave}</td>
             <td>${sr.data.off}</td>
             <td>${sr.data.work}</td>
@@ -2888,6 +2925,7 @@ service cloud.firestore {
           { label: 'D3', match: c => c === 'D3' },
           { label: 'E3', match: c => c === 'E3' },
           { label: 'N3', match: c => c === 'N3' },
+          { label: '반차', match: c => c === '반차' },
           { label: '휴·연차', match: c => c === '휴' || c === '연차' || c === '대휴' }
         ];
 
@@ -3031,6 +3069,11 @@ service cloud.firestore {
                 <button type="button" data-edit-req="${r.id}" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">수정</button>
                 <button type="button" data-del-req="${r.id}" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-red-200 bg-red-50 text-red-700 hover:bg-red-100">취소</button>
               </div>
+            ` : r.status === 'approved' ? `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-dl-req-jpg="${r.id}" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">결재용 JPG</button>
+                <button type="button" data-dl-req-pdf="${r.id}" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-900 text-white hover:bg-blue-800">결재용 PDF</button>
+              </div>
             ` : ''}
           </div>`;
         }).join('');
@@ -3039,7 +3082,7 @@ service cloud.firestore {
       function getRequestCategoryBadge(currentCode, requestedCode) {
         const isOtReq = ['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
         const isShiftReq = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
-        const isLeaveOrEduCur = ['연차', '교육', '대휴', '출장', '휴'].includes(currentCode);
+        const isLeaveOrEduCur = ['연차', '반차', '교육', '대휴', '출장', '휴'].includes(currentCode);
         if (isOtReq) {
           return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">연장근무 신청</span>';
         }
@@ -3074,7 +3117,7 @@ service cloud.firestore {
 
         const impact = evaluateChangeImpact(staffId, day, code);
         const origCode = getOriginalShiftFor(staffId, day);
-        const isCancelableCur = ['연차', '교육', '대휴', '출장', '휴'].includes(impact.prevCode);
+        const isCancelableCur = ['연차', '반차', '교육', '대휴', '출장', '휴'].includes(impact.prevCode);
         if (restoreBar) {
           if (isCancelableCur) {
             const hasOrigWork = origCode && origCode !== impact.prevCode && ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(origCode);
@@ -3163,8 +3206,14 @@ service cloud.firestore {
                 </button>
               </div>
             ` : r.status === 'approved' ? `
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-revoke-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 disabled:opacity-50">
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" data-dl-req-jpg="${r.id}" class="px-3 py-2 rounded-lg text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">
+                  결재용 JPG
+                </button>
+                <button type="button" data-dl-req-pdf="${r.id}" class="px-3 py-2 rounded-lg text-xs font-semibold bg-blue-900 text-white hover:bg-blue-800">
+                  결재용 PDF
+                </button>
+                <button type="button" data-revoke-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 disabled:opacity-50">
                   승인 취소 (원복)
                 </button>
               </div>
@@ -3219,11 +3268,11 @@ service cloud.firestore {
       }
 
       function exportCsv() {
-        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '연차', '휴무', '근무', '휴일', '연장', '야간', '연장합계', '근무시간'];
+        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '반차', '연차', '휴무', '근무', '휴일', '연장', '야간', '연장합계', '근무시간'];
         const rows = [headers];
         for (const s of curM().staff) {
           const st = computeStaffStats(s.shifts);
-          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.leave, st.off, st.work, st.holWork, st.ot.toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
+          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.halfLeave, st.leave, st.off, st.work, st.holWork, st.ot.toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
         }
         const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3245,7 +3294,11 @@ service cloud.firestore {
         for (const week of getWeekBuckets(curDays())) {
           let wBase = 0;
           for (const day of week) {
-            if (WORK_CODES.has(staffObj.shifts[day - 1])) {
+            const sc = staffObj.shifts[day - 1];
+            if (sc === '반차') {
+              wBase += 4;
+              if (wBase > 40) weeklyExcessDays.add(day);
+            } else if (WORK_CODES.has(sc)) {
               wBase += 8;
               if (wBase > 40) weeklyExcessDays.add(day);
             }
@@ -3261,7 +3314,7 @@ service cloud.firestore {
 
           let timeStr = '06:00 ~ 15:00';
           let defaultDesc = '근무';
-          let holH = isHol && WORK_CODES.has(code) ? 8 : 0;
+          let holH = isHol && WORK_CODES.has(code) ? (code === '반차' ? 4 : 8) : 0;
           let ot15 = 0;
           let ot10 = 0;
           let nightH = 0;
@@ -3305,6 +3358,10 @@ service cloud.firestore {
             timeStr = '06:00 ~ 15:00';
             defaultDesc = '식사 지원 및 위생관리';
             if (isWeeklyExcess) ot15 = 8;
+          } else if (code === '반차') {
+            timeStr = '06:00 ~ 10:00 / 12:00 ~ 16:00';
+            defaultDesc = '식사 지원 및 위생관리';
+            if (isWeeklyExcess) ot15 = 4;
           } else if (isWeeklyExcess) {
             defaultDesc = `주 40시간 초과 연장근무 (${code})`;
             ot15 = 8;
@@ -4151,7 +4208,7 @@ service cloud.firestore {
   .top-bar p { margin: 2px 0 0; font-size: 10px; color: #475569; }
   .meta { text-align: right; font-size: 10px; color: #475569; }
   .print-btn { margin-bottom: 10px; padding: 6px 14px; background: #1e3a8a; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
-  table { border-collapse: collapse; width: 100%; font-size: 9px; text-align: center; margin-bottom: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 9px; text-align: center; margin-bottom: 10px; border: 2.5px solid #1e3a8a; }
   th, td { border: 1px solid #cbd5e1; padding: 2.5px 2px; white-space: nowrap; }
   .bg-blue-900 { background: #1e3a8a; color: #fff; }
   .bg-slate-800 { background: #1e293b; color: #fff; }
@@ -4160,6 +4217,7 @@ service cloud.firestore {
   .bg-slate-50, .bg-\[\#f8fafc\] { background: #f8fafc; }
   .bg-\[\#eff6ff\], .bg-blue-50 { background: #eff6ff; }
   .bg-amber-50 { background: #fffbeb; }
+  .bg-emerald-50 { background: #ecfdf5; }
   .bg-\[\#fee2e2\] { background: #fee2e2; color: #dc2626; }
   .bg-\[\#dbeafe\] { background: #dbeafe; color: #1d4ed8; }
   .cell-trip { background: #fef9c3 !important; }
@@ -4169,11 +4227,13 @@ service cloud.firestore {
   .cell-e { color: #111827; } .cell-e2 { color: #475569; font-weight: 700; } .cell-e3 { color: #334155; font-weight: 700; }
   .cell-n { color: #1d4ed8; } .cell-n2 { color: #2563eb; font-weight: 700; } .cell-n3 { color: #1d4ed8; font-weight: 700; }
   .cell-leave { color: #c2410c; font-weight: 700; }
+  .cell-half-leave { background: #fff7ed; color: #ea580c; font-weight: 700; }
   .cell-alt-off { background: #faf5ff; color: #7e22ce; font-weight: 700; }
   .cell-edu { background: #f0f9ff; color: #0369a1; font-weight: 700; }
   .cell-biz { background: #ecfdf5; color: #047857; font-weight: 700; }
   .floor-divider td { border-bottom: 2px solid #1e3a8a !important; }
   .summary-divider { border-left: 3px solid #ea580c !important; }
+  .header-divider { border-bottom: 2.5px solid #1e3a8a !important; }
   .pending-dot { display: none; }
   @media print { .no-print { display: none !important; } body { margin: 0; } }
 </style></head><body>
@@ -4216,6 +4276,7 @@ ${verifyHtml}
         else if (cls.includes('bg-slate-100')) { bg = '#f1f5f9'; }
         else if (cls.includes('bg-[#eff6ff]') || cls.includes('bg-blue-50')) { bg = '#eff6ff'; }
         else if (cls.includes('bg-amber-50')) { bg = '#fffbeb'; }
+        else if (cls.includes('bg-emerald-50')) { bg = '#ecfdf5'; }
         else if (cls.includes('bg-[#f8fafc]') || cls.includes('bg-slate-50')) { bg = '#f8fafc'; }
 
         if (cls.includes('cell-off')) { bg = '#e5e7eb'; color = '#374151'; bold = false; }
@@ -4230,6 +4291,7 @@ ${verifyHtml}
         else if (cls.includes('cell-n2')) { color = '#2563eb'; bold = true; }
         else if (cls.includes('cell-n')) { color = '#1d4ed8'; }
         if (cls.includes('cell-leave')) { color = '#c2410c'; bold = true; }
+        if (cls.includes('cell-half-leave')) { bg = '#fff7ed'; color = '#ea580c'; bold = true; }
         if (cls.includes('cell-alt-off')) { bg = '#faf5ff'; color = '#7e22ce'; bold = true; }
         if (cls.includes('cell-edu')) { bg = '#f0f9ff'; color = '#0369a1'; bold = true; }
         if (cls.includes('cell-biz')) { bg = '#ecfdf5'; color = '#047857'; bold = true; }
@@ -4252,7 +4314,8 @@ ${verifyHtml}
         const align = cls.includes('text-left') ? 'left' : cls.includes('text-right') ? 'right' : 'center';
         const isFloorDivider = cell.parentElement && (cell.parentElement.className || '').includes('floor-divider');
         const isSummaryDivider = cls.includes('summary-divider');
-        return { bg, color, bold, fontSize, align, isFloorDivider, isSummaryDivider };
+        const isHeaderDivider = cls.includes('header-divider');
+        return { bg, color, bold, fontSize, align, isFloorDivider, isSummaryDivider, isHeaderDivider };
       }
 
       function parseTableLayout(tableEl, colWidths, defaultRowH, titleRowH) {
@@ -4330,6 +4393,14 @@ ${verifyHtml}
             ctx.lineTo(x + w, y + h - 0.5);
             ctx.stroke();
           }
+          if (item.style.isHeaderDivider) {
+            ctx.beginPath();
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 2.5;
+            ctx.moveTo(x, y + h - 1);
+            ctx.lineTo(x + w, y + h - 1);
+            ctx.stroke();
+          }
           if (item.style.isSummaryDivider) {
             ctx.beginPath();
             ctx.strokeStyle = '#ea580c';
@@ -4359,6 +4430,10 @@ ${verifyHtml}
             }
           }
         }
+        // Bold outer table border
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(startX + 1.25, startY + 1.25, layout.totalW - 2.5, layout.totalH - 2.5);
       }
 
       async function captureScheduleCanvas() {
@@ -4367,8 +4442,8 @@ ${verifyHtml}
         const gapH = 26;
         const footerH = 22;
 
-        // Column widths: 순번, 층, 성명, 31 days, 20 summary cols
-        const mainColW = [36, 54, 58, ...Array(curNdays()).fill(31), 32, 32, 32, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 36, 34, 40, 40, 50, 54];
+        // Column widths: 순번, 층, 성명, 31 days, 21 summary cols
+        const mainColW = [36, 54, 58, ...Array(curNdays()).fill(31), 32, 32, 32, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 36, 34, 40, 40, 50, 54];
         const verifyColW = [132, ...Array(curNdays()).fill(31)];
 
         const mainTable = document.getElementById('main-schedule-table');
@@ -4454,9 +4529,9 @@ ${verifyHtml}
         let theadHtml = `<thead>
           <tr><th colspan="${curNdays() + 3}" class="bg-blue-900 text-white font-bold text-base">2027년 ${curMonth()}월 생활실 근무표</th></tr>
           <tr>
-            <th rowspan="2" class="bg-blue-900 text-white font-semibold">순번</th>
-            <th rowspan="2" class="bg-blue-900 text-white font-semibold">층</th>
-            <th rowspan="2" class="bg-blue-900 text-white font-semibold">성명</th>`;
+            <th rowspan="2" class="header-divider bg-blue-900 text-white font-semibold">순번</th>
+            <th rowspan="2" class="header-divider bg-blue-900 text-white font-semibold">층</th>
+            <th rowspan="2" class="header-divider bg-blue-900 text-white font-semibold">성명</th>`;
         for (const d of curDays()) {
           let cls = 'bg-white text-slate-900';
           if (d.isHoliday || d.dow === '일') cls = 'bg-[#fee2e2] text-[#dc2626]';
@@ -4468,7 +4543,7 @@ ${verifyHtml}
           let cls = 'bg-white text-slate-700';
           if (d.isHoliday || d.dow === '일') cls = 'bg-[#fee2e2] text-[#dc2626]';
           else if (d.dow === '토') cls = 'bg-[#dbeafe] text-[#1d4ed8]';
-          theadHtml += `<th class="${cls} font-semibold text-[10px]">${d.dow}</th>`;
+          theadHtml += `<th class="header-divider ${cls} font-semibold text-[10px]">${d.dow}</th>`;
         }
         theadHtml += '</tr></thead>';
 
@@ -4478,11 +4553,13 @@ ${verifyHtml}
         let tbodyHtml = '<tbody>';
         bandOrdered.forEach((s, idx) => {
           const senior = isSeniorStaff(s);
+          const isNewbie = Number(s.id) === 21 || s.floor === '신규';
           const isDivider = (!senior && s.id === 9) || (!senior && idx === bandRotating.length - 1 && bandSeniors.length > 0);
-          const floorBg = senior ? 'bg-amber-50' : (s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]');
-          const floorText = senior ? `${s.floor} 선임` : s.floor;
+          const floorBg = isNewbie ? 'bg-emerald-50' : (senior ? 'bg-amber-50' : (s.floor === '3층' ? 'bg-[#f8fafc]' : 'bg-[#eff6ff]'));
+          const floorText = isNewbie ? '신규' : (senior ? `${s.floor} 선임` : s.floor);
+          const seqText = isNewbie ? '신규' : (senior ? '선임' : s.id);
           tbodyHtml += `<tr class="${isDivider ? 'floor-divider' : ''}">
-            <td class="${floorBg} text-slate-700 font-medium">${senior ? '선임' : s.id}</td>
+            <td class="${floorBg} text-slate-700 font-medium">${seqText}</td>
             <td class="${floorBg} text-slate-900 font-bold">${floorText}</td>
             <td class="${floorBg} text-slate-900 font-semibold">${s.name}</td>`;
           for (let d = 1; d <= curNdays(); d++) {
@@ -4548,6 +4625,346 @@ ${verifyHtml}
         pdf.addImage(imgData, 'JPEG', offsetX, offsetY, drawW, drawH, undefined, 'FAST');
         pdf.save(filename);
       }
+
+      function getShiftTimeLabel(code, prevCode) {
+        const map = {
+          'D': '06:00~15:00 (8h)',
+          'E': '12:00~21:00 (8h)',
+          'N': '21:00~06:00 (8h)',
+          'D2': '06:00~17:00 (10h · +2h)',
+          'E2': '10:00~21:00 (10h · +2h)',
+          'N2': '19:00~06:00 (10h · +2h)',
+          'D3': '06:00~18:00 (11h · +3h)',
+          'E3': '09:00~21:00 (11h · +3h)',
+          'N3': '18:00~06:00 (11h · +3h)',
+          '연차': '전일 연차휴가',
+          '대휴': '대체휴무',
+          '교육': '교육 (8h 인정)',
+          '출장': '출장 (8h 인정)',
+          '휴': '휴무'
+        };
+        if (code === '반차') {
+          if (prevCode === 'D' || prevCode === 'D2' || prevCode === 'D3') return '10:00~15:00 반차 (06:00~10:00 근무)';
+          if (prevCode === 'E' || prevCode === 'E2' || prevCode === 'E3') return '16:00~21:00 반차 (12:00~16:00 근무)';
+          return '반차 (4h 근무)';
+        }
+        return map[code] || code;
+      }
+
+      function getRequestTypeText(currentCode, requestedCode) {
+        if (['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode)) return '연장근무 신청';
+        if (['연차', '반차', '대휴', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
+        if (['연차', '반차', '대휴', '교육', '출장', '휴'].includes(requestedCode)) return `${requestedCode} 신청`;
+        return '근무변경 신청';
+      }
+
+      function captureApprovalDocCanvas(req) {
+        const s = curM().staff.find(x => x.id === req.staffId);
+        const dayInfo = curDays()[req.day - 1] || { day: req.day, dow: '' };
+        const W = 860;
+        const H = 1180;
+        const scale = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = W * scale;
+        canvas.height = H * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        const font = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer document frame
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
+
+        // Top header bar
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(24, 24, W - 48, 10);
+
+        const padX = 52;
+        let y = 58;
+
+        // Title & subtitle (left) + Approval stamp box (right)
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `700 24px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('근무변경(연차·휴가) 승인 내역서', padX, y + 6);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = `500 12.5px ${font}`;
+        ctx.fillText(`2027년 ${curMonth()}월 생활실 근무표 · 희망이음 전자결재 첨부용`, padX, y + 40);
+
+        // Approval box (담당 / 과장 / 국장 / 원장)
+        const boxW = 240;
+        const boxX = W - padX - boxW;
+        const boxY = y;
+        const colW = boxW / 4;
+        const labels = ['담당', '과장', '국장', '원장'];
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fillRect(boxX, boxY, boxW, 24);
+        ctx.strokeRect(boxX, boxY, boxW, 74);
+        ctx.beginPath();
+        ctx.moveTo(boxX, boxY + 24);
+        ctx.lineTo(boxX + boxW, boxY + 24);
+        for (let i = 1; i < 4; i++) {
+          ctx.moveTo(boxX + colW * i, boxY);
+          ctx.lineTo(boxX + colW * i, boxY + 74);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#1e293b';
+        ctx.font = `700 11.5px ${font}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        labels.forEach((lb, i) => ctx.fillText(lb, boxX + colW * i + colW / 2, boxY + 12.5));
+
+        y += 96;
+
+        // Divider
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(W - padX, y);
+        ctx.stroke();
+        y += 22;
+
+        // Section 1: 신청 및 승인 기본 정보
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = `700 15px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('1. 신청 및 승인 상세 내역', padX, y);
+        y += 26;
+
+        const tblW = W - padX * 2;
+        const lw = 155;
+        const rw = tblW - lw;
+        const dateLabel = `2027년 ${String(curMonth()).padStart(2, '0')}월 ${String(req.day).padStart(2, '0')}일 (${dayInfo.dow})${dayInfo.isHoliday ? ' · 법정공휴일' : ''}`;
+        const prevTime = getShiftTimeLabel(req.currentCode);
+        const newTime = getShiftTimeLabel(req.requestedCode, req.currentCode);
+        const approvedDate = req.approvedAt ? req.approvedAt.slice(0, 16).replace('T', ' ') : new Date().toISOString().slice(0, 10);
+
+        const infoRows = [
+          ['소속 / 성명', `${s ? s.floor : ''} ${s ? s.name : ''}`],
+          ['해당 일자', dateLabel],
+          ['신청 구분', getRequestTypeText(req.currentCode, req.requestedCode)],
+          ['기존 근무', `${req.currentCode}  (${prevTime})`],
+          ['변경(승인) 근무', `${req.requestedCode}  (${newTime})`],
+          ['신청 사유', req.reason ? req.reason : '(사유 미입력)'],
+          ['처리 상태', `승인 완료 · 근무표 반영됨 (승인일시: ${approvedDate})`]
+        ];
+
+        const infoStartY = y;
+        infoRows.forEach((pair, idx) => {
+          const rh = idx === 5 ? 54 : 38;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(padX, y, lw, rh);
+          ctx.fillStyle = idx === 4 ? '#eff6ff' : '#ffffff';
+          ctx.fillRect(padX + lw, y, rw, rh);
+
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(padX, y, lw, rh);
+          ctx.strokeRect(padX + lw, y, rw, rh);
+
+          ctx.fillStyle = '#334155';
+          ctx.font = `700 13px ${font}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pair[0], padX + lw / 2, y + rh / 2);
+
+          ctx.fillStyle = idx === 4 ? '#1e3a8a' : (idx === 6 ? '#047857' : '#0f172a');
+          ctx.font = `${idx === 4 || idx === 6 ? '700' : '500'} 13px ${font}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(pair[1], padX + lw + 16, y + rh / 2, rw - 28);
+          y += rh;
+        });
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padX, infoStartY, tblW, y - infoStartY);
+
+        y += 28;
+
+        // Section 2: 파트너 근무조 연계 변경 내역
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = `700 15px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('2. 파트너 근무조 연계 변경 내역', padX, y);
+        y += 26;
+
+        const pList = (Array.isArray(req.partnerChanges) && req.partnerChanges.length > 0)
+          ? req.partnerChanges.map(c => ({ ...c, kind: '자동 연장·대체' }))
+          : ((Array.isArray(req.partnerReverts) && req.partnerReverts.length > 0)
+              ? req.partnerReverts.map(c => ({ ...c, kind: '원상 복귀' }))
+              : []);
+
+        const pCols = [130, 140, 210, tblW - 480];
+        const pHeaders = ['파트너 성명', '변경 유형', '근무 변경', '변경 후 근무시간'];
+        const pStartY = y;
+        let cx = padX;
+        pHeaders.forEach((h, i) => {
+          ctx.fillStyle = '#1e3a8a';
+          ctx.fillRect(cx, y, pCols[i], 32);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(cx, y, pCols[i], 32);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `700 12.5px ${font}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(h, cx + pCols[i] / 2, y + 16);
+          cx += pCols[i];
+        });
+        y += 32;
+
+        if (pList.length === 0) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(padX, y, tblW, 38);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.strokeRect(padX, y, tblW, 38);
+          ctx.fillStyle = '#64748b';
+          ctx.font = `500 12.5px ${font}`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('해당 없음 (비공휴일 월요일 또는 파트너 근무 변동 없음)', padX + tblW / 2, y + 19);
+          y += 38;
+        } else {
+          pList.forEach(pc => {
+            cx = padX;
+            const vals = [pc.name, pc.kind, `${pc.prevCode}  →  ${pc.newCode}`, getShiftTimeLabel(pc.newCode)];
+            vals.forEach((v, i) => {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(cx, y, pCols[i], 36);
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.strokeRect(cx, y, pCols[i], 36);
+              ctx.fillStyle = i === 2 ? '#1e3a8a' : '#0f172a';
+              ctx.font = `${i === 2 ? '700' : '500'} 12.5px ${font}`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(v, cx + pCols[i] / 2, y + 18, pCols[i] - 12);
+              cx += pCols[i];
+            });
+            y += 36;
+          });
+        }
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padX, pStartY, tblW, y - pStartY);
+
+        y += 28;
+
+        // Section 3: 해당 일자 소속 층 근무 배정 현황 (반영 후)
+        const floorName = s ? s.floor : '';
+        const floorStaff = curM().staff.filter(x => !isSeniorStaff(x) && x.floor === floorName);
+        const workingCnt = floorStaff.filter(x => WORK_CODES.has(x.shifts[req.day - 1])).length;
+
+        ctx.fillStyle = '#1e3a8a';
+        ctx.font = `700 15px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(`3. 해당 일자 ${floorName} 근무 배정 현황 (반영 후 · 근무 인원 ${workingCnt}명)`, padX, y);
+        y += 26;
+
+        if (floorStaff.length > 0) {
+          const fStartY = y;
+          const cellW = tblW / floorStaff.length;
+          // Name row
+          floorStaff.forEach((fs, i) => {
+            const fx = padX + cellW * i;
+            const isTarget = fs.id === req.staffId;
+            ctx.fillStyle = isTarget ? '#dbeafe' : '#f1f5f9';
+            ctx.fillRect(fx, y, cellW, 32);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(fx, y, cellW, 32);
+            ctx.fillStyle = isTarget ? '#1e3a8a' : '#1e293b';
+            ctx.font = `700 12.5px ${font}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fs.name, fx + cellW / 2, y + 16);
+          });
+          y += 32;
+          // Shift row
+          floorStaff.forEach((fs, i) => {
+            const fx = padX + cellW * i;
+            const code = fs.shifts[req.day - 1];
+            const isTarget = fs.id === req.staffId;
+            ctx.fillStyle = isTarget ? '#eff6ff' : (code === '휴' ? '#e5e7eb' : '#ffffff');
+            ctx.fillRect(fx, y, cellW, 38);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.strokeRect(fx, y, cellW, 38);
+            ctx.fillStyle = isTarget ? '#1d4ed8' : (code === '연차' || code === '반차' ? '#ea580c' : '#0f172a');
+            ctx.font = `700 13.5px ${font}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(code, fx + cellW / 2, y + 19);
+          });
+          y += 38;
+          ctx.strokeStyle = '#1e3a8a';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(padX, fStartY, tblW, y - fStartY);
+        }
+
+        // Confirmation note & Footer
+        y += 36;
+        ctx.fillStyle = '#334155';
+        ctx.font = `500 13px ${font}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText('위와 같이 생활실 근무표 변경(연차·휴가) 사항이 승인·반영되었음을 확인합니다.', W / 2, y);
+
+        const now = new Date();
+        const pad2 = n => String(n).padStart(2, '0');
+        const tsStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        ctx.fillStyle = '#64748b';
+        ctx.font = `500 11.5px ${font}`;
+        ctx.textAlign = 'left';
+        ctx.fillText('2027년 생활실 근무표 관리 시스템 (희망이음 전자결재 첨부서류)', padX, H - 56);
+        ctx.textAlign = 'right';
+        ctx.fillText(`출력일시: ${tsStr}`, W - padX, H - 56);
+
+        return canvas;
+      }
+
+      function downloadApprovedRequest(reqId, format) {
+        const req = curM().requests.find(r => String(r.id) === String(reqId));
+        if (!req || req.status !== 'approved') {
+          showToast('승인 완료된 건만 다운로드할 수 있습니다.', 'warn');
+          return;
+        }
+        const s = curM().staff.find(x => x.id === req.staffId);
+        const safeName = s ? s.name : '직원';
+        const baseName = `2027년_${curMonth()}월_${req.day}일_근무변경승인서_${safeName}_${req.requestedCode}`;
+        try {
+          const canvas = captureApprovalDocCanvas(req);
+          if (format === 'pdf') {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+              showToast('PDF 라이브러리를 불러오는 중입니다.', 'warn');
+              return;
+            }
+            saveCanvasAsPdf(canvas, `${baseName}.pdf`, 'portrait');
+            showToast(`${safeName} 근무변경 승인 내역서 PDF가 저장되었습니다.`);
+          } else {
+            const url = canvas.toDataURL('image/jpeg', 0.95);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${baseName}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast(`${safeName} 근무변경 승인 내역서 JPG가 저장되었습니다.`);
+          }
+        } catch (err) {
+          showToast('승인 내역서 파일 생성 중 오류가 발생했습니다.', 'error');
+        }
+      }
+
 
       function openImageShareModal(canvas, filename, titleText) {
         const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
@@ -4808,7 +5225,7 @@ ${clone.outerHTML}
         if (s) {
           const prevCode = s.shifts[modalEditCtx.day - 1];
           s.shifts[modalEditCtx.day - 1] = modalEditCtx.selectedCode;
-          const pChanges = applyPartnerAutoExtension(s.id, modalEditCtx.day, modalEditCtx.selectedCode);
+          const pChanges = applyPartnerAutoExtension(s.id, modalEditCtx.day, modalEditCtx.selectedCode, prevCode);
           const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, modalEditCtx.day, prevCode, modalEditCtx.selectedCode) : [];
           saveState();
           closeAdminEditModal();
@@ -4918,8 +5335,12 @@ ${clone.outerHTML}
         renderAll();
       });
 
-      // My Requests List Delegation (Edit / Cancel)
+      // My Requests List Delegation (Edit / Cancel / Download)
       document.getElementById('my-requests-list').addEventListener('click', (e) => {
+        const jpgBtn = e.target.closest('[data-dl-req-jpg]');
+        if (jpgBtn) { downloadApprovedRequest(jpgBtn.dataset.dlReqJpg, 'jpg'); return; }
+        const pdfBtn = e.target.closest('[data-dl-req-pdf]');
+        if (pdfBtn) { downloadApprovedRequest(pdfBtn.dataset.dlReqPdf, 'pdf'); return; }
         const editBtn = e.target.closest('[data-edit-req]');
         if (editBtn) {
           const req = curM().requests.find(r => String(r.id) === editBtn.dataset.editReq);
@@ -4996,6 +5417,10 @@ ${clone.outerHTML}
       });
 
       document.getElementById('admin-approvals-list').addEventListener('click', (e) => {
+        const jpgBtn = e.target.closest('[data-dl-req-jpg]');
+        if (jpgBtn) { downloadApprovedRequest(jpgBtn.dataset.dlReqJpg, 'jpg'); return; }
+        const pdfBtn = e.target.closest('[data-dl-req-pdf]');
+        if (pdfBtn) { downloadApprovedRequest(pdfBtn.dataset.dlReqPdf, 'pdf'); return; }
         const appBtn = e.target.closest('[data-approve-req]');
         if (appBtn) {
           const req = curM().requests.find(r => String(r.id) === appBtn.dataset.approveReq);
@@ -5004,10 +5429,11 @@ ${clone.outerHTML}
           if (s) {
             const prevCode = s.shifts[req.day - 1];
             s.shifts[req.day - 1] = req.requestedCode;
-            const pChanges = applyPartnerAutoExtension(s.id, req.day, req.requestedCode);
+            const pChanges = applyPartnerAutoExtension(s.id, req.day, req.requestedCode, prevCode);
             const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, req.day, prevCode, req.requestedCode) : [];
             req.partnerChanges = pChanges;
             req.partnerReverts = pReverts;
+            req.approvedAt = new Date().toISOString();
             req.status = 'approved';
             saveState();
             renderAll();
@@ -5304,7 +5730,7 @@ ${clone.outerHTML}
           const k = String(m);
           const pm = parsed.months[k];
           const expectedDays = INITIAL_DATA_2027[k].days.length;
-          if (pm && Array.isArray(pm.staff) && (pm.staff.length === 18 || pm.staff.length === 20) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
+          if (pm && Array.isArray(pm.staff) && (pm.staff.length >= 18 && pm.staff.length <= 21) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
             months[k] = {
               staff: ensureSeniorStaffInMonth(m, pm.staff.map(s => ({ id: Number(s.id), floor: String(s.floor), name: String(s.name), isSenior: Boolean(s.isSenior || Number(s.id) >= 19), shifts: s.shifts.slice() }))),
               requests: dedupePendingRequests(pm.requests),
