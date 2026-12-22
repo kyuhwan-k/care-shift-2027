@@ -475,6 +475,9 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
     .floor-divider td {
       border-bottom: 2px solid #1e3a8a !important;
     }
+    .summary-divider {
+      border-left: 3px solid #ea580c !important;
+    }
 
     .shift-cell {
       cursor: pointer;
@@ -500,10 +503,13 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       font-weight: 700;
     }
     .cell-d { color: #0f766e; font-weight: 500; }
+    .cell-d2 { color: #0d9488; font-weight: 700; }
     .cell-d3 { color: #0f766e; font-weight: 700; }
     .cell-e { color: #111827; font-weight: 500; }
+    .cell-e2 { color: #475569; font-weight: 700; }
     .cell-e3 { color: #334155; font-weight: 700; }
     .cell-n { color: #1d4ed8; font-weight: 500; }
+    .cell-n2 { color: #2563eb; font-weight: 700; }
     .cell-n3 { color: #1d4ed8; font-weight: 700; }
     .cell-leave { color: #c2410c; font-weight: 700; }
     .cell-alt-off { background-color: #faf5ff; color: #7e22ce; font-weight: 700; }
@@ -822,9 +828,12 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <li><strong class="text-slate-900">D (주간)</strong>: 06:00~15:00 · 휴게 1h · 실근무 8h</li>
               <li><strong class="text-slate-900">E (저녁)</strong>: 12:00~21:00 · 휴게 1h · 실근무 8h</li>
               <li><strong class="text-slate-900">N (야간)</strong>: 21:00~06:00 · 휴게 1h · 실근무 8h (야간가산 2.3h)</li>
-              <li><strong class="text-blue-800">D3 (주간연장)</strong>: 06:00~18:00 · 실근무 11h (기본 8h + 연장 3h)</li>
-              <li><strong class="text-slate-800">E3 (저녁연장)</strong>: 09:00~21:00 · 실근무 11h (기본 8h + 연장 3h)</li>
-              <li><strong class="text-blue-800">N3 (야간연장)</strong>: 18:00~06:00 · 실근무 11h (연장 3h + 야간 2.3h)</li>
+              <li><strong class="text-teal-700">D2 (주간연장2)</strong>: 06:00~17:00 · 실근무 10h (기본 8h + 연장 2h)</li>
+              <li><strong class="text-slate-700">E2 (저녁연장2)</strong>: 10:00~21:00 · 실근무 10h (기본 8h + 연장 2h)</li>
+              <li><strong class="text-blue-700">N2 (야간연장2)</strong>: 19:00~06:00 · 실근무 10h (연장 2h + 야간 2.3h)</li>
+              <li><strong class="text-blue-800">D3 (주간연장3)</strong>: 06:00~18:00 · 실근무 11h (기본 8h + 연장 3h)</li>
+              <li><strong class="text-slate-800">E3 (저녁연장3)</strong>: 09:00~21:00 · 실근무 11h (기본 8h + 연장 3h)</li>
+              <li><strong class="text-blue-800">N3 (야간연장3)</strong>: 18:00~06:00 · 실근무 11h (연장 3h + 야간 2.3h)</li>
               <li><strong class="text-slate-900">교육·출장</strong>: 소정근로 8h 인정 · <strong class="text-slate-900">대휴·연차·휴</strong>: 휴무(0h)</li>
             </ul>
           </div>
@@ -920,10 +929,15 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
                   <option value="E">저녁 근무 (E)</option>
                   <option value="N">야간 근무 (N)</option>
                 </optgroup>
+                <optgroup label="연장근무 신청 (기본 8h + 연장 2h)">
+                  <option value="D2">D2 오후 연장 (06:00~17:00 · +2h)</option>
+                  <option value="E2">E2 오전 연장 (10:00~21:00 · +2h)</option>
+                  <option value="N2">N2 저녁 연장 (19:00~06:00 · +2h)</option>
+                </optgroup>
                 <optgroup label="연장근무 신청 (기본 8h + 연장 3h)">
-                  <option value="D3">주간 연장 (D3 · +3h)</option>
-                  <option value="E3">저녁 연장 (E3 · +3h)</option>
-                  <option value="N3">야간 연장 (N3 · +3h)</option>
+                  <option value="D3">D3 오후 연장 (06:00~18:00 · +3h)</option>
+                  <option value="E3">E3 오전 연장 (09:00~21:00 · +3h)</option>
+                  <option value="N3">N3 저녁 연장 (18:00~06:00 · +3h)</option>
                 </optgroup>
               </select>
             </div>
@@ -996,7 +1010,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 id="ot-section-title" class="text-base font-bold text-slate-900">2027년 1월 시간외 근무명령서 (생활복지팀)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">근무표의 D3·E3·N3·N 및 공휴일 근무 내역이 자동 집계되며, 근무내용을 직접 수정해 PDF·인쇄용으로 출력할 수 있습니다.</p>
+            <p class="text-xs text-slate-500 mt-0.5">근무표의 D2·E2·N2·D3·E3·N3·N 및 공휴일 근무 내역이 자동 집계되며, 근무내용을 직접 수정해 PDF·인쇄용으로 출력할 수 있습니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="flex items-center gap-1.5">
@@ -1742,6 +1756,8 @@ service cloud.firestore {
 
       function applyPartnerAutoExtension(staffId, day, newCode) {
         if (!PARTNER_TRIGGER_CODES.has(newCode)) return [];
+        const dayMeta = curDays()[day - 1];
+        if (dayMeta && dayMeta.dow === '월' && !dayMeta.isHoliday) return [];
         const partners = getShiftGroupPartners(staffId);
         const changes = [];
         const dayIdx = day - 1;
@@ -1784,6 +1800,8 @@ service cloud.firestore {
           delete logs[key];
           return reverts;
         }
+        const dayMeta = curDays()[day - 1];
+        if (dayMeta && dayMeta.dow === '월' && !dayMeta.isHoliday) return [];
         for (const p of partners) {
           const curCode = p.shifts[dayIdx];
           if (curCode === 'D3' || curCode === 'N3') {
@@ -1912,8 +1930,24 @@ service cloud.firestore {
           });
         }
       }
-      const WORK_CODES = new Set(['D', 'E', 'N', 'D3', 'E3', 'N3', '교육', '출장']);
-      const ALL_CODES = ['D', 'E', 'N', 'D3', 'E3', 'N3', '연차', '휴', '대휴', '교육', '출장'];
+      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장']);
+      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '연차', '휴', '대휴', '교육', '출장'];
+
+      function dedupePendingRequests(reqs) {
+        if (!Array.isArray(reqs)) return [];
+        const seenPending = new Set();
+        const result = [];
+        for (const r of reqs) {
+          if (!r || typeof r !== 'object') continue;
+          if (r.status === 'pending') {
+            const key = `${Number(r.staffId)}-${Number(r.day)}`;
+            if (seenPending.has(key)) continue;
+            seenPending.add(key);
+          }
+          result.push(r);
+        }
+        return result;
+      }
 
       const INITIAL_DATA_2027 = {"1": {"days": [{"day": 1, "dow": "금", "isHoliday": true}, {"day": 2, "dow": "토", "isHoliday": false}, {"day": 3, "dow": "일", "isHoliday": false}, {"day": 4, "dow": "월", "isHoliday": false}, {"day": 5, "dow": "화", "isHoliday": false}, {"day": 6, "dow": "수", "isHoliday": false}, {"day": 7, "dow": "목", "isHoliday": false}, {"day": 8, "dow": "금", "isHoliday": false}, {"day": 9, "dow": "토", "isHoliday": false}, {"day": 10, "dow": "일", "isHoliday": false}, {"day": 11, "dow": "월", "isHoliday": false}, {"day": 12, "dow": "화", "isHoliday": false}, {"day": 13, "dow": "수", "isHoliday": false}, {"day": 14, "dow": "목", "isHoliday": false}, {"day": 15, "dow": "금", "isHoliday": false}, {"day": 16, "dow": "토", "isHoliday": false}, {"day": 17, "dow": "일", "isHoliday": false}, {"day": 18, "dow": "월", "isHoliday": false}, {"day": 19, "dow": "화", "isHoliday": false}, {"day": 20, "dow": "수", "isHoliday": false}, {"day": 21, "dow": "목", "isHoliday": false}, {"day": 22, "dow": "금", "isHoliday": false}, {"day": 23, "dow": "토", "isHoliday": false}, {"day": 24, "dow": "일", "isHoliday": false}, {"day": 25, "dow": "월", "isHoliday": false}, {"day": 26, "dow": "화", "isHoliday": false}, {"day": 27, "dow": "수", "isHoliday": false}, {"day": 28, "dow": "목", "isHoliday": false}, {"day": 29, "dow": "금", "isHoliday": false}, {"day": 30, "dow": "토", "isHoliday": false}, {"day": 31, "dow": "일", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["D3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "D", "N", "N", "N", "N", "휴", "휴"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["N3", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["D3", "D3", "D3", "E", "휴", "휴", "N3", "N3", "N3", "D", "D", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["휴", "휴", "휴", "D", "D", "D", "D", "D", "D", "N", "N", "휴", "휴", "N", "N", "N", "N", "D", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["N3", "N3", "N3", "D", "휴", "휴", "D3", "D3", "D3", "E", "E", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "D", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["D3", "휴", "휴", "D", "D", "D", "D", "D", "D", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["N3", "휴", "휴", "D", "D", "D", "D", "D", "D", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "D", "N", "N", "N", "N", "휴", "휴"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["휴", "휴", "휴", "D", "D3", "D3", "D3", "N3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["D3", "D3", "D3", "E", "휴", "휴", "N3", "N3", "N3", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["휴", "휴", "휴", "D", "D", "D", "D", "D", "D", "E", "E", "휴", "휴", "N", "N", "N", "N", "D", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["N3", "N3", "N3", "N", "휴", "휴", "D3", "D3", "D3", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["휴", "휴", "D3", "E", "N3", "N3", "N3", "휴", "N3", "휴", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["휴", "D3", "N3", "N", "N3", "N3", "휴", "휴", "D3", "D3", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["휴", "N3", "휴", "D", "D3", "D3", "휴", "D3", "휴", "N3", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}]}, "2": {"days": [{"day": 1, "dow": "월", "isHoliday": false}, {"day": 2, "dow": "화", "isHoliday": false}, {"day": 3, "dow": "수", "isHoliday": false}, {"day": 4, "dow": "목", "isHoliday": false}, {"day": 5, "dow": "금", "isHoliday": false}, {"day": 6, "dow": "토", "isHoliday": true}, {"day": 7, "dow": "일", "isHoliday": true}, {"day": 8, "dow": "월", "isHoliday": true}, {"day": 9, "dow": "화", "isHoliday": true}, {"day": 10, "dow": "수", "isHoliday": false}, {"day": 11, "dow": "목", "isHoliday": false}, {"day": 12, "dow": "금", "isHoliday": false}, {"day": 13, "dow": "토", "isHoliday": false}, {"day": 14, "dow": "일", "isHoliday": false}, {"day": 15, "dow": "월", "isHoliday": false}, {"day": 16, "dow": "화", "isHoliday": false}, {"day": 17, "dow": "수", "isHoliday": false}, {"day": 18, "dow": "목", "isHoliday": false}, {"day": 19, "dow": "금", "isHoliday": false}, {"day": 20, "dow": "토", "isHoliday": false}, {"day": 21, "dow": "일", "isHoliday": false}, {"day": 22, "dow": "월", "isHoliday": false}, {"day": 23, "dow": "화", "isHoliday": false}, {"day": 24, "dow": "수", "isHoliday": false}, {"day": 25, "dow": "목", "isHoliday": false}, {"day": 26, "dow": "금", "isHoliday": false}, {"day": 27, "dow": "토", "isHoliday": false}, {"day": 28, "dow": "일", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "N3", "휴", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "휴", "D3", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N3", "N3", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["E", "휴", "휴", "N", "N", "N3", "휴", "D3", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["N", "휴", "휴", "D", "D", "D3", "D3", "휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["D", "휴", "휴", "E", "E", "N3", "휴", "D3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["D", "D", "D", "휴", "휴", "D3", "N3", "휴", "휴", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["N", "N", "N", "휴", "휴", "휴", "N3", "휴", "D3", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["E", "E", "E", "휴", "휴", "휴", "D3", "휴", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "N3", "휴", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "휴", "D3", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N3", "N3", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["N", "휴", "휴", "D", "D", "D3", "D3", "휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["E", "휴", "휴", "N", "N", "N3", "N3", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["D", "휴", "휴", "E", "E", "N3", "휴", "D3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["D", "D", "D", "휴", "휴", "D3", "휴", "D3", "휴", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["N", "N", "N", "휴", "휴", "휴", "D3", "휴", "D3", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["E", "E", "E", "휴", "휴", "휴", "N3", "휴", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}]}, "3": {"days": [{"day": 1, "dow": "월", "isHoliday": true}, {"day": 2, "dow": "화", "isHoliday": false}, {"day": 3, "dow": "수", "isHoliday": false}, {"day": 4, "dow": "목", "isHoliday": false}, {"day": 5, "dow": "금", "isHoliday": false}, {"day": 6, "dow": "토", "isHoliday": false}, {"day": 7, "dow": "일", "isHoliday": false}, {"day": 8, "dow": "월", "isHoliday": false}, {"day": 9, "dow": "화", "isHoliday": false}, {"day": 10, "dow": "수", "isHoliday": false}, {"day": 11, "dow": "목", "isHoliday": false}, {"day": 12, "dow": "금", "isHoliday": false}, {"day": 13, "dow": "토", "isHoliday": false}, {"day": 14, "dow": "일", "isHoliday": false}, {"day": 15, "dow": "월", "isHoliday": false}, {"day": 16, "dow": "화", "isHoliday": false}, {"day": 17, "dow": "수", "isHoliday": false}, {"day": 18, "dow": "목", "isHoliday": false}, {"day": 19, "dow": "금", "isHoliday": false}, {"day": 20, "dow": "토", "isHoliday": false}, {"day": 21, "dow": "일", "isHoliday": false}, {"day": 22, "dow": "월", "isHoliday": false}, {"day": 23, "dow": "화", "isHoliday": false}, {"day": 24, "dow": "수", "isHoliday": false}, {"day": 25, "dow": "목", "isHoliday": false}, {"day": 26, "dow": "금", "isHoliday": false}, {"day": 27, "dow": "토", "isHoliday": false}, {"day": 28, "dow": "일", "isHoliday": false}, {"day": 29, "dow": "월", "isHoliday": false}, {"day": 30, "dow": "화", "isHoliday": false}, {"day": 31, "dow": "수", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["휴", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["D3", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["N3", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["휴", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["D3", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["N3", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}]}, "4": {"days": [{"day": 1, "dow": "목", "isHoliday": false}, {"day": 2, "dow": "금", "isHoliday": false}, {"day": 3, "dow": "토", "isHoliday": false}, {"day": 4, "dow": "일", "isHoliday": false}, {"day": 5, "dow": "월", "isHoliday": false}, {"day": 6, "dow": "화", "isHoliday": false}, {"day": 7, "dow": "수", "isHoliday": false}, {"day": 8, "dow": "목", "isHoliday": false}, {"day": 9, "dow": "금", "isHoliday": false}, {"day": 10, "dow": "토", "isHoliday": false}, {"day": 11, "dow": "일", "isHoliday": false}, {"day": 12, "dow": "월", "isHoliday": false}, {"day": 13, "dow": "화", "isHoliday": false}, {"day": 14, "dow": "수", "isHoliday": false}, {"day": 15, "dow": "목", "isHoliday": false}, {"day": 16, "dow": "금", "isHoliday": false}, {"day": 17, "dow": "토", "isHoliday": false}, {"day": 18, "dow": "일", "isHoliday": false}, {"day": 19, "dow": "월", "isHoliday": false}, {"day": 20, "dow": "화", "isHoliday": false}, {"day": 21, "dow": "수", "isHoliday": false}, {"day": 22, "dow": "목", "isHoliday": false}, {"day": 23, "dow": "금", "isHoliday": false}, {"day": 24, "dow": "토", "isHoliday": false}, {"day": 25, "dow": "일", "isHoliday": false}, {"day": 26, "dow": "월", "isHoliday": false}, {"day": 27, "dow": "화", "isHoliday": false}, {"day": 28, "dow": "수", "isHoliday": false}, {"day": 29, "dow": "목", "isHoliday": false}, {"day": 30, "dow": "금", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}]}, "5": {"days": [{"day": 1, "dow": "토", "isHoliday": true}, {"day": 2, "dow": "일", "isHoliday": false}, {"day": 3, "dow": "월", "isHoliday": true}, {"day": 4, "dow": "화", "isHoliday": false}, {"day": 5, "dow": "수", "isHoliday": true}, {"day": 6, "dow": "목", "isHoliday": false}, {"day": 7, "dow": "금", "isHoliday": false}, {"day": 8, "dow": "토", "isHoliday": false}, {"day": 9, "dow": "일", "isHoliday": false}, {"day": 10, "dow": "월", "isHoliday": false}, {"day": 11, "dow": "화", "isHoliday": false}, {"day": 12, "dow": "수", "isHoliday": false}, {"day": 13, "dow": "목", "isHoliday": true}, {"day": 14, "dow": "금", "isHoliday": false}, {"day": 15, "dow": "토", "isHoliday": false}, {"day": 16, "dow": "일", "isHoliday": false}, {"day": 17, "dow": "월", "isHoliday": false}, {"day": 18, "dow": "화", "isHoliday": false}, {"day": 19, "dow": "수", "isHoliday": false}, {"day": 20, "dow": "목", "isHoliday": false}, {"day": 21, "dow": "금", "isHoliday": false}, {"day": 22, "dow": "토", "isHoliday": false}, {"day": 23, "dow": "일", "isHoliday": false}, {"day": 24, "dow": "월", "isHoliday": false}, {"day": 25, "dow": "화", "isHoliday": false}, {"day": 26, "dow": "수", "isHoliday": false}, {"day": 27, "dow": "목", "isHoliday": false}, {"day": 28, "dow": "금", "isHoliday": false}, {"day": 29, "dow": "토", "isHoliday": false}, {"day": 30, "dow": "일", "isHoliday": false}, {"day": 31, "dow": "월", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["휴", "휴", "휴", "D", "D3", "D", "D", "휴", "휴", "E", "E", "E", "D3", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["휴", "휴", "D3", "E", "D3", "E", "E", "휴", "휴", "N", "N", "N", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴", "D", "D", "D", "D3", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "휴", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["휴", "D", "D3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["D3", "E", "휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "휴", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["D3", "E", "휴", "E", "N3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["휴", "D", "휴", "D", "N3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["N3", "N", "N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["휴", "휴", "휴", "D", "D3", "D", "D", "휴", "휴", "E", "E", "E", "D3", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["휴", "휴", "휴", "E", "D3", "E", "E", "휴", "휴", "N", "N", "N", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["휴", "휴", "N3", "N", "N3", "N", "N", "휴", "휴", "D", "D", "D", "휴", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["휴", "D", "D3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["D3", "E", "휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "휴", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["D3", "E", "휴", "E", "N3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["휴", "D", "D3", "D", "휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["N3", "N", "N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}]}, "6": {"days": [{"day": 1, "dow": "화", "isHoliday": false}, {"day": 2, "dow": "수", "isHoliday": false}, {"day": 3, "dow": "목", "isHoliday": false}, {"day": 4, "dow": "금", "isHoliday": false}, {"day": 5, "dow": "토", "isHoliday": false}, {"day": 6, "dow": "일", "isHoliday": true}, {"day": 7, "dow": "월", "isHoliday": false}, {"day": 8, "dow": "화", "isHoliday": false}, {"day": 9, "dow": "수", "isHoliday": false}, {"day": 10, "dow": "목", "isHoliday": false}, {"day": 11, "dow": "금", "isHoliday": false}, {"day": 12, "dow": "토", "isHoliday": false}, {"day": 13, "dow": "일", "isHoliday": false}, {"day": 14, "dow": "월", "isHoliday": false}, {"day": 15, "dow": "화", "isHoliday": false}, {"day": 16, "dow": "수", "isHoliday": false}, {"day": 17, "dow": "목", "isHoliday": false}, {"day": 18, "dow": "금", "isHoliday": false}, {"day": 19, "dow": "토", "isHoliday": false}, {"day": 20, "dow": "일", "isHoliday": false}, {"day": 21, "dow": "월", "isHoliday": false}, {"day": 22, "dow": "화", "isHoliday": false}, {"day": 23, "dow": "수", "isHoliday": false}, {"day": 24, "dow": "목", "isHoliday": false}, {"day": 25, "dow": "금", "isHoliday": false}, {"day": 26, "dow": "토", "isHoliday": false}, {"day": 27, "dow": "일", "isHoliday": false}, {"day": 28, "dow": "월", "isHoliday": false}, {"day": 29, "dow": "화", "isHoliday": false}, {"day": 30, "dow": "수", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["휴", "휴", "E", "E", "E", "D3", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["휴", "휴", "N", "N", "N", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["휴", "휴", "D", "D", "D", "D3", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["N", "N", "휴", "휴", "D", "휴", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["E", "E", "휴", "휴", "N", "N3", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["D", "D", "휴", "휴", "E", "휴", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["휴", "휴", "N", "N", "N", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["휴", "휴", "E", "E", "E", "D3", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["휴", "휴", "D", "D", "D", "D3", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["N", "N", "휴", "휴", "D", "휴", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["E", "E", "휴", "휴", "N", "N3", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["D", "D", "휴", "휴", "E", "휴", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E"]}]}, "7": {"days": [{"day": 1, "dow": "목", "isHoliday": false}, {"day": 2, "dow": "금", "isHoliday": false}, {"day": 3, "dow": "토", "isHoliday": false}, {"day": 4, "dow": "일", "isHoliday": false}, {"day": 5, "dow": "월", "isHoliday": false}, {"day": 6, "dow": "화", "isHoliday": false}, {"day": 7, "dow": "수", "isHoliday": false}, {"day": 8, "dow": "목", "isHoliday": false}, {"day": 9, "dow": "금", "isHoliday": false}, {"day": 10, "dow": "토", "isHoliday": false}, {"day": 11, "dow": "일", "isHoliday": false}, {"day": 12, "dow": "월", "isHoliday": false}, {"day": 13, "dow": "화", "isHoliday": false}, {"day": 14, "dow": "수", "isHoliday": false}, {"day": 15, "dow": "목", "isHoliday": false}, {"day": 16, "dow": "금", "isHoliday": false}, {"day": 17, "dow": "토", "isHoliday": true}, {"day": 18, "dow": "일", "isHoliday": false}, {"day": 19, "dow": "월", "isHoliday": true}, {"day": 20, "dow": "화", "isHoliday": false}, {"day": 21, "dow": "수", "isHoliday": false}, {"day": 22, "dow": "목", "isHoliday": false}, {"day": 23, "dow": "금", "isHoliday": false}, {"day": 24, "dow": "토", "isHoliday": false}, {"day": 25, "dow": "일", "isHoliday": false}, {"day": 26, "dow": "월", "isHoliday": false}, {"day": 27, "dow": "화", "isHoliday": false}, {"day": 28, "dow": "수", "isHoliday": false}, {"day": 29, "dow": "목", "isHoliday": false}, {"day": 30, "dow": "금", "isHoliday": false}, {"day": 31, "dow": "토", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "휴", "E", "휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "휴", "D", "N3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "휴", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "휴", "E", "휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "휴", "D", "N3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "휴", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D"]}]}, "8": {"days": [{"day": 1, "dow": "일", "isHoliday": false}, {"day": 2, "dow": "월", "isHoliday": false}, {"day": 3, "dow": "화", "isHoliday": false}, {"day": 4, "dow": "수", "isHoliday": false}, {"day": 5, "dow": "목", "isHoliday": false}, {"day": 6, "dow": "금", "isHoliday": false}, {"day": 7, "dow": "토", "isHoliday": false}, {"day": 8, "dow": "일", "isHoliday": false}, {"day": 9, "dow": "월", "isHoliday": false}, {"day": 10, "dow": "화", "isHoliday": false}, {"day": 11, "dow": "수", "isHoliday": false}, {"day": 12, "dow": "목", "isHoliday": false}, {"day": 13, "dow": "금", "isHoliday": false}, {"day": 14, "dow": "토", "isHoliday": false}, {"day": 15, "dow": "일", "isHoliday": true}, {"day": 16, "dow": "월", "isHoliday": true}, {"day": 17, "dow": "화", "isHoliday": false}, {"day": 18, "dow": "수", "isHoliday": false}, {"day": 19, "dow": "목", "isHoliday": false}, {"day": 20, "dow": "금", "isHoliday": false}, {"day": 21, "dow": "토", "isHoliday": false}, {"day": 22, "dow": "일", "isHoliday": false}, {"day": 23, "dow": "월", "isHoliday": false}, {"day": 24, "dow": "화", "isHoliday": false}, {"day": 25, "dow": "수", "isHoliday": false}, {"day": 26, "dow": "목", "isHoliday": false}, {"day": 27, "dow": "금", "isHoliday": false}, {"day": 28, "dow": "토", "isHoliday": false}, {"day": 29, "dow": "일", "isHoliday": false}, {"day": 30, "dow": "월", "isHoliday": false}, {"day": 31, "dow": "화", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "휴", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N3", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D3", "휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "휴", "D3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "N3", "휴", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D3", "휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "휴", "N3", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D3", "휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N3", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "휴", "휴", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "N3", "휴", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D3", "휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "휴", "N3", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}]}, "9": {"days": [{"day": 1, "dow": "수", "isHoliday": false}, {"day": 2, "dow": "목", "isHoliday": false}, {"day": 3, "dow": "금", "isHoliday": false}, {"day": 4, "dow": "토", "isHoliday": false}, {"day": 5, "dow": "일", "isHoliday": false}, {"day": 6, "dow": "월", "isHoliday": false}, {"day": 7, "dow": "화", "isHoliday": false}, {"day": 8, "dow": "수", "isHoliday": false}, {"day": 9, "dow": "목", "isHoliday": false}, {"day": 10, "dow": "금", "isHoliday": false}, {"day": 11, "dow": "토", "isHoliday": false}, {"day": 12, "dow": "일", "isHoliday": false}, {"day": 13, "dow": "월", "isHoliday": false}, {"day": 14, "dow": "화", "isHoliday": true}, {"day": 15, "dow": "수", "isHoliday": true}, {"day": 16, "dow": "목", "isHoliday": true}, {"day": 17, "dow": "금", "isHoliday": false}, {"day": 18, "dow": "토", "isHoliday": false}, {"day": 19, "dow": "일", "isHoliday": false}, {"day": 20, "dow": "월", "isHoliday": false}, {"day": 21, "dow": "화", "isHoliday": false}, {"day": 22, "dow": "수", "isHoliday": false}, {"day": 23, "dow": "목", "isHoliday": false}, {"day": 24, "dow": "금", "isHoliday": false}, {"day": 25, "dow": "토", "isHoliday": false}, {"day": 26, "dow": "일", "isHoliday": false}, {"day": 27, "dow": "월", "isHoliday": false}, {"day": 28, "dow": "화", "isHoliday": false}, {"day": 29, "dow": "수", "isHoliday": false}, {"day": 30, "dow": "목", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "N3", "N3", "휴", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N3", "휴", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D3", "휴", "휴", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "휴", "N3", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "D3", "D3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "휴", "D3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "N3", "N3", "휴", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N3", "휴", "N3", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D3", "휴", "휴", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "휴", "D3", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "D3", "D3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "휴", "N3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}]}, "10": {"days": [{"day": 1, "dow": "금", "isHoliday": false}, {"day": 2, "dow": "토", "isHoliday": false}, {"day": 3, "dow": "일", "isHoliday": true}, {"day": 4, "dow": "월", "isHoliday": true}, {"day": 5, "dow": "화", "isHoliday": false}, {"day": 6, "dow": "수", "isHoliday": false}, {"day": 7, "dow": "목", "isHoliday": false}, {"day": 8, "dow": "금", "isHoliday": false}, {"day": 9, "dow": "토", "isHoliday": true}, {"day": 10, "dow": "일", "isHoliday": false}, {"day": 11, "dow": "월", "isHoliday": true}, {"day": 12, "dow": "화", "isHoliday": false}, {"day": 13, "dow": "수", "isHoliday": false}, {"day": 14, "dow": "목", "isHoliday": false}, {"day": 15, "dow": "금", "isHoliday": false}, {"day": 16, "dow": "토", "isHoliday": false}, {"day": 17, "dow": "일", "isHoliday": false}, {"day": 18, "dow": "월", "isHoliday": false}, {"day": 19, "dow": "화", "isHoliday": false}, {"day": 20, "dow": "수", "isHoliday": false}, {"day": 21, "dow": "목", "isHoliday": false}, {"day": 22, "dow": "금", "isHoliday": false}, {"day": 23, "dow": "토", "isHoliday": false}, {"day": 24, "dow": "일", "isHoliday": false}, {"day": 25, "dow": "월", "isHoliday": false}, {"day": 26, "dow": "화", "isHoliday": false}, {"day": 27, "dow": "수", "isHoliday": false}, {"day": 28, "dow": "목", "isHoliday": false}, {"day": 29, "dow": "금", "isHoliday": false}, {"day": 30, "dow": "토", "isHoliday": false}, {"day": 31, "dow": "일", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["D", "D", "D3", "휴", "휴", "휴", "E", "E", "휴", "E", "N3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["E", "E", "휴", "휴", "휴", "휴", "N", "N", "N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["N", "N", "휴", "N3", "휴", "휴", "D", "D", "휴", "D", "휴", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["휴", "N", "N3", "휴", "N", "N", "휴", "휴", "D3", "D", "휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["휴", "E", "N3", "휴", "E", "E", "휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["휴", "D", "D3", "휴", "D", "D", "휴", "휴", "D3", "E", "휴", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["E", "휴", "휴", "N3", "N", "N", "N", "N", "휴", "휴", "휴", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["N", "휴", "휴", "D3", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["E", "E", "휴", "휴", "휴", "휴", "N", "N", "N3", "N", "휴", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["D", "D", "D3", "휴", "휴", "휴", "E", "E", "휴", "E", "D3", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["N", "N", "휴", "N3", "휴", "휴", "D", "D", "휴", "D", "N3", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["휴", "N", "N3", "휴", "N", "N", "휴", "휴", "D3", "D", "휴", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["휴", "E", "N3", "휴", "E", "E", "휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["휴", "D", "D3", "휴", "D", "D", "휴", "휴", "D3", "E", "휴", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}]}, "11": {"days": [{"day": 1, "dow": "월", "isHoliday": false}, {"day": 2, "dow": "화", "isHoliday": false}, {"day": 3, "dow": "수", "isHoliday": false}, {"day": 4, "dow": "목", "isHoliday": false}, {"day": 5, "dow": "금", "isHoliday": false}, {"day": 6, "dow": "토", "isHoliday": false}, {"day": 7, "dow": "일", "isHoliday": false}, {"day": 8, "dow": "월", "isHoliday": false}, {"day": 9, "dow": "화", "isHoliday": false}, {"day": 10, "dow": "수", "isHoliday": false}, {"day": 11, "dow": "목", "isHoliday": false}, {"day": 12, "dow": "금", "isHoliday": false}, {"day": 13, "dow": "토", "isHoliday": false}, {"day": 14, "dow": "일", "isHoliday": false}, {"day": 15, "dow": "월", "isHoliday": false}, {"day": 16, "dow": "화", "isHoliday": false}, {"day": 17, "dow": "수", "isHoliday": false}, {"day": 18, "dow": "목", "isHoliday": false}, {"day": 19, "dow": "금", "isHoliday": false}, {"day": 20, "dow": "토", "isHoliday": false}, {"day": 21, "dow": "일", "isHoliday": false}, {"day": 22, "dow": "월", "isHoliday": false}, {"day": 23, "dow": "화", "isHoliday": false}, {"day": 24, "dow": "수", "isHoliday": false}, {"day": 25, "dow": "목", "isHoliday": false}, {"day": 26, "dow": "금", "isHoliday": false}, {"day": 27, "dow": "토", "isHoliday": false}, {"day": 28, "dow": "일", "isHoliday": false}, {"day": 29, "dow": "월", "isHoliday": false}, {"day": 30, "dow": "화", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N"]}]}, "12": {"days": [{"day": 1, "dow": "수", "isHoliday": false}, {"day": 2, "dow": "목", "isHoliday": false}, {"day": 3, "dow": "금", "isHoliday": false}, {"day": 4, "dow": "토", "isHoliday": false}, {"day": 5, "dow": "일", "isHoliday": false}, {"day": 6, "dow": "월", "isHoliday": false}, {"day": 7, "dow": "화", "isHoliday": false}, {"day": 8, "dow": "수", "isHoliday": false}, {"day": 9, "dow": "목", "isHoliday": false}, {"day": 10, "dow": "금", "isHoliday": false}, {"day": 11, "dow": "토", "isHoliday": false}, {"day": 12, "dow": "일", "isHoliday": false}, {"day": 13, "dow": "월", "isHoliday": false}, {"day": 14, "dow": "화", "isHoliday": false}, {"day": 15, "dow": "수", "isHoliday": false}, {"day": 16, "dow": "목", "isHoliday": false}, {"day": 17, "dow": "금", "isHoliday": false}, {"day": 18, "dow": "토", "isHoliday": false}, {"day": 19, "dow": "일", "isHoliday": false}, {"day": 20, "dow": "월", "isHoliday": false}, {"day": 21, "dow": "화", "isHoliday": false}, {"day": 22, "dow": "수", "isHoliday": false}, {"day": 23, "dow": "목", "isHoliday": false}, {"day": 24, "dow": "금", "isHoliday": false}, {"day": 25, "dow": "토", "isHoliday": true}, {"day": 26, "dow": "일", "isHoliday": false}, {"day": 27, "dow": "월", "isHoliday": true}, {"day": 28, "dow": "화", "isHoliday": false}, {"day": 29, "dow": "수", "isHoliday": false}, {"day": 30, "dow": "목", "isHoliday": false}, {"day": 31, "dow": "금", "isHoliday": false}], "staff": [{"id": 1, "floor": "3층", "name": "강옥현", "shifts": ["D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E"]}, {"id": 2, "floor": "3층", "name": "김종욱", "shifts": ["E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N"]}, {"id": 3, "floor": "3층", "name": "이동훈", "shifts": ["N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "휴", "D", "D", "D", "D"]}, {"id": 4, "floor": "3층", "name": "형승준", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "휴", "D", "N3", "휴", "휴", "E", "E"]}, {"id": 5, "floor": "3층", "name": "서재성", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "휴", "E", "D3", "휴", "휴", "N", "N"]}, {"id": 6, "floor": "3층", "name": "임병호", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N3", "N", "휴", "휴", "휴", "D", "D"]}, {"id": 7, "floor": "3층", "name": "탁동철", "shifts": ["E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴"]}, {"id": 8, "floor": "3층", "name": "이병후", "shifts": ["D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "휴", "E", "E", "휴", "휴"]}, {"id": 9, "floor": "3층", "name": "임건욱", "shifts": ["N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "휴", "D", "D", "휴", "휴"]}, {"id": 10, "floor": "2층", "name": "박미정", "shifts": ["D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "E", "E", "E"]}, {"id": 11, "floor": "2층", "name": "박현숙", "shifts": ["E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "N", "N", "N"]}, {"id": 12, "floor": "2층", "name": "박주혜", "shifts": ["N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "D", "D", "D"]}, {"id": 13, "floor": "2층", "name": "우영희", "shifts": ["휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "휴", "E", "휴", "휴", "휴", "N", "N"]}, {"id": 14, "floor": "2층", "name": "박정희", "shifts": ["휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "휴", "D", "N3", "휴", "휴", "E", "E"]}, {"id": 15, "floor": "2층", "name": "전영애", "shifts": ["휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N3", "N", "휴", "휴", "휴", "D", "D"]}, {"id": 16, "floor": "2층", "name": "오소라", "shifts": ["E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N3", "N", "휴", "N", "N", "휴", "휴"]}, {"id": 17, "floor": "2층", "name": "전은숙", "shifts": ["D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "D3", "E", "휴", "E", "E", "휴", "휴"]}, {"id": 18, "floor": "2층", "name": "정주휘", "shifts": ["N", "휴", "휴", "D", "D", "D", "D", "D", "휴", "휴", "E", "E", "E", "E", "E", "휴", "휴", "N", "N", "N", "N", "N", "휴", "휴", "D3", "D", "휴", "D", "D", "휴", "휴"]}]}};
 
@@ -1993,7 +2027,7 @@ service cloud.firestore {
                 if (pm && Array.isArray(pm.staff) && (pm.staff.length === 18 || pm.staff.length === 20) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
                   months[k] = {
                     staff: ensureSeniorStaffInMonth(m, pm.staff),
-                    requests: Array.isArray(pm.requests) ? pm.requests : [],
+                    requests: dedupePendingRequests(pm.requests),
                     otNotes: pm.otNotes && typeof pm.otNotes === 'object' ? pm.otNotes : {},
                     events: Array.isArray(pm.events) ? pm.events : cloneInitialEventsForMonth(m),
                     isLocked: Boolean(pm.isLocked),
@@ -2121,10 +2155,13 @@ service cloud.firestore {
       function codeClass(code) {
         if (code === '휴') return 'cell-off';
         if (code === 'D') return 'cell-d';
+        if (code === 'D2') return 'cell-d2';
         if (code === 'D3') return 'cell-d3';
         if (code === 'E') return 'cell-e';
+        if (code === 'E2') return 'cell-e2';
         if (code === 'E3') return 'cell-e3';
         if (code === 'N') return 'cell-n';
+        if (code === 'N2') return 'cell-n2';
         if (code === 'N3') return 'cell-n3';
         if (code === '연차') return 'cell-leave';
         if (code === '대휴') return 'cell-alt-off';
@@ -2134,7 +2171,7 @@ service cloud.firestore {
       }
 
       function computeStaffStats(shifts) {
-        let d = 0, e = 0, n = 0, d3 = 0, e3 = 0, n3 = 0, leave = 0, altOff = 0, edu = 0, biz = 0, off = 0, holWork = 0;
+        let d = 0, e = 0, n = 0, d2 = 0, e2 = 0, n2 = 0, d3 = 0, e3 = 0, n3 = 0, leave = 0, altOff = 0, edu = 0, biz = 0, off = 0, holWork = 0;
         const daysMeta = curDays();
         for (let i = 0; i < shifts.length; i++) {
           const c = shifts[i];
@@ -2142,6 +2179,9 @@ service cloud.firestore {
           if (c === 'D') d++;
           else if (c === 'E') e++;
           else if (c === 'N') n++;
+          else if (c === 'D2') d2++;
+          else if (c === 'E2') e2++;
+          else if (c === 'N2') n2++;
           else if (c === 'D3') d3++;
           else if (c === 'E3') e3++;
           else if (c === 'N3') n3++;
@@ -2151,8 +2191,8 @@ service cloud.firestore {
           else if (c === '출장') biz++;
           else if (c === '휴') off++;
         }
-        const work = d + e + n + d3 + e3 + n3 + edu + biz;
-        const dailyOt = (d3 + e3 + n3) * 3.0;
+        const work = d + e + n + d2 + e2 + n2 + d3 + e3 + n3 + edu + biz;
+        const dailyOt = (d2 + e2 + n2) * 2.0 + (d3 + e3 + n3) * 3.0;
         let weeklyExcessOt = 0;
         for (const week of getWeekBuckets(curDays())) {
           let wBase = 0;
@@ -2162,10 +2202,10 @@ service cloud.firestore {
           if (wBase > 40) weeklyExcessOt += (wBase - 40);
         }
         const ot = dailyOt + weeklyExcessOt;
-        const night = Number(((n + n3) * 2.3).toFixed(1));
+        const night = Number(((n + n2 + n3) * 2.3).toFixed(1));
         const otTotal = Number((ot + night).toFixed(1));
         const hours = work * 8 + dailyOt;
-        return { d, e, n, d3, e3, n3, leave, altOff, edu, biz, off, work, holWork, ot, night, otTotal, hours };
+        return { d, e, n, d2, e2, n2, d3, e3, n3, leave, altOff, edu, biz, off, work, holWork, ot, night, otTotal, hours };
       }
 
       function analyzeStaffViolations(shifts, staffId) {
@@ -2189,21 +2229,22 @@ service cloud.firestore {
           }
         }
 
-        // N/N3 -> D/D3/E reverse shift
+        // N/N2/N3 -> D/D2/D3/E/E2/E3 reverse shift
         for (let i = 0; i < shifts.length - 1; i++) {
-          if ((shifts[i] === 'N' || shifts[i] === 'N3') && (shifts[i + 1] === 'D' || shifts[i + 1] === 'D3' || shifts[i + 1] === 'E' || shifts[i + 1] === 'E3')) {
+          if ((shifts[i] === 'N' || shifts[i] === 'N2' || shifts[i] === 'N3') && (shifts[i + 1] === 'D' || shifts[i + 1] === 'D2' || shifts[i + 1] === 'D3' || shifts[i + 1] === 'E' || shifts[i + 1] === 'E2' || shifts[i + 1] === 'E3')) {
             reverseDays.add(i + 2);
           }
         }
 
-        // Weekly total > 52h or Weekly OT > 12h (daily D3/N3 OT + weekly >40h excess)
+        // Weekly total > 52h or Weekly OT > 12h (daily D2/E2/N2/D3/E3/N3 OT + weekly >40h excess)
         for (const week of getWeekBuckets(curDays())) {
           let wBase = 0;
           let wDailyOt = 0;
           for (const day of week) {
             const c = shifts[day - 1];
             if (WORK_CODES.has(c)) wBase += 8;
-            if (c === 'D3' || c === 'E3' || c === 'N3') wDailyOt += 3;
+            if (c === 'D2' || c === 'E2' || c === 'N2') wDailyOt += 2;
+            else if (c === 'D3' || c === 'E3' || c === 'N3') wDailyOt += 3;
           }
           const wTotal = wBase + wDailyOt;
           const wOt = wDailyOt + Math.max(0, wBase - 40);
@@ -2223,7 +2264,7 @@ service cloud.firestore {
         const v = analyzeStaffViolations(simShifts, staffId);
         const warnings = [];
         if (v.streakDays.size > 0) warnings.push('연속 6일 이상 근무 발생');
-        if (v.reverseDays.size > 0) warnings.push('야간(N/N3) 직후 주간/저녁(D/D3/E/E3) 역교대 발생');
+        if (v.reverseDays.size > 0) warnings.push('야간(N/N2/N3) 직후 주간/저녁(D/D2/D3/E/E2/E3) 역교대 발생');
         if (v.otOverWeeks > 0) warnings.push('주 12시간 연장 한도 초과');
         if (curDays()[day - 1]?.isHoliday && newCode === '연차') warnings.push(`${curMonth()}/${day}(법정공휴일)은 일반 휴무(휴) 또는 D3·N3 편성 권장`);
         if (curMonth() === 1 && day >= 4 && day <= 9 && newCode === '연차' && !(staffId === 5 && day === 9) && !(staffId === 13 && day === 9)) {
@@ -2566,7 +2607,7 @@ service cloud.firestore {
         // Header Row 1: Title merged over 3 + 31 cols, blank over summary cols
         let h1 = `<tr>
           <th colspan="${curNdays() + 3}" class="bg-blue-900 text-white font-bold text-xs sm:text-sm py-2 px-3 text-center">2027년 ${curMonth()}월 생활실 근무표</th>
-          <th colspan="17" class="bg-slate-800 text-white font-bold text-[11px] py-2 text-center">월간 합계 (자동계산)</th>
+          <th colspan="20" class="summary-divider bg-slate-800 text-white font-bold text-[11px] py-2 text-center">월간 합계 (자동계산)</th>
         </tr>`;
 
         // Header Row 2 & 3
@@ -2582,10 +2623,10 @@ service cloud.firestore {
           h2 += `<th class="${cls} font-bold py-1 min-w-[27px]">${d.day}</th>`;
         }
 
-        const sumHeaders = ['D','E','N','D3','E3','N3','교육','출장','대휴','연차','휴무','근무','휴일','연장','야간','연장합계','근무시간'];
-        for (const sh of sumHeaders) {
-          h2 += `<th rowspan="2" class="bg-slate-700 text-white font-semibold px-1.5 min-w-[34px]">${sh}</th>`;
-        }
+        const sumHeaders = ['D','E','N','D2','E2','N2','D3','E3','N3','교육','출장','대휴','연차','휴무','근무','휴일','연장','야간','연장합계','근무시간'];
+        sumHeaders.forEach((sh, idx) => {
+          h2 += `<th rowspan="2" class="${idx === 0 ? 'summary-divider ' : ''}bg-slate-700 text-white font-semibold px-1.5 min-w-[34px]">${sh}</th>`;
+        });
         h2 += '</tr>';
 
         let h3 = '<tr>';
@@ -2607,7 +2648,7 @@ service cloud.firestore {
           : curM().staff.filter(s => state.floorFilter === 'ALL' || s.floor === state.floorFilter);
         let bodyHtml = '';
         if (visibleStaff.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${curNdays() + 20}" class="py-12 text-center bg-slate-50/70">
+          tbody.innerHTML = `<tr><td colspan="${curNdays() + 23}" class="py-12 text-center bg-slate-50/70">
             <div class="inline-flex flex-col items-center gap-2.5">
               <p class="text-sm font-semibold text-slate-700">근무 층이 아직 선택되지 않았습니다.</p>
               <p class="text-xs text-slate-500">아래 버튼 또는 우측 상단에서 본인 근무 층을 선택해 주세요.</p>
@@ -2621,15 +2662,15 @@ service cloud.firestore {
         }
 
         const sumAcc = {
-          '3층': { d:0,e:0,n:0,d3:0,e3:0,n3:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 },
-          '2층': { d:0,e:0,n:0,d3:0,e3:0,n3:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 }
+          '3층': { d:0,e:0,n:0,d2:0,e2:0,n2:0,d3:0,e3:0,n3:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 },
+          '2층': { d:0,e:0,n:0,d2:0,e2:0,n2:0,d3:0,e3:0,n3:0,leave:0,altOff:0,edu:0,biz:0,off:0,work:0,holWork:0,ot:0,night:0,otTotal:0,hours:0 }
         };
 
         for (const s of curM().staff) {
           if (isSeniorStaff(s)) continue;
           const st = computeStaffStats(s.shifts);
           const acc = sumAcc[s.floor];
-          acc.d += st.d; acc.e += st.e; acc.n += st.n; acc.d3 += st.d3; acc.e3 += st.e3; acc.n3 += st.n3;
+          acc.d += st.d; acc.e += st.e; acc.n += st.n; acc.d2 += st.d2; acc.e2 += st.e2; acc.n2 += st.n2; acc.d3 += st.d3; acc.e3 += st.e3; acc.n3 += st.n3;
           acc.leave += st.leave; acc.altOff += st.altOff; acc.edu += st.edu; acc.biz += st.biz;
           acc.off += st.off; acc.work += st.work; acc.holWork += st.holWork;
           acc.ot += st.ot; acc.night = Number((acc.night + st.night).toFixed(1));
@@ -2668,9 +2709,12 @@ service cloud.firestore {
           }
 
           row += `
-            <td class="bg-white text-slate-700">${st.d}</td>
+            <td class="summary-divider bg-white text-slate-700">${st.d}</td>
             <td class="bg-white text-slate-700">${st.e}</td>
             <td class="bg-white text-slate-700">${st.n}</td>
+            <td class="bg-white text-slate-700">${st.d2}</td>
+            <td class="bg-white text-slate-700">${st.e2}</td>
+            <td class="bg-white text-slate-700">${st.n2}</td>
             <td class="bg-white text-slate-700">${st.d3}</td>
             <td class="bg-white text-slate-700">${st.e3}</td>
             <td class="bg-white text-slate-700">${st.n3}</td>
@@ -2760,9 +2804,12 @@ service cloud.firestore {
           const isSeniorSep = seniorVisible.length > 0 && idx === subtotalRows.length - 1;
           bodyHtml += `<tr class="${sr.cls} ${isSeniorSep ? 'floor-divider' : ''}">
             <td colspan="${curNdays() + 3}" class="text-right pr-3 py-1.5">${sr.label}</td>
-            <td>${sr.data.d}</td>
+            <td class="summary-divider">${sr.data.d}</td>
             <td>${sr.data.e}</td>
             <td>${sr.data.n}</td>
+            <td>${sr.data.d2}</td>
+            <td>${sr.data.e2}</td>
+            <td>${sr.data.n2}</td>
             <td>${sr.data.d3}</td>
             <td>${sr.data.e3}</td>
             <td>${sr.data.n3}</td>
@@ -2835,6 +2882,9 @@ service cloud.firestore {
           { label: 'D', match: c => c === 'D' },
           { label: 'E', match: c => c === 'E' },
           { label: 'N', match: c => c === 'N' },
+          { label: 'D2', match: c => c === 'D2' },
+          { label: 'E2', match: c => c === 'E2' },
+          { label: 'N2', match: c => c === 'N2' },
           { label: 'D3', match: c => c === 'D3' },
           { label: 'E3', match: c => c === 'E3' },
           { label: 'N3', match: c => c === 'N3' },
@@ -2987,8 +3037,8 @@ service cloud.firestore {
       }
 
       function getRequestCategoryBadge(currentCode, requestedCode) {
-        const isOtReq = ['D3', 'E3', 'N3'].includes(requestedCode);
-        const isShiftReq = ['D', 'E', 'N', 'D3', 'E3', 'N3'].includes(requestedCode);
+        const isOtReq = ['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
+        const isShiftReq = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
         const isLeaveOrEduCur = ['연차', '교육', '대휴', '출장', '휴'].includes(currentCode);
         if (isOtReq) {
           return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">연장근무 신청</span>';
@@ -3027,10 +3077,10 @@ service cloud.firestore {
         const isCancelableCur = ['연차', '교육', '대휴', '출장', '휴'].includes(impact.prevCode);
         if (restoreBar) {
           if (isCancelableCur) {
-            const hasOrigWork = origCode && origCode !== impact.prevCode && ['D', 'E', 'N', 'D3', 'E3', 'N3'].includes(origCode);
+            const hasOrigWork = origCode && origCode !== impact.prevCode && ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(origCode);
             restoreBar.classList.remove('hidden');
             restoreBar.innerHTML = `
-              <span>현재 <strong>${impact.prevCode}</strong> 배정 중입니다. 취소 후 근무로 돌리거나 원하는 근무(D·E·N·D3·E3·N3)를 선택하세요.</span>
+              <span>현재 <strong>${impact.prevCode}</strong> 배정 중입니다. 취소 후 근무로 돌리거나 원하는 근무(D·E·N·D2·E2·N2·D3·E3·N3)를 선택하세요.</span>
               ${hasOrigWork ? `<button type="button" data-restore-code="${origCode}" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shrink-0">원래 근무(${origCode})로 복귀 선택</button>` : ''}
             `;
           } else {
@@ -3039,7 +3089,7 @@ service cloud.firestore {
           }
         }
 
-        const catNote = ['D3', 'E3', 'N3'].includes(code) ? ' (연장 +3h 반영)' : '';
+        const catNote = ['D2', 'E2', 'N2'].includes(code) ? ' (연장 +2h 반영)' : (['D3', 'E3', 'N3'].includes(code) ? ' (연장 +3h 반영)' : '');
         if (impact.ok) {
           box.className = 'text-xs rounded-lg p-3 border bg-emerald-50 border-emerald-200 text-emerald-800';
           box.innerHTML = `<strong>사전 검증 통과:</strong> 기존 <strong>${impact.prevCode}</strong> → <strong>${code}</strong>${catNote} 변경 시 연속근무·인원 규칙 위반이 없습니다. (해당 층 근무 인원: ${impact.floorWorkCount}명)`;
@@ -3169,11 +3219,11 @@ service cloud.firestore {
       }
 
       function exportCsv() {
-        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '연차', '휴무', '근무', '휴일', '연장', '야간', '연장합계', '근무시간'];
+        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '연차', '휴무', '근무', '휴일', '연장', '야간', '연장합계', '근무시간'];
         const rows = [headers];
         for (const s of curM().staff) {
           const st = computeStaffStats(s.shifts);
-          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.leave, st.off, st.work, st.holWork, st.ot.toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
+          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.leave, st.off, st.work, st.holWork, st.ot.toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
         }
         const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3206,7 +3256,7 @@ service cloud.firestore {
           const dayInfo = curDays()[d - 1];
           const isHol = dayInfo.isHoliday;
           const isWeeklyExcess = weeklyExcessDays.has(d);
-          const isOtShift = code === 'D3' || code === 'E3' || code === 'N3' || code === 'N' || (isHol && WORK_CODES.has(code)) || isWeeklyExcess;
+          const isOtShift = code === 'D2' || code === 'E2' || code === 'N2' || code === 'D3' || code === 'E3' || code === 'N3' || code === 'N' || (isHol && WORK_CODES.has(code)) || isWeeklyExcess;
           if (!isOtShift) continue;
 
           let timeStr = '06:00 ~ 15:00';
@@ -3216,35 +3266,45 @@ service cloud.firestore {
           let ot10 = 0;
           let nightH = 0;
 
-          if (code === 'D3') {
+          if (code === 'D2') {
+            timeStr = '06:00 ~ 17:00';
+            defaultDesc = '식사 지원 및 위생관리';
+            ot15 = 2 + (isWeeklyExcess ? 8 : 0);
+          } else if (code === 'E2') {
+            timeStr = '10:00 ~ 21:00';
+            defaultDesc = '식사 지원 및 위생관리';
+            ot15 = 2 + (isWeeklyExcess ? 8 : 0);
+          } else if (code === 'N2') {
+            timeStr = '19:00 ~ 06:00';
+            defaultDesc = '야간 프로그램 지원 및 위생관리';
+            ot15 = 2 + (isWeeklyExcess ? 8 : 0);
+            nightH = 2.3;
+          } else if (code === 'D3') {
             timeStr = '06:00 ~ 18:00';
-            defaultDesc = '연차·대휴·휴무 대체 연장 (D3)' + (isHol ? ' / 법정공휴일 근무' : '');
-            ot15 = 3;
+            defaultDesc = '식사 지원 및 위생관리';
+            ot15 = 3 + (isWeeklyExcess ? 8 : 0);
           } else if (code === 'E3') {
             timeStr = '09:00 ~ 21:00';
-            defaultDesc = '저녁 연장근무 (E3)' + (isHol ? ' / 법정공휴일 근무' : '');
-            ot15 = 3;
+            defaultDesc = '식사 지원 및 위생관리';
+            ot15 = 3 + (isWeeklyExcess ? 8 : 0);
           } else if (code === 'N3') {
             timeStr = '18:00 ~ 06:00';
-            defaultDesc = '연차·대휴·휴무 대체 연장·야간 (N3)' + (isHol ? ' / 법정공휴일 근무' : '');
-            ot15 = 3;
+            defaultDesc = '야간 프로그램 지원 및 위생관리';
+            ot15 = 3 + (isWeeklyExcess ? 8 : 0);
             nightH = 2.3;
           } else if (code === 'N') {
             timeStr = '21:00 ~ 06:00';
-            defaultDesc = '야간근무 (N)' + (isHol ? ' / 법정공휴일 근무' : '');
+            defaultDesc = '야간 프로그램 지원 및 위생관리';
+            if (isWeeklyExcess) ot15 = 8;
             nightH = 2.3;
           } else if (code === 'E') {
             timeStr = '12:00 ~ 21:00';
-            defaultDesc = '법정공휴일 근무 (E)';
+            defaultDesc = '식사 지원 및 위생관리';
+            if (isWeeklyExcess) ot15 = 8;
           } else if (code === 'D') {
             timeStr = '06:00 ~ 15:00';
-            const evs = getEventsForCell(staffObj.id, d);
-            if (isWeeklyExcess) {
-              defaultDesc = (evs.length > 0 ? `${evs[0].title} ` : '') + '주 40시간 초과 연장근무 (D)';
-              ot15 = 8;
-            } else {
-              defaultDesc = '법정공휴일 근무 (D)';
-            }
+            defaultDesc = '식사 지원 및 위생관리';
+            if (isWeeklyExcess) ot15 = 8;
           } else if (isWeeklyExcess) {
             defaultDesc = `주 40시간 초과 연장근무 (${code})`;
             ot15 = 8;
@@ -3313,7 +3373,7 @@ service cloud.firestore {
 
         const tbody = document.getElementById('overtime-order-tbody');
         let html = '';
-        const minRows = Math.max(rows.length, 12);
+        const minRows = Math.max(rows.length, 20);
         for (let i = 0; i < minRows; i++) {
           const r = rows[i];
           if (r) {
@@ -4105,13 +4165,15 @@ service cloud.firestore {
   .cell-trip { background: #fef9c3 !important; }
   .cell-off { background: #e5e7eb; color: #374151; }
   .cell-comp-off { background: #ffffff; color: #dc2626; font-weight: 700; }
-  .cell-d { color: #0f766e; } .cell-d3 { color: #0f766e; font-weight: 700; }
-  .cell-e { color: #111827; } .cell-n { color: #1d4ed8; } .cell-n3 { color: #1d4ed8; font-weight: 700; }
+  .cell-d { color: #0f766e; } .cell-d2 { color: #0d9488; font-weight: 700; } .cell-d3 { color: #0f766e; font-weight: 700; }
+  .cell-e { color: #111827; } .cell-e2 { color: #475569; font-weight: 700; } .cell-e3 { color: #334155; font-weight: 700; }
+  .cell-n { color: #1d4ed8; } .cell-n2 { color: #2563eb; font-weight: 700; } .cell-n3 { color: #1d4ed8; font-weight: 700; }
   .cell-leave { color: #c2410c; font-weight: 700; }
   .cell-alt-off { background: #faf5ff; color: #7e22ce; font-weight: 700; }
   .cell-edu { background: #f0f9ff; color: #0369a1; font-weight: 700; }
   .cell-biz { background: #ecfdf5; color: #047857; font-weight: 700; }
   .floor-divider td { border-bottom: 2px solid #1e3a8a !important; }
+  .summary-divider { border-left: 3px solid #ea580c !important; }
   .pending-dot { display: none; }
   @media print { .no-print { display: none !important; } body { margin: 0; } }
 </style></head><body>
@@ -4159,9 +4221,13 @@ ${verifyHtml}
         if (cls.includes('cell-off')) { bg = '#e5e7eb'; color = '#374151'; bold = false; }
         if (cls.includes('cell-comp-off')) { bg = '#ffffff'; color = '#dc2626'; bold = true; }
         if (cls.includes('cell-d3')) { color = '#0f766e'; bold = true; }
+        else if (cls.includes('cell-d2')) { color = '#0d9488'; bold = true; }
         else if (cls.includes('cell-d')) { color = '#0f766e'; }
-        if (cls.includes('cell-e')) { color = '#111827'; }
+        if (cls.includes('cell-e3')) { color = '#334155'; bold = true; }
+        else if (cls.includes('cell-e2')) { color = '#475569'; bold = true; }
+        else if (cls.includes('cell-e')) { color = '#111827'; }
         if (cls.includes('cell-n3')) { color = '#1d4ed8'; bold = true; }
+        else if (cls.includes('cell-n2')) { color = '#2563eb'; bold = true; }
         else if (cls.includes('cell-n')) { color = '#1d4ed8'; }
         if (cls.includes('cell-leave')) { color = '#c2410c'; bold = true; }
         if (cls.includes('cell-alt-off')) { bg = '#faf5ff'; color = '#7e22ce'; bold = true; }
@@ -4185,7 +4251,8 @@ ${verifyHtml}
 
         const align = cls.includes('text-left') ? 'left' : cls.includes('text-right') ? 'right' : 'center';
         const isFloorDivider = cell.parentElement && (cell.parentElement.className || '').includes('floor-divider');
-        return { bg, color, bold, fontSize, align, isFloorDivider };
+        const isSummaryDivider = cls.includes('summary-divider');
+        return { bg, color, bold, fontSize, align, isFloorDivider, isSummaryDivider };
       }
 
       function parseTableLayout(tableEl, colWidths, defaultRowH, titleRowH) {
@@ -4263,6 +4330,14 @@ ${verifyHtml}
             ctx.lineTo(x + w, y + h - 0.5);
             ctx.stroke();
           }
+          if (item.style.isSummaryDivider) {
+            ctx.beginPath();
+            ctx.strokeStyle = '#ea580c';
+            ctx.lineWidth = 3;
+            ctx.moveTo(x + 1.5, y);
+            ctx.lineTo(x + 1.5, y + h);
+            ctx.stroke();
+          }
 
           // Text (EXACT mathematical center via textBaseline='middle')
           if (item.text) {
@@ -4292,8 +4367,8 @@ ${verifyHtml}
         const gapH = 26;
         const footerH = 22;
 
-        // Column widths: 순번, 층, 성명, 31 days, 15 summary cols
-        const mainColW = [36, 54, 58, ...Array(curNdays()).fill(31), 32, 32, 32, 34, 34, 34, 34, 34, 34, 34, 36, 34, 40, 40, 50, 54];
+        // Column widths: 순번, 층, 성명, 31 days, 20 summary cols
+        const mainColW = [36, 54, 58, ...Array(curNdays()).fill(31), 32, 32, 32, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 36, 34, 40, 40, 50, 54];
         const verifyColW = [132, ...Array(curNdays()).fill(31)];
 
         const mainTable = document.getElementById('main-schedule-table');
@@ -4578,7 +4653,7 @@ ${verifyHtml}
         const staffObj = curM().staff.find(s => s.id === Number(sel.value)) || curM().staff[0];
         const tableEl = document.getElementById('overtime-order-table');
         const colW = [42, 56, 68, 86, 114, 314, 42, 42, 42, 42, 62, 62, 62, 62];
-        const layout = parseTableLayout(tableEl, colW, 28, 38);
+        const layout = parseTableLayout(tableEl, colW, 24, 36);
 
         const pad = 26;
         const totalW = layout.totalW + pad * 2;
@@ -4800,6 +4875,17 @@ ${clone.outerHTML}
           return;
         }
 
+        const dupPending = curM().requests.find(r =>
+          r.status === 'pending' &&
+          Number(r.staffId) === staffId &&
+          Number(r.day) === day &&
+          String(r.id) !== String(editId || '')
+        );
+        if (dupPending) {
+          showToast('해당 날짜에 이미 승인 대기 중인 동일 신청이 있습니다. 기존 신청을 수정하거나 취소해 주세요.', 'warn');
+          return;
+        }
+
         if (editId) {
           const target = curM().requests.find(r => String(r.id) === editId);
           if (target && target.status === 'pending') {
@@ -4870,7 +4956,7 @@ ${clone.outerHTML}
 
       document.getElementById('btn-load-sample-reqs').addEventListener('click', () => {
         const nowId = Date.now();
-        curM().requests.push(
+        const samples = [
           {
             id: nowId,
             staffId: 10, // 여자1
@@ -4891,10 +4977,22 @@ ${clone.outerHTML}
             status: 'pending',
             rejectReason: ''
           }
-        );
+        ];
+        let added = 0;
+        for (const smp of samples) {
+          const exists = curM().requests.some(r => r.status === 'pending' && Number(r.staffId) === smp.staffId && Number(r.day) === smp.day);
+          if (!exists) {
+            curM().requests.push(smp);
+            added++;
+          }
+        }
+        if (added === 0) {
+          showToast('이미 동일한 테스트 신청이 승인 대기 중입니다.', 'warn');
+          return;
+        }
         saveState();
         renderAll();
-        showToast('테스트 신청 2건이 추가되었습니다.');
+        showToast(`테스트 신청 ${added}건이 추가되었습니다.`);
       });
 
       document.getElementById('admin-approvals-list').addEventListener('click', (e) => {
@@ -5209,7 +5307,7 @@ ${clone.outerHTML}
           if (pm && Array.isArray(pm.staff) && (pm.staff.length === 18 || pm.staff.length === 20) && pm.staff.every(s => Array.isArray(s.shifts) && s.shifts.length === expectedDays)) {
             months[k] = {
               staff: ensureSeniorStaffInMonth(m, pm.staff.map(s => ({ id: Number(s.id), floor: String(s.floor), name: String(s.name), isSenior: Boolean(s.isSenior || Number(s.id) >= 19), shifts: s.shifts.slice() }))),
-              requests: Array.isArray(pm.requests) ? pm.requests : [],
+              requests: dedupePendingRequests(pm.requests),
               otNotes: pm.otNotes && typeof pm.otNotes === 'object' ? pm.otNotes : {},
               events: Array.isArray(pm.events) ? pm.events : cloneInitialEventsForMonth(m),
               isLocked: Boolean(pm.isLocked),
