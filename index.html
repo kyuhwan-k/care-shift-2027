@@ -837,9 +837,9 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <li><strong class="text-slate-900">D (주간)</strong>: 06:00~15:00 · 휴게 1h · 실근무 8h</li>
               <li><strong class="text-slate-900">E (오후)</strong>: 12:00~21:00 · 휴게 1h · 실근무 8h</li>
               <li><strong class="text-slate-900">N (야간)</strong>: 21:00~06:00 · 휴게 1h · 실근무 8h (야간가산 2.3h)</li>
-              <li><strong class="text-teal-700">D2/D3 오후 연장</strong>: D2(06:00~17:00 · +2h) · D3(06:00~18:00 · +3h)</li>
-              <li><strong class="text-slate-700">E2/E3 오전 연장</strong>: E2(10:00~21:00 · +2h) · E3(09:00~21:00 · +3h)</li>
-              <li><strong class="text-blue-700">N2/N3 저녁 연장</strong>: N2(19:00~06:00 · +2h) · N3(18:00~06:00 · +3h) · 야간 2.3h</li>
+              <li><strong class="text-teal-700">D2/D3 (오후 연장)</strong>: D2(06:00~17:00 · +2h) · D3(06:00~18:00 · +3h)</li>
+              <li><strong class="text-slate-700">E2/E3 (오전 연장)</strong>: E2(10:00~21:00 · +2h) · E3(09:00~21:00 · +3h)</li>
+              <li><strong class="text-blue-700">N2/N3 (저녁 연장)</strong>: N2(19:00~06:00 · +2h) · N3(18:00~06:00 · +3h) · 야간 2.3h</li>
               <li><strong class="text-orange-700">D반차</strong>: 10:00~15:00 반차 (06:00~10:00 근무 · 4h · 파트너 E2/N)</li>
               <li><strong class="text-orange-700">E반차</strong>: 16:00~21:00 반차 (12:00~16:00 근무 · 4h · 파트너 D3/N3)</li>
               <li><strong class="text-amber-800">지원조 (선임·신규)</strong>: D 09:00~18:00 · D3 06:00~09:00 연장(3h) · 외 동일</li>
@@ -918,10 +918,19 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
             <select id="req-staff" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label id="req-day-label" for="req-day" class="block text-xs font-semibold text-slate-700 mb-1">희망 날짜 (2027년 1월)</label>
-              <select id="req-day" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label id="req-day-label" for="req-day" class="block text-xs font-semibold text-slate-700 mb-1">희망 시작일 (2027년 1월)</label>
+                <select id="req-day" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+              </div>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label id="req-end-day-label" for="req-end-day" class="block text-xs font-semibold text-slate-700">종료일 (기간 신청 시)</label>
+                  <span id="req-range-badge" class="text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5">1일 신청</span>
+                </div>
+                <select id="req-end-day" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+              </div>
             </div>
             <div>
               <label for="req-code" class="block text-xs font-semibold text-slate-700 mb-1">신청 구분</label>
@@ -1199,8 +1208,8 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   </div>
 
   <!-- Change History & Rollback Modal -->
-  <div id="history-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 overflow-hidden overscroll-none">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-2xl w-full p-5 space-y-3 max-h-[85dvh] sm:max-h-[85vh] flex flex-col overflow-hidden">
+  <div id="history-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4" style="overflow: hidden; overscroll-behavior: none;">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-2xl w-full p-5 space-y-3" style="max-height: 85vh; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden;">
       <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
         <div>
           <h3 class="text-base font-bold text-slate-900">변경 이력 및 시점 복원</h3>
@@ -1220,7 +1229,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
           <span>이력 로그(.txt) 저장</span>
         </button>
       </div>
-      <div id="history-list" class="space-y-2 overflow-y-auto overscroll-contain flex-1 min-h-0 pr-1" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;"></div>
+      <div id="history-list" class="space-y-2 pr-1" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;"></div>
       <div class="flex justify-end pt-2 border-t border-slate-100">
         <button id="btn-close-history-foot" type="button" class="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">닫기</button>
       </div>
@@ -2630,7 +2639,9 @@ service cloud.firestore {
         const pTitle = document.getElementById('print-schedule-title');
         if (pTitle) pTitle.textContent = `2027년 ${m}월 생활실 근무표`;
         const rDayLbl = document.getElementById('req-day-label');
-        if (rDayLbl) rDayLbl.textContent = `희망 날짜 (2027년 ${m}월)`;
+        if (rDayLbl) rDayLbl.textContent = `희망 시작일 (2027년 ${m}월)`;
+        const rEndLbl = document.getElementById('req-end-day-label');
+        if (rEndLbl) rEndLbl.textContent = `종료일 (2027년 ${m}월 · 기간 신청 시)`;
         const otSecT = document.getElementById('ot-section-title');
         if (otSecT) otSecT.textContent = `2027년 ${m}월 시간외 근무명령서 (생활복지팀)`;
         const otTblT = document.getElementById('ot-table-title');
@@ -3049,6 +3060,23 @@ service cloud.firestore {
           reqDaySel.appendChild(opt);
         });
         reqDaySel.value = String(Math.min(Number(currentDayVal) || 1, curNdays()));
+        const reqEndDaySel = document.getElementById('req-end-day');
+        if (reqEndDaySel) {
+          const prevEnd = reqEndDaySel.value || reqDaySel.value;
+          reqEndDaySel.innerHTML = '';
+          curDays().forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = String(d.day);
+            const cur = staffObj.shifts[d.day - 1];
+            opt.textContent = `${curMonth()}월 ${d.day}일 (${d.dow})${d.isHoliday ? ' 공휴일' : ''} — 현재: ${cur}`;
+            reqEndDaySel.appendChild(opt);
+          });
+          const sdNum = Number(reqDaySel.value) || 1;
+          const edNum = Math.max(sdNum, Math.min(Number(prevEnd) || sdNum, curNdays()));
+          reqEndDaySel.value = String(document.getElementById('req-edit-id').value ? sdNum : edNum);
+          reqEndDaySel.disabled = Boolean(document.getElementById('req-edit-id').value);
+          updateReqRangeBadge();
+        }
 
         // Staff summary cards
         const st = computeStaffStats(staffObj.shifts);
@@ -5387,6 +5415,36 @@ ${clone.outerHTML}
         renderRequestTab();
       });
       document.getElementById('req-day').addEventListener('change', updateRequestPreview);
+      function updateReqRangeBadge() {
+        const sEl = document.getElementById('req-day');
+        const eEl = document.getElementById('req-end-day');
+        const bEl = document.getElementById('req-range-badge');
+        if (!sEl || !eEl || !bEl) return;
+        const sd = Number(sEl.value) || 1;
+        const ed = Number(eEl.value) || sd;
+        if (ed < sd) {
+          bEl.textContent = '기간 확인';
+          bEl.className = 'text-[10.5px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded px-1.5 py-0.5';
+        } else {
+          const cnt = ed - sd + 1;
+          bEl.textContent = cnt > 1 ? `${cnt}일간 일괄 신청` : '1일 신청';
+          bEl.className = cnt > 1
+            ? 'text-[10.5px] font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded px-1.5 py-0.5'
+            : 'text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5';
+        }
+      }
+      document.getElementById('req-day').addEventListener('change', () => {
+        const sEl = document.getElementById('req-day');
+        const eEl = document.getElementById('req-end-day');
+        if (sEl && eEl) {
+          const sd = Number(sEl.value) || 1;
+          if (document.getElementById('req-edit-id').value || Number(eEl.value) < sd) {
+            eEl.value = String(sd);
+          }
+          updateReqRangeBadge();
+        }
+      });
+      document.getElementById('req-end-day').addEventListener('change', updateReqRangeBadge);
       document.getElementById('req-code').addEventListener('change', updateRequestPreview);
       document.getElementById('req-restore-bar').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-restore-code]');
@@ -5430,18 +5488,24 @@ ${clone.outerHTML}
           return;
         }
 
-        const dupPending = curM().requests.find(r =>
-          r.status === 'pending' &&
-          Number(r.staffId) === staffId &&
-          Number(r.day) === day &&
-          String(r.id) !== String(editId || '')
-        );
-        if (dupPending) {
-          showToast('해당 날짜에 이미 승인 대기 중인 동일 신청이 있습니다. 기존 신청을 수정하거나 취소해 주세요.', 'warn');
+        const endDayEl = document.getElementById('req-end-day');
+        const endDay = (!editId && endDayEl) ? (Number(endDayEl.value) || day) : day;
+        if (endDay < day) {
+          showToast('종료일은 시작일과 같거나 이후여야 합니다.', 'warn');
           return;
         }
 
         if (editId) {
+          const dupPending = curM().requests.find(r =>
+            r.status === 'pending' &&
+            Number(r.staffId) === staffId &&
+            Number(r.day) === day &&
+            String(r.id) !== String(editId || '')
+          );
+          if (dupPending) {
+            showToast('해당 날짜에 이미 승인 대기 중인 동일 신청이 있습니다. 기존 신청을 수정하거나 취소해 주세요.', 'warn');
+            return;
+          }
           const target = curM().requests.find(r => String(r.id) === editId);
           if (target && target.status === 'pending') {
             target.staffId = staffId;
@@ -5457,19 +5521,45 @@ ${clone.outerHTML}
           document.getElementById('btn-cancel-edit').classList.add('hidden');
           showToast('신청 내용이 수정되었습니다.');
         } else {
-          curM().requests.push({
-            id: Date.now(),
-            staffId,
-            day,
-            currentCode,
-            requestedCode,
-            reason,
-            status: 'pending',
-            rejectReason: ''
-          });
           const targetStaff = curM().staff.find(x => x.id === staffId);
-          recordChangeHistory('신청 등록', `${targetStaff ? targetStaff.name : staffId} ${curMonth()}/${day}: ${currentCode} → ${requestedCode} 신청 접수${reason ? ` (${reason})` : ''}`, curMonth(), null);
-          showToast('신청이 접수되었습니다. 관리자 승인함에서 확인할 수 있습니다.');
+          const baseId = Date.now();
+          let addedCount = 0;
+          let skippedDays = [];
+          for (let d = day; d <= endDay; d++) {
+            const dupPending = curM().requests.find(r =>
+              r.status === 'pending' &&
+              Number(r.staffId) === staffId &&
+              Number(r.day) === d
+            );
+            if (dupPending) {
+              skippedDays.push(d);
+              continue;
+            }
+            const dayCurCode = targetStaff ? targetStaff.shifts[d - 1] : currentCode;
+            curM().requests.push({
+              id: baseId + d,
+              staffId,
+              day: d,
+              currentCode: dayCurCode,
+              requestedCode,
+              reason,
+              status: 'pending',
+              rejectReason: ''
+            });
+            addedCount++;
+          }
+          if (addedCount === 0) {
+            showToast('선택한 기간의 모든 날짜에 이미 승인 대기 중인 신청이 있습니다.', 'warn');
+            return;
+          }
+          if (endDay > day) {
+            recordChangeHistory('신청 등록', `${targetStaff ? targetStaff.name : staffId} ${curMonth()}/${day}~${curMonth()}/${endDay} (${addedCount}일간): ${requestedCode} 기간 신청 접수${reason ? ` (${reason})` : ''}`, curMonth(), null);
+            const skipMsg = skippedDays.length > 0 ? ` (중복 제외: ${skippedDays.join(', ')}일)` : '';
+            showToast(`${addedCount}일간 기간 신청이 접수되었습니다.${skipMsg}`);
+          } else {
+            recordChangeHistory('신청 등록', `${targetStaff ? targetStaff.name : staffId} ${curMonth()}/${day}: ${currentCode} → ${requestedCode} 신청 접수${reason ? ` (${reason})` : ''}`, curMonth(), null);
+            showToast('신청이 접수되었습니다. 관리자 승인함에서 확인할 수 있습니다.');
+          }
         }
 
         document.getElementById('req-reason').value = '';
@@ -5492,6 +5582,8 @@ ${clone.outerHTML}
           state.selectedStaffId = req.staffId;
           renderRequestTab();
           document.getElementById('req-day').value = String(req.day);
+          const endEl = document.getElementById('req-end-day');
+          if (endEl) { endEl.value = String(req.day); endEl.disabled = true; updateReqRangeBadge(); }
           document.getElementById('req-code').value = req.requestedCode;
           document.getElementById('req-reason').value = req.reason || '';
           document.getElementById('req-edit-badge').classList.remove('hidden');
