@@ -764,6 +764,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
           <button data-floor="3층" type="button" class="floor-btn px-2.5 py-1 rounded-md text-xs font-semibold">3층</button>
           <button data-floor="2층" type="button" class="floor-btn px-2.5 py-1 rounded-md text-xs font-semibold">2층</button>
         </div>
+        <button id="btn-summary-cols-open" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>월간합계 상세 보기</span>
+          <span id="summary-cols-count-badge" class="px-1.5 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">4</span>
+        </button>
       </div>
     </section>
 
@@ -1232,6 +1237,34 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <div id="history-list" class="space-y-2 pr-1" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;"></div>
       <div class="flex justify-end pt-2 border-t border-slate-100">
         <button id="btn-close-history-foot" type="button" class="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Summary Columns Selector Modal -->
+  <div id="summary-cols-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4" style="overflow: hidden; overscroll-behavior: none;">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-md w-full p-5 space-y-3.5" style="max-height: 85vh; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden;">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-2.5">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">월간합계 표시 항목 선택</h3>
+          <p class="text-xs text-slate-500 mt-0.5">체크한 항목만 근무표 우측 월간합계에 표시됩니다.</p>
+        </div>
+        <button id="btn-close-summary-cols" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btn-sum-select-all" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">전체 선택</button>
+        <button id="btn-sum-clear-all" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">전체 해제</button>
+        <button id="btn-sum-reset-default" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100">기본값 (휴일·연장·야간·연장합계)</button>
+      </div>
+      <div id="summary-cols-checkbox-grid" class="grid grid-cols-3 gap-2 pr-1" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;"></div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <span id="summary-cols-selected-text" class="text-xs font-medium text-slate-500">4개 선택됨</span>
+        <div class="flex gap-2">
+          <button id="btn-cancel-summary-cols" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">취소</button>
+          <button id="btn-apply-summary-cols" type="button" class="px-4 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800">적용하기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1787,8 +1820,8 @@ service cloud.firestore {
       const SENIOR_ROSTER = [
         { id: 19, floor: '3층', name: '김현문', isSenior: true, title: '3층 선임' },
         { id: 20, floor: '2층', name: '이천운', isSenior: true, title: '2층 선임' },
-        { id: 21, floor: '지원조', name: '신규', isSenior: true, isNewbie: true, title: '자립전담' },
-        { id: 22, floor: '지원조', name: '신규', isSenior: true, isNewbie: true, title: '의료전담' }
+        { id: 21, floor: '3층', name: '신규1', isSenior: true, isNewbie: true, title: '자립전담' },
+        { id: 22, floor: '2층', name: '신규2', isSenior: true, isNewbie: true, title: '의료전담' }
       ];
       const HALF_LEAVE_CODES = new Set(['반차', 'D반차', 'E반차']);
       const isHalfLeave = (c) => HALF_LEAVE_CODES.has(c);
@@ -2750,10 +2783,15 @@ service cloud.firestore {
         const thead = document.getElementById('schedule-thead');
         const tbody = document.getElementById('schedule-tbody');
 
-        // Header Row 1: Title merged over 3 + 31 cols, blank over summary cols
+        const activeSumCols = getActiveSummaryColDefs();
+        const sumHeaders = activeSumCols.map(c => c.label);
+        const sumBadgeEl = document.getElementById('summary-cols-count-badge');
+        if (sumBadgeEl) sumBadgeEl.textContent = String(activeSumCols.length);
+
+        // Header Row 1: Title merged over 3 + N days, summary cols over monthly totals
         let h1 = `<tr>
           <th colspan="${curNdays() + 3}" class="bg-blue-900 text-white font-bold text-xs sm:text-sm py-2 px-3 text-center">2027년 ${curMonth()}월 생활실 근무표</th>
-          <th colspan="21" class="summary-divider bg-slate-800 text-white font-bold text-[11px] py-2 text-center">월간 합계 (자동계산)</th>
+          ${sumHeaders.length > 0 ? `<th colspan="${sumHeaders.length}" class="summary-divider bg-slate-800 text-white font-bold text-[11px] py-2 text-center">월간 합계 (자동계산)</th>` : ''}
         </tr>`;
 
         // Header Row 2 & 3
@@ -2769,7 +2807,6 @@ service cloud.firestore {
           h2 += `<th class="${cls} font-bold py-1 min-w-[27px]">${d.day}</th>`;
         }
 
-        const sumHeaders = ['D','E','N','D2','E2','N2','D3','E3','N3','교육','출장','대휴','반차','연차','휴무','근무','휴일','연장','야간','연장합계','근무시간'];
         sumHeaders.forEach((sh, idx) => {
           h2 += `<th rowspan="2" class="header-divider ${idx === 0 ? 'summary-divider ' : ''}bg-slate-700 text-white font-semibold px-1.5 min-w-[34px]">${sh}</th>`;
         });
@@ -2794,7 +2831,7 @@ service cloud.firestore {
           : curM().staff.filter(s => state.floorFilter === 'ALL' || s.floor === state.floorFilter || s.floor === '지원조');
         let bodyHtml = '';
         if (visibleStaff.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="${curNdays() + 24}" class="py-12 text-center bg-slate-50/70">
+          tbody.innerHTML = `<tr><td colspan="${curNdays() + 3 + sumHeaders.length}" class="py-12 text-center bg-slate-50/70">
             <div class="inline-flex flex-col items-center gap-2.5">
               <p class="text-sm font-semibold text-slate-700">근무 층이 아직 선택되지 않았습니다.</p>
               <p class="text-xs text-slate-500">아래 버튼 또는 우측 상단에서 본인 근무 층을 선택해 주세요.</p>
@@ -2856,29 +2893,9 @@ service cloud.firestore {
             </td>`;
           }
 
-          row += `
-            <td class="summary-divider bg-white text-slate-700">${st.d}</td>
-            <td class="bg-white text-slate-700">${st.e}</td>
-            <td class="bg-white text-slate-700">${st.n}</td>
-            <td class="bg-white text-slate-700">${st.d2}</td>
-            <td class="bg-white text-slate-700">${st.e2}</td>
-            <td class="bg-white text-slate-700">${st.n2}</td>
-            <td class="bg-white text-slate-700">${st.d3}</td>
-            <td class="bg-white text-slate-700">${st.e3}</td>
-            <td class="bg-white text-slate-700">${st.n3}</td>
-            <td class="bg-white text-sky-700">${st.edu}</td>
-            <td class="bg-white text-emerald-700">${st.biz}</td>
-            <td class="bg-white text-purple-700">${st.altOff}</td>
-            <td class="bg-white text-orange-600">${st.halfLeave}</td>
-            <td class="bg-white text-slate-700">${st.leave}</td>
-            <td class="bg-white text-slate-700">${st.off}</td>
-            <td class="bg-slate-50 font-bold text-slate-900">${st.work}</td>
-            <td class="bg-blue-50/70 font-bold text-blue-900">${st.holWork}</td>
-            <td class="bg-slate-50 font-bold text-slate-900">${st.ot.toFixed(1)}</td>
-            <td class="bg-slate-50 font-bold text-slate-900">${st.night.toFixed(1)}</td>
-            <td class="bg-blue-50 font-bold text-blue-900">${st.otTotal.toFixed(1)}</td>
-            <td class="bg-slate-50 font-bold text-blue-950">${st.hours.toLocaleString()}</td>
-          </tr>`;
+          row += activeSumCols.map((col, idx) =>
+            `<td class="${idx === 0 ? 'summary-divider ' : ''}${col.cls}">${col.fmt(st)}</td>`
+          ).join('') + '</tr>';
           return row;
         };
 
@@ -5461,6 +5478,97 @@ ${clone.outerHTML}
           reasonEl.value = curC ? `${curC} 취소 및 원래 근무(${targetCode}) 복귀` : `원래 근무(${targetCode}) 복귀`;
         }
         updateRequestPreview();
+      });
+      const SUMMARY_COL_DEFS = [
+        { key: 'd', label: 'D', cls: 'bg-white text-slate-700', fmt: st => st.d },
+        { key: 'e', label: 'E', cls: 'bg-white text-slate-700', fmt: st => st.e },
+        { key: 'n', label: 'N', cls: 'bg-white text-slate-700', fmt: st => st.n },
+        { key: 'd2', label: 'D2', cls: 'bg-white text-slate-700', fmt: st => st.d2 },
+        { key: 'e2', label: 'E2', cls: 'bg-white text-slate-700', fmt: st => st.e2 },
+        { key: 'n2', label: 'N2', cls: 'bg-white text-slate-700', fmt: st => st.n2 },
+        { key: 'd3', label: 'D3', cls: 'bg-white text-slate-700', fmt: st => st.d3 },
+        { key: 'e3', label: 'E3', cls: 'bg-white text-slate-700', fmt: st => st.e3 },
+        { key: 'n3', label: 'N3', cls: 'bg-white text-slate-700', fmt: st => st.n3 },
+        { key: 'edu', label: '교육', cls: 'bg-white text-sky-700', fmt: st => st.edu },
+        { key: 'biz', label: '출장', cls: 'bg-white text-emerald-700', fmt: st => st.biz },
+        { key: 'altOff', label: '대휴', cls: 'bg-white text-purple-700', fmt: st => st.altOff },
+        { key: 'halfLeave', label: '반차', cls: 'bg-white text-orange-600', fmt: st => st.halfLeave },
+        { key: 'leave', label: '연차', cls: 'bg-white text-slate-700', fmt: st => st.leave },
+        { key: 'off', label: '휴무', cls: 'bg-white text-slate-700', fmt: st => st.off },
+        { key: 'work', label: '근무', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.work },
+        { key: 'holWork', label: '휴일', cls: 'bg-blue-50/70 font-bold text-blue-900', fmt: st => st.holWork },
+        { key: 'ot', label: '연장', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.ot.toFixed(1) },
+        { key: 'night', label: '야간', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.night.toFixed(1) },
+        { key: 'otTotal', label: '연장합계', cls: 'bg-blue-50 font-bold text-blue-900', fmt: st => st.otTotal.toFixed(1) },
+        { key: 'hours', label: '근무시간', cls: 'bg-slate-50 font-bold text-blue-950', fmt: st => st.hours.toLocaleString() }
+      ];
+      const DEFAULT_SUMMARY_COL_KEYS = ['holWork', 'ot', 'night', 'otTotal'];
+
+      function getActiveSummaryColDefs() {
+        const keys = Array.isArray(state.visibleSummaryCols) ? state.visibleSummaryCols : DEFAULT_SUMMARY_COL_KEYS;
+        const keySet = new Set(keys);
+        return SUMMARY_COL_DEFS.filter(c => keySet.has(c.key));
+      }
+
+      function updateSummaryModalCount() {
+        const grid = document.getElementById('summary-cols-checkbox-grid');
+        const txt = document.getElementById('summary-cols-selected-text');
+        if (!grid || !txt) return;
+        const cnt = grid.querySelectorAll('input[type="checkbox"]:checked').length;
+        txt.textContent = `${cnt}개 선택됨`;
+      }
+
+      function renderSummaryColsCheckboxes(selectedKeys) {
+        const grid = document.getElementById('summary-cols-checkbox-grid');
+        if (!grid) return;
+        const selSet = new Set(selectedKeys);
+        grid.innerHTML = SUMMARY_COL_DEFS.map(c => `
+          <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50/60 cursor-pointer text-xs font-semibold text-slate-800">
+            <input type="checkbox" data-sum-col-key="${c.key}" ${selSet.has(c.key) ? 'checked' : ''} class="rounded border-slate-300 text-blue-900 focus:ring-blue-500" />
+            <span>${c.label}</span>
+          </label>
+        `).join('');
+        updateSummaryModalCount();
+      }
+
+      function openSummaryColsModal() {
+        const curKeys = Array.isArray(state.visibleSummaryCols) ? state.visibleSummaryCols : DEFAULT_SUMMARY_COL_KEYS;
+        renderSummaryColsCheckboxes(curKeys);
+        const m = document.getElementById('summary-cols-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSummaryColsModal() {
+        const m = document.getElementById('summary-cols-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('btn-summary-cols-open').addEventListener('click', openSummaryColsModal);
+      document.getElementById('btn-close-summary-cols').addEventListener('click', closeSummaryColsModal);
+      document.getElementById('btn-cancel-summary-cols').addEventListener('click', closeSummaryColsModal);
+      document.getElementById('summary-cols-checkbox-grid').addEventListener('change', updateSummaryModalCount);
+      document.getElementById('btn-sum-select-all').addEventListener('click', () => {
+        document.querySelectorAll('#summary-cols-checkbox-grid input[type="checkbox"]').forEach(cb => cb.checked = true);
+        updateSummaryModalCount();
+      });
+      document.getElementById('btn-sum-clear-all').addEventListener('click', () => {
+        document.querySelectorAll('#summary-cols-checkbox-grid input[type="checkbox"]').forEach(cb => cb.checked = false);
+        updateSummaryModalCount();
+      });
+      document.getElementById('btn-sum-reset-default').addEventListener('click', () => {
+        renderSummaryColsCheckboxes(DEFAULT_SUMMARY_COL_KEYS);
+      });
+      document.getElementById('btn-apply-summary-cols').addEventListener('click', () => {
+        const checked = Array.from(document.querySelectorAll('#summary-cols-checkbox-grid input[type="checkbox"]:checked'))
+          .map(cb => cb.dataset.sumColKey);
+        state.visibleSummaryCols = checked;
+        saveState({ skipCloud: true });
+        closeSummaryColsModal();
+        renderAll();
       });
       document.getElementById('chk-only-my-reqs').addEventListener('change', renderRequestTab);
 
