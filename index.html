@@ -804,6 +804,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <div class="no-print flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 px-1">
         <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-[#e5e7eb] border border-slate-300 inline-flex items-center justify-center text-[10px] text-slate-700">휴</span> 정기/공휴일 휴무</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-[#faf5ff] border border-purple-200 inline-flex items-center justify-center text-[9px] font-bold text-purple-700">대</span> 대휴</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-[#fff7ed] border border-orange-200 inline-flex items-center justify-center text-[9px] font-bold text-orange-700">근</span> 근속(장기근속휴가)</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-[#f0f9ff] border border-sky-200 inline-flex items-center justify-center text-[9px] font-bold text-sky-700">교</span> 교육</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-[#ecfdf5] border border-emerald-200 inline-flex items-center justify-center text-[9px] font-bold text-emerald-700">출</span> 출장</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-[#fef9c3] border border-amber-300 inline-block"></span> 해외문화탐방 (1/4~1/9)</span>
@@ -848,7 +849,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <li><strong class="text-orange-700">D반차</strong>: 10:00~15:00 반차 (06:00~10:00 근무 · 4h · 파트너 E2/N)</li>
               <li><strong class="text-orange-700">E반차</strong>: 16:00~21:00 반차 (12:00~16:00 근무 · 4h · 파트너 D3/N3)</li>
               <li><strong class="text-amber-800">지원조 (선임·신규)</strong>: D 09:00~18:00 · D3 06:00~09:00 연장(3h) · 외 동일</li>
-              <li><strong class="text-slate-900">교육·출장</strong>: 소정근로 8h 인정 · <strong class="text-slate-900">대휴·연차·휴</strong>: 휴무(0h)</li>
+              <li><strong class="text-slate-900">교육·출장</strong>: 소정근로 8h 인정 · <strong class="text-slate-900">대휴·연차·근속·휴</strong>: 휴무(0h)</li>
             </ul>
           </div>
 
@@ -945,6 +946,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
                   <option value="D반차">D반차 (10~15시 반차 · 06~10시 근무)</option>
                   <option value="E반차">E반차 (16~21시 반차 · 12~16시 근무)</option>
                   <option value="대휴">대휴</option>
+                  <option value="근속">장기근속휴가 (근속)</option>
                   <option value="교육">교육</option>
                   <option value="출장">출장</option>
                   <option value="휴">일반 휴무 변경 (휴)</option>
@@ -1269,6 +1271,20 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
     </div>
   </div>
 
+  <!-- Reusable Action Confirmation Modal (승인/삭제/취소/결재 재확인) -->
+  <div id="action-confirm-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4" style="overflow: hidden; overscroll-behavior: none;">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-3.5">
+      <div class="space-y-1">
+        <h3 id="action-confirm-title" class="text-base font-bold text-slate-900">처리 확인</h3>
+        <p id="action-confirm-msg" class="text-xs text-slate-600 leading-relaxed whitespace-pre-line"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="btn-action-confirm-cancel" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">취소</button>
+        <button id="btn-action-confirm-ok" type="button" class="px-4 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800">확인</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Reset Confirmation Modal -->
   <div id="reset-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 overflow-y-auto">
     <div class="bg-white rounded-xl border-2 border-red-200 shadow-xl max-w-sm w-full p-5 space-y-3.5">
@@ -1307,11 +1323,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <form id="gate-login-form" class="space-y-3.5">
         <div>
           <label for="gate-login-id" class="block text-xs font-semibold text-slate-700 mb-1">아이디</label>
-          <input id="gate-login-id" type="text" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="gate-login-id" type="text" tabindex="1" enterkeyhint="next" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
           <label for="gate-login-pw" class="block text-xs font-semibold text-slate-700 mb-1">비밀번호</label>
-          <input id="gate-login-pw" type="password" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="gate-login-pw" type="password" tabindex="2" enterkeyhint="done" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <p id="gate-login-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
         <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm py-2.5 rounded-xl shadow-xs transition-colors">
@@ -1368,11 +1384,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <form id="admin-login-form" class="space-y-3">
         <div>
           <label for="admin-id-input" class="block text-xs font-semibold text-slate-700 mb-1">아이디</label>
-          <input id="admin-id-input" type="text" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="admin-id-input" type="text" tabindex="11" enterkeyhint="next" autocomplete="username" placeholder="본인 성명 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
           <label for="admin-pin-input" class="block text-xs font-semibold text-slate-700 mb-1">비밀번호</label>
-          <input id="admin-pin-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="admin-pin-input" type="password" tabindex="12" enterkeyhint="done" autocomplete="current-password" placeholder="비밀번호 입력" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
           <p id="admin-pin-error" class="hidden text-[11px] text-red-600 font-medium mt-1">아이디 또는 비밀번호가 일치하지 않습니다.</p>
         </div>
         <div class="flex justify-end gap-2">
@@ -1547,8 +1563,8 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
   </div>
 
   <!-- Image Share / Album Save Modal -->
-  <div id="image-share-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-4">
-    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+  <div id="image-share-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-4" style="overflow: hidden; overscroll-behavior: none;">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-4xl w-full" style="max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; overflow: hidden;">
       <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div>
           <h3 id="img-modal-title" class="text-sm sm:text-base font-bold text-slate-900">JPG 이미지 저장 · 공유</h3>
@@ -1558,8 +1574,8 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div class="flex-1 overflow-auto p-3 bg-slate-100 flex items-center justify-center">
-        <img id="img-share-preview" src="" alt="근무표 JPG 미리보기" class="max-w-full h-auto rounded-lg shadow border border-slate-300 bg-white" />
+      <div class="p-3 bg-slate-100" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;">
+        <img id="img-share-preview" src="" alt="근무표 JPG 미리보기" class="block mx-auto max-w-full h-auto rounded-lg shadow border border-slate-300 bg-white" />
       </div>
       <div class="px-4 py-3 border-t border-slate-200 bg-white flex flex-wrap items-center justify-end gap-2">
         <button id="btn-img-web-share" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-blue-900 text-white hover:bg-blue-800 transition-colors">
@@ -1825,7 +1841,7 @@ service cloud.firestore {
       ];
       const HALF_LEAVE_CODES = new Set(['반차', 'D반차', 'E반차']);
       const isHalfLeave = (c) => HALF_LEAVE_CODES.has(c);
-      const PARTNER_TRIGGER_CODES = new Set(['연차', '반차', 'D반차', 'E반차', '대휴', '교육', '출장', '휴']);
+      const PARTNER_TRIGGER_CODES = new Set(['연차', '반차', 'D반차', 'E반차', '대휴', '근속', '교육', '출장', '휴']);
 
       function isSeniorStaff(s) {
         return Boolean(s && (s.isSenior || Number(s.id) >= 19));
@@ -1998,6 +2014,20 @@ service cloud.firestore {
             mustChangeCredentials: true
           });
         });
+        SENIOR_ROSTER.filter(sr => sr.isNewbie).forEach(sr => {
+          list.push({
+            uid: `staff_${sr.id}`,
+            loginId: sr.name,
+            password: DEFAULT_STAFF_PW,
+            name: sr.name,
+            title: `${sr.floor} ${sr.title}`,
+            role: 'staff',
+            floor: sr.floor,
+            staffId: sr.id,
+            active: true,
+            mustChangeCredentials: true
+          });
+        });
         VIEWER_ROSTER.forEach((vName, idx) => {
           const isPayrollUser = (vName === '정은주');
           list.push({
@@ -2094,7 +2124,7 @@ service cloud.firestore {
         }
       }
       const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '반차', 'D반차', 'E반차']);
-      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', 'D반차', 'E반차', '연차', '휴', '대휴', '교육', '출장'];
+      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', 'D반차', 'E반차', '연차', '근속', '휴', '대휴', '교육', '출장'];
 
       function dedupePendingRequests(reqs) {
         if (!Array.isArray(reqs)) return [];
@@ -2331,6 +2361,7 @@ service cloud.firestore {
         if (code === '연차') return 'cell-leave';
         if (isHalfLeave(code)) return 'cell-half-leave';
         if (code === '대휴') return 'cell-alt-off';
+        if (code === '근속') return 'cell-leave';
         if (code === '교육') return 'cell-edu';
         if (code === '출장') return 'cell-biz';
         return '';
@@ -2355,7 +2386,7 @@ service cloud.firestore {
           else if (c === 'E3') e3++;
           else if (c === 'N3') n3++;
           else if (isHalfLeave(c)) halfLeave++;
-          else if (c === '연차') leave++;
+          else if (c === '연차' || c === '근속') leave++;
           else if (c === '대휴') altOff++;
           else if (c === '교육') edu++;
           else if (c === '출장') biz++;
@@ -3015,7 +3046,7 @@ service cloud.firestore {
           { label: 'E3', match: c => c === 'E3' },
           { label: 'N3', match: c => c === 'N3' },
           { label: '반차', match: c => isHalfLeave(c) },
-          { label: '휴·연차', match: c => c === '휴' || c === '연차' || c === '대휴' }
+          { label: '휴·연차', match: c => c === '휴' || c === '연차' || c === '대휴' || c === '근속' }
         ];
 
         let html = '';
@@ -3089,7 +3120,7 @@ service cloud.firestore {
             reqEndDaySel.appendChild(opt);
           });
           const sdNum = Number(reqDaySel.value) || 1;
-          const edNum = Math.max(sdNum, Math.min(Number(prevEnd) || sdNum, curNdays()));
+          const edNum = reqEndDayManuallySet ? Math.max(sdNum, Math.min(Number(prevEnd) || sdNum, curNdays())) : sdNum;
           reqEndDaySel.value = String(document.getElementById('req-edit-id').value ? sdNum : edNum);
           reqEndDaySel.disabled = Boolean(document.getElementById('req-edit-id').value);
           updateReqRangeBadge();
@@ -3178,7 +3209,6 @@ service cloud.firestore {
             ` : r.status === 'approved' ? `
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" data-dl-req-jpg="${r.id}" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">결재용 JPG</button>
-                <button type="button" data-dl-req-pdf="${r.id}" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-900 text-white hover:bg-blue-800">결재용 PDF</button>
               </div>
             ` : ''}
           </div>`;
@@ -3188,7 +3218,7 @@ service cloud.firestore {
       function getRequestCategoryBadge(currentCode, requestedCode) {
         const isOtReq = ['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
         const isShiftReq = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
-        const isLeaveOrEduCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '출장', '휴'].includes(currentCode);
+        const isLeaveOrEduCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '근속', '출장', '휴'].includes(currentCode);
         if (isOtReq) {
           return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">연장근무 신청</span>';
         }
@@ -3223,7 +3253,7 @@ service cloud.firestore {
 
         const impact = evaluateChangeImpact(staffId, day, code);
         const origCode = getOriginalShiftFor(staffId, day);
-        const isCancelableCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '출장', '휴'].includes(impact.prevCode);
+        const isCancelableCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '근속', '출장', '휴'].includes(impact.prevCode);
         if (restoreBar) {
           if (isCancelableCur) {
             const hasOrigWork = origCode && origCode !== impact.prevCode && ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(origCode);
@@ -3303,12 +3333,15 @@ service cloud.firestore {
             </div>
 
             ${r.status === 'pending' ? `
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" data-approve-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50">
-                  승인 및 반영
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" data-approve-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50">
+                  승인
                 </button>
-                <button type="button" data-reject-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50">
+                <button type="button" data-reject-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50">
                   반려
+                </button>
+                <button type="button" data-admin-del-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50">
+                  삭제
                 </button>
               </div>
             ` : r.status === 'approved' ? `
@@ -3316,14 +3349,20 @@ service cloud.firestore {
                 <button type="button" data-dl-req-jpg="${r.id}" class="px-3 py-2 rounded-lg text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">
                   결재용 JPG
                 </button>
-                <button type="button" data-dl-req-pdf="${r.id}" class="px-3 py-2 rounded-lg text-xs font-semibold bg-blue-900 text-white hover:bg-blue-800">
-                  결재용 PDF
-                </button>
                 <button type="button" data-revoke-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 disabled:opacity-50">
-                  승인 취소 (원복)
+                  승인 취소
+                </button>
+                <button type="button" data-admin-del-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50">
+                  삭제
                 </button>
               </div>
-            ` : ''}
+            ` : `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-admin-del-req="${r.id}" ${curM().isLocked ? 'disabled' : ''} class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-50">
+                  삭제
+                </button>
+              </div>
+            `}
           </div>`;
         }).join('');
       }
@@ -3782,8 +3821,25 @@ service cloud.firestore {
 
       // Tab key navigation between ID and Password uses native browser form focus order.
 
+      document.getElementById('gate-login-id').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          document.getElementById('gate-login-pw').focus();
+        }
+      });
+      document.getElementById('admin-id-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          document.getElementById('admin-pin-input').focus();
+        }
+      });
+
       document.getElementById('gate-login-form').addEventListener('submit', (e) => {
         e.preventDefault();
+        if (document.getElementById('gate-login-id').value.trim() && !document.getElementById('gate-login-pw').value) {
+          document.getElementById('gate-login-pw').focus();
+          return;
+        }
         const errEl = document.getElementById('gate-login-error');
         const res = performAccountLogin(document.getElementById('gate-login-id').value, document.getElementById('gate-login-pw').value);
         if (!res.ok) {
@@ -4779,6 +4835,7 @@ ${verifyHtml}
           'N3': '18:00~06:00 (11h · +3h)',
           '연차': '전일 연차휴가',
           '대휴': '대체휴무',
+          '근속': '장기근속휴가',
           '교육': '교육 (8h 인정)',
           '출장': '출장 (8h 인정)',
           '휴': '휴무'
@@ -4795,8 +4852,8 @@ ${verifyHtml}
 
       function getRequestTypeText(currentCode, requestedCode) {
         if (['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode)) return '연장근무 신청';
-        if (['연차', '반차', 'D반차', 'E반차', '대휴', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
-        if (['연차', '반차', 'D반차', 'E반차', '대휴', '교육', '출장', '휴'].includes(requestedCode)) return `${requestedCode} 신청`;
+        if (['연차', '반차', 'D반차', 'E반차', '대휴', '근속', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
+        if (['연차', '반차', 'D반차', 'E반차', '대휴', '근속', '교육', '출장', '휴'].includes(requestedCode)) return requestedCode === '근속' ? '장기근속휴가 신청' : `${requestedCode} 신청`;
         return '근무변경 신청';
       }
 
@@ -4833,38 +4890,13 @@ ${verifyHtml}
         ctx.font = `700 24px ${font}`;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        ctx.fillText('근무변경(연차·휴가) 승인 내역서', padX, y + 6);
+        ctx.fillText('근무변경 신청서', padX, y + 6);
 
         ctx.fillStyle = '#475569';
         ctx.font = `500 12.5px ${font}`;
         ctx.fillText(`2027년 ${curMonth()}월 생활실 근무표 · 희망이음 전자결재 첨부용`, padX, y + 40);
 
-        // Approval box (담당 / 과장 / 국장 / 원장)
-        const boxW = 240;
-        const boxX = W - padX - boxW;
-        const boxY = y;
-        const colW = boxW / 4;
-        const labels = ['담당', '과장', '국장', '원장'];
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 1;
-        ctx.fillStyle = '#f1f5f9';
-        ctx.fillRect(boxX, boxY, boxW, 24);
-        ctx.strokeRect(boxX, boxY, boxW, 74);
-        ctx.beginPath();
-        ctx.moveTo(boxX, boxY + 24);
-        ctx.lineTo(boxX + boxW, boxY + 24);
-        for (let i = 1; i < 4; i++) {
-          ctx.moveTo(boxX + colW * i, boxY);
-          ctx.lineTo(boxX + colW * i, boxY + 74);
-        }
-        ctx.stroke();
-        ctx.fillStyle = '#1e293b';
-        ctx.font = `700 11.5px ${font}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        labels.forEach((lb, i) => ctx.fillText(lb, boxX + colW * i + colW / 2, boxY + 12.5));
-
-        y += 96;
+        y += 74;
 
         // Divider
         ctx.strokeStyle = '#1e3a8a';
@@ -4889,16 +4921,15 @@ ${verifyHtml}
         const dateLabel = `2027년 ${String(curMonth()).padStart(2, '0')}월 ${String(req.day).padStart(2, '0')}일 (${dayInfo.dow})${dayInfo.isHoliday ? ' · 법정공휴일' : ''}`;
         const prevTime = getShiftTimeLabel(req.currentCode);
         const newTime = getShiftTimeLabel(req.requestedCode, req.currentCode);
-        const approvedDate = req.approvedAt ? req.approvedAt.slice(0, 16).replace('T', ' ') : new Date().toISOString().slice(0, 10);
-
+        const rolePrefix = s && (s.floor === '3층' || s.floor === '2층') ? `${s.floor} 생활재활교사 ` : (s ? `${s.floor} ` : '');
         const infoRows = [
-          ['소속 / 성명', `${s ? s.floor : ''} ${s ? s.name : ''}`],
+          ['소속 / 성명', `${rolePrefix}${s ? s.name : ''}`],
           ['해당 일자', dateLabel],
           ['신청 구분', getRequestTypeText(req.currentCode, req.requestedCode)],
           ['기존 근무', `${req.currentCode}  (${prevTime})`],
           ['변경(승인) 근무', `${req.requestedCode}  (${newTime})`],
           ['신청 사유', req.reason ? req.reason : '(사유 미입력)'],
-          ['처리 상태', `승인 완료 · 근무표 반영됨 (승인일시: ${approvedDate})`]
+          ['처리 상태', '승인 완료 · 근무표 반영됨']
         ];
 
         const infoStartY = y;
@@ -5059,17 +5090,12 @@ ${verifyHtml}
         ctx.font = `500 13px ${font}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillText('위와 같이 생활실 근무표 변경(연차·휴가) 사항이 승인·반영되었음을 확인합니다.', W / 2, y);
+        ctx.fillText('생활실 근무표 변경 사항이 반영되었음을 확인합니다.', W / 2, y);
 
-        const now = new Date();
-        const pad2 = n => String(n).padStart(2, '0');
-        const tsStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
         ctx.fillStyle = '#64748b';
         ctx.font = `500 11.5px ${font}`;
         ctx.textAlign = 'left';
         ctx.fillText('2027년 생활실 근무표 관리 시스템 (희망이음 전자결재 첨부서류)', padX, H - 56);
-        ctx.textAlign = 'right';
-        ctx.fillText(`출력일시: ${tsStr}`, W - padX, H - 56);
 
         return canvas;
       }
@@ -5082,7 +5108,7 @@ ${verifyHtml}
         }
         const s = curM().staff.find(x => x.id === req.staffId);
         const safeName = s ? s.name : '직원';
-        const baseName = `2027년_${curMonth()}월_${req.day}일_근무변경승인서_${safeName}_${req.requestedCode}`;
+        const baseName = `2027년_${curMonth()}월_${req.day}일_근무변경신청서_${safeName}_${req.requestedCode}`;
         try {
           const canvas = captureApprovalDocCanvas(req);
           if (format === 'pdf') {
@@ -5091,19 +5117,12 @@ ${verifyHtml}
               return;
             }
             saveCanvasAsPdf(canvas, `${baseName}.pdf`, 'portrait');
-            showToast(`${safeName} 근무변경 승인 내역서 PDF가 저장되었습니다.`);
+            showToast(`${safeName} 근무변경 신청서 PDF가 저장되었습니다.`);
           } else {
-            const url = canvas.toDataURL('image/jpeg', 0.95);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${baseName}.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            showToast(`${safeName} 근무변경 승인 내역서 JPG가 저장되었습니다.`);
+            openImageShareModal(canvas, `${baseName}.jpg`, `${safeName} 근무변경 신청서 (JPG 미리보기 · 공유)`);
           }
         } catch (err) {
-          showToast('승인 내역서 파일 생성 중 오류가 발생했습니다.', 'error');
+          showToast('근무변경 신청서 파일 생성 중 오류가 발생했습니다.', 'error');
         }
       }
 
@@ -5117,6 +5136,7 @@ ${verifyHtml}
           const modal = document.getElementById('image-share-modal');
           modal.classList.remove('hidden');
           modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
           if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }, 'image/jpeg', 0.92);
       }
@@ -5125,6 +5145,7 @@ ${verifyHtml}
         const modal = document.getElementById('image-share-modal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        document.body.style.overflow = '';
       }
 
       function saveCanvasAsJpg(canvas, filename, titleText) {
@@ -5450,18 +5471,25 @@ ${clone.outerHTML}
             : 'text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5';
         }
       }
+      let reqEndDayManuallySet = false;
       document.getElementById('req-day').addEventListener('change', () => {
         const sEl = document.getElementById('req-day');
         const eEl = document.getElementById('req-end-day');
         if (sEl && eEl) {
           const sd = Number(sEl.value) || 1;
-          if (document.getElementById('req-edit-id').value || Number(eEl.value) < sd) {
+          if (!reqEndDayManuallySet || document.getElementById('req-edit-id').value || Number(eEl.value) < sd) {
             eEl.value = String(sd);
+            reqEndDayManuallySet = false;
           }
           updateReqRangeBadge();
         }
       });
-      document.getElementById('req-end-day').addEventListener('change', updateReqRangeBadge);
+      document.getElementById('req-end-day').addEventListener('change', () => {
+        const sEl = document.getElementById('req-day');
+        const eEl = document.getElementById('req-end-day');
+        reqEndDayManuallySet = Boolean(sEl && eEl && Number(eEl.value) > Number(sEl.value));
+        updateReqRangeBadge();
+      });
       document.getElementById('req-code').addEventListener('change', updateRequestPreview);
       document.getElementById('req-restore-bar').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-restore-code]');
@@ -5573,6 +5601,7 @@ ${clone.outerHTML}
       document.getElementById('chk-only-my-reqs').addEventListener('change', renderRequestTab);
 
       document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+        reqEndDayManuallySet = false;
         document.getElementById('req-edit-id').value = '';
         document.getElementById('req-reason').value = '';
         document.getElementById('req-edit-badge').classList.add('hidden');
@@ -5580,8 +5609,12 @@ ${clone.outerHTML}
         renderRequestTab();
       });
 
+      let reqSubmittingLock = false;
       document.getElementById('leave-request-form').addEventListener('submit', (e) => {
         e.preventDefault();
+        if (reqSubmittingLock) return;
+        reqSubmittingLock = true;
+        setTimeout(() => { reqSubmittingLock = false; }, 600);
         if (curM().isLocked) return;
         const editId = document.getElementById('req-edit-id').value;
         const staffId = Number(document.getElementById('req-staff').value);
@@ -5671,6 +5704,11 @@ ${clone.outerHTML}
         }
 
         document.getElementById('req-reason').value = '';
+        reqEndDayManuallySet = false;
+        const resetEndEl = document.getElementById('req-end-day');
+        const resetStartEl = document.getElementById('req-day');
+        if (resetEndEl && resetStartEl) resetEndEl.value = resetStartEl.value;
+        updateReqRangeBadge();
         saveState();
         renderAll();
       });
@@ -5758,41 +5796,153 @@ ${clone.outerHTML}
         showToast(`테스트 신청 ${added}건이 추가되었습니다.`);
       });
 
+      function getApprovalChainNames(staffObj) {
+        const floor = staffObj ? staffObj.floor : '';
+        const seniorName = floor === '2층' ? '이천운' : '김현문';
+        return {
+          staff: staffObj ? staffObj.name : '',
+          senior: seniorName,
+          director: '김규환',
+          ceo: '박성현'
+        };
+      }
+
+      function ensureApprovalFlow(req, staffObj) {
+        const chain = getApprovalChainNames(staffObj);
+        if (!req.approvalFlow || typeof req.approvalFlow !== 'object') {
+          req.approvalFlow = {
+            staff: { name: chain.staff, at: req.submittedAt || new Date().toISOString() },
+            senior: null,
+            director: null,
+            ceo: null
+          };
+        }
+        return req.approvalFlow;
+      }
+
+      function canSignStep(approverName) {
+        const u = getCurrentUser();
+        if (!u) return false;
+        return isSuperAdmin() || u.name === approverName;
+      }
+
+      function renderApprovalFlowBarHtml(req, s) {
+        const chain = getApprovalChainNames(s);
+        const flow = ensureApprovalFlow(req, s);
+        const steps = [
+          { key: 'staff', label: '담당', name: chain.staff, data: flow.staff },
+          { key: 'senior', label: '선임', name: chain.senior, data: flow.senior },
+          { key: 'director', label: '사무국장', name: chain.director, data: flow.director },
+          { key: 'ceo', label: '시설장', name: chain.ceo, data: flow.ceo }
+        ];
+        return `<div class="flex flex-wrap items-center gap-1.5 pt-1">
+          ${steps.map((st, idx) => {
+            const signed = Boolean(st.data && st.data.at);
+            const arrow = idx > 0 ? '<span class="text-slate-300 text-[10px]">→</span>' : '';
+            if (signed) {
+              const mmdd = String(st.data.at).slice(5, 10).replace('-', '/');
+              const verb = st.key === 'staff' ? '신청' : (st.key === 'ceo' ? '승인' : '검토');
+              return `${arrow}<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">${st.label} ${escapeHtml(st.data.name || st.name)} · ${verb} ${mmdd}</span>`;
+            }
+            const allowed = st.key !== 'staff' && canSignStep(st.name) && req.status !== 'rejected';
+            if (allowed) {
+              const btnLabel = st.key === 'ceo' ? `${st.label}(${escapeHtml(st.name)}) 승인/반영` : `${st.label}(${escapeHtml(st.name)}) 승인`;
+              return `${arrow}<button type="button" data-sign-req="${req.id}" data-sign-step="${st.key}" data-sign-name="${escapeHtml(st.name)}" class="px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-indigo-50 text-indigo-800 border border-indigo-300 hover:bg-indigo-100">${btnLabel}</button>`;
+            }
+            return `${arrow}<span class="px-2 py-0.5 rounded-md text-[10.5px] font-medium bg-slate-50 text-slate-400 border border-slate-200">${st.label} ${escapeHtml(st.name)} 대기</span>`;
+          }).join('')}
+        </div>`;
+      }
+
+      let pendingConfirmAction = null;
+      function openActionConfirmModal(title, msg, okLabel, okClass, onOk) {
+        const m = document.getElementById('action-confirm-modal');
+        document.getElementById('action-confirm-title').textContent = title;
+        document.getElementById('action-confirm-msg').textContent = msg;
+        const okBtn = document.getElementById('btn-action-confirm-ok');
+        okBtn.textContent = okLabel || '확인';
+        okBtn.className = okClass || 'px-4 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800';
+        pendingConfirmAction = onOk;
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+      function closeActionConfirmModal() {
+        const m = document.getElementById('action-confirm-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        pendingConfirmAction = null;
+      }
+      document.getElementById('btn-action-confirm-cancel').addEventListener('click', closeActionConfirmModal);
+      document.getElementById('btn-action-confirm-ok').addEventListener('click', () => {
+        const fn = pendingConfirmAction;
+        closeActionConfirmModal();
+        if (typeof fn === 'function') fn();
+      });
+
       document.getElementById('admin-approvals-list').addEventListener('click', (e) => {
         const jpgBtn = e.target.closest('[data-dl-req-jpg]');
         if (jpgBtn) { downloadApprovedRequest(jpgBtn.dataset.dlReqJpg, 'jpg'); return; }
         const pdfBtn = e.target.closest('[data-dl-req-pdf]');
         if (pdfBtn) { downloadApprovedRequest(pdfBtn.dataset.dlReqPdf, 'pdf'); return; }
+        const delBtn = e.target.closest('[data-admin-del-req]');
+        if (delBtn) {
+          const req = curM().requests.find(r => String(r.id) === delBtn.dataset.adminDelReq);
+          if (!req) return;
+          const s = curM().staff.find(x => x.id === req.staffId);
+          const warnNote = req.status === 'approved' ? '\n※ 이미 승인 반영된 건입니다. 근무표 원복이 필요하면 먼저 [승인 취소]를 눌러 주세요.' : '';
+          openActionConfirmModal(
+            '신청 내역 삭제 확인',
+            `${s ? s.name : ''} ${curMonth()}/${req.day} (${req.currentCode} → ${req.requestedCode}) 신청 내역을 삭제하시겠습니까?${warnNote}`,
+            '삭제',
+            'px-4 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700',
+            () => {
+              curM().requests = curM().requests.filter(r => String(r.id) !== String(req.id));
+              recordChangeHistory('신청 삭제', `${s ? s.name : ''} ${curMonth()}/${req.day}: ${req.currentCode} → ${req.requestedCode} 신청 삭제`, curMonth(), null);
+              saveState();
+              renderAll();
+              showToast('신청 내역이 삭제되었습니다.', 'warn');
+            }
+          );
+          return;
+        }
         const appBtn = e.target.closest('[data-approve-req]');
         if (appBtn) {
           const req = curM().requests.find(r => String(r.id) === appBtn.dataset.approveReq);
           if (!req || req.status !== 'pending') return;
           const s = curM().staff.find(x => x.id === req.staffId);
           if (s) {
-            const beforeSnap = captureMonthSnapshot(curMonth());
-            const prevCode = s.shifts[req.day - 1];
-            s.shifts[req.day - 1] = req.requestedCode;
-            const pChanges = applyPartnerAutoExtension(s.id, req.day, req.requestedCode, prevCode);
-            const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, req.day, prevCode, req.requestedCode) : [];
-            req.partnerChanges = pChanges;
-            req.partnerReverts = pReverts;
-            req.approvedAt = new Date().toISOString();
-            req.status = 'approved';
-            let desc = `${s.name} ${curMonth()}/${req.day}: ${prevCode} → ${req.requestedCode} (승인 반영)`;
-            if (pChanges.length > 0) desc += ` (파트너 자동연장: ${pChanges.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
-            else if (pReverts.length > 0) desc += ` (파트너 복귀: ${pReverts.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
-            recordChangeHistory('신청 승인', desc, curMonth(), beforeSnap);
-            saveState();
-            renderAll();
-            if (pChanges.length > 0) {
-              const pText = pChanges.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
-              showToast(`${s.name} ${curMonth()}/${req.day} 승인 완료 · 파트너 자동연장: ${pText}`);
-            } else if (pReverts.length > 0) {
-              const pText = pReverts.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
-              showToast(`${s.name} ${curMonth()}/${req.day} 복귀 승인 · 파트너 원상복귀: ${pText}`);
-            } else {
-              showToast(`${s.name} ${curMonth()}/${req.day} 신청을 승인하여 근무표에 반영했습니다.`);
-            }
+            openActionConfirmModal(
+              '신청 승인 확인',
+              `${s.name} ${curMonth()}/${req.day} (${req.currentCode} → ${req.requestedCode}) 신청을 승인하고 근무표에 반영하시겠습니까?`,
+              '승인 및 반영',
+              'px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700',
+              () => {
+                const beforeSnap = captureMonthSnapshot(curMonth());
+                const prevCode = s.shifts[req.day - 1];
+                s.shifts[req.day - 1] = req.requestedCode;
+                const pChanges = applyPartnerAutoExtension(s.id, req.day, req.requestedCode, prevCode);
+                const pReverts = pChanges.length === 0 ? revertPartnerAutoExtension(s.id, req.day, prevCode, req.requestedCode) : [];
+                req.partnerChanges = pChanges;
+                req.partnerReverts = pReverts;
+                req.approvedAt = new Date().toISOString();
+                req.status = 'approved';
+                let desc = `${s.name} ${curMonth()}/${req.day}: ${prevCode} → ${req.requestedCode} (승인 반영)`;
+                if (pChanges.length > 0) desc += ` (파트너 자동연장: ${pChanges.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+                else if (pReverts.length > 0) desc += ` (파트너 복귀: ${pReverts.map(c => `${c.name} ${c.prevCode}→${c.newCode}`).join(', ')})`;
+                recordChangeHistory('신청 승인', desc, curMonth(), beforeSnap);
+                saveState();
+                renderAll();
+                if (pChanges.length > 0) {
+                  const pText = pChanges.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
+                  showToast(`${s.name} ${curMonth()}/${req.day} 승인 완료 · 파트너 자동연장: ${pText}`);
+                } else if (pReverts.length > 0) {
+                  const pText = pReverts.map(c => `${c.name}(${c.prevCode}→${c.newCode})`).join(', ');
+                  showToast(`${s.name} ${curMonth()}/${req.day} 복귀 승인 · 파트너 원상복귀: ${pText}`);
+                } else {
+                  showToast(`${s.name} ${curMonth()}/${req.day} 신청을 승인하여 근무표에 반영했습니다.`);
+                }
+              }
+            );
           }
           return;
         }
@@ -5926,6 +6076,8 @@ ${clone.outerHTML}
           if (act === '신청 승인') return 'bg-emerald-100 text-emerald-800';
           if (act === '신청 반려') return 'bg-rose-100 text-rose-700';
           if (act === '승인 취소') return 'bg-amber-100 text-amber-800';
+          if (act === '전자결재') return 'bg-indigo-100 text-indigo-800';
+          if (act === '신청 삭제') return 'bg-rose-100 text-rose-700';
           if (act === '확정 변경') return 'bg-slate-200 text-slate-800';
           if (act === '초기화') return 'bg-red-100 text-red-700';
           if (act === '시점 복원') return 'bg-purple-100 text-purple-800';
