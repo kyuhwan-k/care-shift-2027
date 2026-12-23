@@ -1044,6 +1044,10 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <label for="ot-staff-select" class="text-xs font-semibold text-slate-600">대상 직원:</label>
               <select id="ot-staff-select" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
             </div>
+            <button id="btn-ot-bulk-open" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-300 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition-colors">
+              <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
+              <span>근무내용 일괄 수정</span>
+            </button>
             <button id="btn-ot-pdf" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-900 text-white hover:bg-blue-800 transition-colors">
               <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
               <span>명령서 PDF</span>
@@ -1220,7 +1224,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
         <div>
           <h3 class="text-base font-bold text-slate-900">변경 이력 및 시점 복원</h3>
-          <p class="text-xs text-slate-500 mt-0.5">수정한 사람, 일시, 변경 내용을 확인하고 원하는 변경 직전 상태로 되돌릴 수 있습니다. (최근 60건 자동 저장)</p>
+          <p class="text-xs text-slate-500 mt-0.5">수정한 사람, 일시, 변경 내용을 확인하고 원하는 변경 직전 상태로 되돌릴 수 있습니다. (최근 30건 자동 저장)</p>
         </div>
         <button id="btn-close-history" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1281,6 +1285,56 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <div class="flex justify-end gap-2 pt-1">
         <button id="btn-action-confirm-cancel" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">취소</button>
         <button id="btn-action-confirm-ok" type="button" class="px-4 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overtime Note Bulk Edit Modal (Admin / Superadmin) -->
+  <div id="ot-bulk-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4" style="overflow: hidden; overscroll-behavior: none;">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-200 pb-2.5">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">시간외 근무내용 일괄 수정</h3>
+          <p class="text-xs text-slate-500 mt-0.5">기관 행사나 연속된 일정의 시간외 근무내용을 기간으로 한 번에 입력합니다.</p>
+        </div>
+        <button id="btn-close-ot-bulk" type="button" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+            <label class="text-xs font-semibold text-slate-700">적용 대상</label>
+            <div id="ot-bulk-quick-bar" class="flex flex-wrap items-center gap-1">
+              <button type="button" data-ot-quick="ALL" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">전체 직원</button>
+              <button type="button" data-ot-quick="3층" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">3층 전체</button>
+              <button type="button" data-ot-quick="2층" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">2층 전체</button>
+              <button type="button" data-ot-quick="NONE" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100">선택 해제</button>
+            </div>
+          </div>
+          <div id="ot-bulk-staff-checkboxes" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200" style="max-height: 150px; overflow-y: auto; -webkit-overflow-scrolling: touch;"></div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-slate-700">적용 기간</label>
+            <span id="ot-bulk-range-badge" class="text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5">1일 적용</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <input id="ot-bulk-start" type="number" min="1" max="31" class="w-20 border border-slate-300 rounded-md px-2 py-1.5 text-center font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <span class="text-slate-500">일 ~</span>
+            <input id="ot-bulk-end" type="number" min="1" max="31" class="w-20 border border-slate-300 rounded-md px-2 py-1.5 text-center font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <span class="text-slate-500">일까지</span>
+          </div>
+        </div>
+        <div>
+          <label for="ot-bulk-note" class="block text-xs font-semibold text-slate-700 mb-1">시간외 근무 내용</label>
+          <input id="ot-bulk-note" type="text" placeholder="예: 해외문화탐방 프로그램 지원 및 안전관리" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <p class="text-[11px] text-slate-400 mt-1">※ 내용을 비워두고 적용하면 해당 기간이 기본 근무내용으로 되돌아갑니다.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1 border-t border-slate-100">
+        <button id="btn-cancel-ot-bulk" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">취소</button>
+        <button id="btn-apply-ot-bulk" type="button" class="px-4 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800">일괄 적용하기</button>
       </div>
     </div>
   </div>
@@ -1622,7 +1676,15 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
             </div>
           </div>
           <div>
-            <div class="text-xs font-semibold text-slate-700 mb-1">참여 직원 선택 (근무표 노란 음영 표시)</div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+              <div class="text-xs font-semibold text-slate-700">참여 직원 선택 (근무표 노란 음영 표시)</div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" data-ev-quick="ALL" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">전체 직원</button>
+                <button type="button" data-ev-quick="3층" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">3층 전체</button>
+                <button type="button" data-ev-quick="2층" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">2층 전체</button>
+                <button type="button" data-ev-quick="NONE" class="px-2 py-0.5 rounded text-[10.5px] font-semibold border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100">선택 해제</button>
+              </div>
+            </div>
             <div id="ev-staff-checkboxes" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 bg-white p-2.5 rounded-lg border border-slate-200 max-h-32 overflow-y-auto"></div>
           </div>
           <div>
@@ -2243,7 +2305,7 @@ service cloud.firestore {
                 currentUserUid: curUid,
                 accounts,
                 resetRequests: Array.isArray(parsed.resetRequests) ? parsed.resetRequests : [],
-                changeHistory: Array.isArray(parsed.changeHistory) ? parsed.changeHistory.slice(0, 60) : [],
+                changeHistory: Array.isArray(parsed.changeHistory) ? parsed.changeHistory.slice(0, 30) : [],
                 adminPin,
                 superAdminPin,
                 currentMonth: validMonth,
@@ -2549,6 +2611,8 @@ service cloud.firestore {
         });
         const histBtn = document.getElementById('btn-open-history');
         if (histBtn) histBtn.classList.toggle('hidden', !isSuperAdmin());
+        const otBulkBtn = document.getElementById('btn-ot-bulk-open');
+        if (otBulkBtn) otBulkBtn.classList.toggle('hidden', !(isManager() || (user && user.role === 'staff')));
 
         if (user && user.role === 'superadmin') {
           state.role = 'superadmin';
@@ -5228,6 +5292,156 @@ ${verifyHtml}
         saveState();
       });
 
+      function updateOtBulkRangeBadge() {
+        const sEl = document.getElementById('ot-bulk-start');
+        const eEl = document.getElementById('ot-bulk-end');
+        const bEl = document.getElementById('ot-bulk-range-badge');
+        if (!sEl || !eEl || !bEl) return;
+        const maxD = curNdays();
+        const sd = Math.max(1, Math.min(maxD, Number(sEl.value) || 1));
+        const ed = Math.max(1, Math.min(maxD, Number(eEl.value) || sd));
+        if (ed < sd) {
+          bEl.textContent = '기간 확인';
+          bEl.className = 'text-[10.5px] font-semibold text-red-700 bg-red-50 border border-red-200 rounded px-1.5 py-0.5';
+        } else {
+          const cnt = ed - sd + 1;
+          bEl.textContent = cnt > 1 ? `${cnt}일간 일괄 적용` : '1일 적용';
+          bEl.className = cnt > 1
+            ? 'text-[10.5px] font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded px-1.5 py-0.5'
+            : 'text-[10.5px] font-semibold text-blue-800 bg-blue-50 border border-blue-200 rounded px-1.5 py-0.5';
+        }
+      }
+
+      function openOtBulkModal() {
+        const u = getCurrentUser();
+        const isStaffOnly = Boolean(u && u.role === 'staff');
+        if (!isManager() && !isStaffOnly) {
+          showToast('열람 전용 계정은 수정할 수 없습니다.', 'warn');
+          return;
+        }
+        const quickBar = document.getElementById('ot-bulk-quick-bar');
+        const box = document.getElementById('ot-bulk-staff-checkboxes');
+        const otSel = document.getElementById('ot-staff-select');
+        const curStaffId = Number(otSel?.value);
+        const scopedFloor = getManagerScopedFloor();
+
+        if (isStaffOnly) {
+          if (quickBar) quickBar.classList.add('hidden');
+          const me = curM().staff.find(s => s.id === Number(u.staffId));
+          box.innerHTML = me ? `
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-900">
+              <input type="checkbox" value="${me.id}" data-floor="${me.floor}" checked disabled class="ot-bulk-chk rounded border-slate-300 text-blue-900" />
+              <span>${me.name} (본인)</span>
+            </label>
+          ` : '';
+        } else {
+          if (quickBar) {
+            quickBar.classList.remove('hidden');
+            quickBar.querySelectorAll('[data-ot-quick]').forEach(btn => {
+              const mode = btn.dataset.otQuick;
+              if (mode === 'ALL' && scopedFloor) btn.classList.add('hidden');
+              else if (mode === '3층' && scopedFloor && scopedFloor !== '3층') btn.classList.add('hidden');
+              else if (mode === '2층' && scopedFloor && scopedFloor !== '2층') btn.classList.add('hidden');
+              else btn.classList.remove('hidden');
+            });
+          }
+          const allowedStaff = scopedFloor ? curM().staff.filter(s => s.floor === scopedFloor) : curM().staff;
+          box.innerHTML = allowedStaff.map(s => `
+            <label class="inline-flex items-center gap-1 text-[11px] text-slate-800 cursor-pointer">
+              <input type="checkbox" value="${s.id}" data-floor="${s.floor}" ${s.id === curStaffId ? 'checked' : ''} class="ot-bulk-chk rounded border-slate-300 text-blue-900" />
+              <span>${s.name}</span>
+            </label>
+          `).join('');
+        }
+
+        const maxD = curNdays();
+        const sEl = document.getElementById('ot-bulk-start');
+        const eEl = document.getElementById('ot-bulk-end');
+        sEl.max = String(maxD);
+        eEl.max = String(maxD);
+        sEl.value = '1';
+        eEl.value = String(Math.min(5, maxD));
+        document.getElementById('ot-bulk-note').value = '';
+        updateOtBulkRangeBadge();
+
+        const m = document.getElementById('ot-bulk-modal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeOtBulkModal() {
+        const m = document.getElementById('ot-bulk-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      document.getElementById('btn-ot-bulk-open').addEventListener('click', openOtBulkModal);
+      document.getElementById('btn-close-ot-bulk').addEventListener('click', closeOtBulkModal);
+      document.getElementById('btn-cancel-ot-bulk').addEventListener('click', closeOtBulkModal);
+      document.getElementById('ot-bulk-start').addEventListener('input', updateOtBulkRangeBadge);
+      document.getElementById('ot-bulk-end').addEventListener('input', updateOtBulkRangeBadge);
+      document.querySelectorAll('[data-ot-quick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.otQuick;
+          document.querySelectorAll('.ot-bulk-chk').forEach(cb => {
+            if (cb.disabled) return;
+            if (mode === 'ALL') cb.checked = true;
+            else if (mode === 'NONE') cb.checked = false;
+            else cb.checked = (cb.dataset.floor === mode);
+          });
+        });
+      });
+
+      document.getElementById('btn-apply-ot-bulk').addEventListener('click', () => {
+        const u = getCurrentUser();
+        const isStaffOnly = Boolean(u && u.role === 'staff');
+        if (!isManager() && !isStaffOnly) return;
+        const maxD = curNdays();
+        const sd = Math.max(1, Math.min(maxD, Number(document.getElementById('ot-bulk-start').value) || 1));
+        const ed = Math.max(1, Math.min(maxD, Number(document.getElementById('ot-bulk-end').value) || sd));
+        if (ed < sd) {
+          showToast('종료일은 시작일과 같거나 이후여야 합니다.', 'warn');
+          return;
+        }
+        const noteText = document.getElementById('ot-bulk-note').value.trim();
+        let targets = [];
+        if (isStaffOnly) {
+          const me = curM().staff.find(x => x.id === Number(u.staffId));
+          if (me) targets = [me];
+        } else {
+          const checkedIds = new Set(Array.from(document.querySelectorAll('.ot-bulk-chk:checked')).map(cb => Number(cb.value)));
+          targets = curM().staff.filter(x => checkedIds.has(Number(x.id)));
+        }
+        if (targets.length === 0) {
+          showToast('적용할 직원을 1명 이상 선택해 주세요.', 'warn');
+          return;
+        }
+        const targetLabel = targets.length === 1 ? targets[0].name : `${targets.length}명`;
+
+        if (!curM().otNotes || typeof curM().otNotes !== 'object') curM().otNotes = {};
+        let count = 0;
+        for (const st of targets) {
+          for (let d = sd; d <= ed; d++) {
+            const key = `${st.id}-${d}`;
+            if (noteText) {
+              curM().otNotes[key] = noteText;
+            } else {
+              delete curM().otNotes[key];
+            }
+            count++;
+          }
+        }
+        const cm = curMonth();
+        const desc = noteText
+          ? `${targetLabel} ${cm}/${sd}~${cm}/${ed} (${ed - sd + 1}일간): "${noteText}" 일괄 입력`
+          : `${targetLabel} ${cm}/${sd}~${cm}/${ed} (${ed - sd + 1}일간): 기본 근무내용으로 초기화`;
+        recordChangeHistory('시간외 내용 일괄 수정', desc, cm, null);
+        saveState();
+        closeOtBulkModal();
+        renderAll();
+        showToast(`${targetLabel} ${cm}/${sd}~${cm}/${ed} 시간외 근무내용이 일괄 반영되었습니다.`);
+      });
+
       async function captureOvertimeCanvas() {
         const sel = document.getElementById('ot-staff-select');
         const staffObj = curM().staff.find(s => s.id === Number(sel.value)) || curM().staff[0];
@@ -6051,8 +6265,8 @@ ${clone.outerHTML}
           actorRole,
           beforeSnapshot: beforeSnapshot || null
         });
-        if (state.changeHistory.length > 60) {
-          state.changeHistory = state.changeHistory.slice(0, 60);
+        if (state.changeHistory.length > 30) {
+          state.changeHistory = state.changeHistory.slice(0, 30);
         }
       }
 
@@ -6076,6 +6290,7 @@ ${clone.outerHTML}
           if (act === '신청 승인') return 'bg-emerald-100 text-emerald-800';
           if (act === '신청 반려') return 'bg-rose-100 text-rose-700';
           if (act === '승인 취소') return 'bg-amber-100 text-amber-800';
+          if (act === '시간외 내용 일괄 수정') return 'bg-teal-100 text-teal-800';
           if (act === '전자결재') return 'bg-indigo-100 text-indigo-800';
           if (act === '신청 삭제') return 'bg-rose-100 text-rose-700';
           if (act === '확정 변경') return 'bg-slate-200 text-slate-800';
@@ -6293,7 +6508,7 @@ ${clone.outerHTML}
         const box = document.getElementById('ev-staff-checkboxes');
         box.innerHTML = curM().staff.map(s => `
           <label class="inline-flex items-center gap-1 text-[11px] text-slate-800 cursor-pointer">
-            <input type="checkbox" value="${s.id}" ${selectedIds.has(s.id) ? 'checked' : ''} class="ev-staff-chk rounded border-slate-300 text-blue-900" />
+            <input type="checkbox" value="${s.id}" data-floor="${s.floor}" ${selectedIds.has(s.id) ? 'checked' : ''} class="ev-staff-chk rounded border-slate-300 text-blue-900" />
             <span>${s.name}</span>
           </label>
         `).join('');
@@ -6358,6 +6573,16 @@ ${clone.outerHTML}
       }
 
       document.getElementById('btn-event-modal-open').addEventListener('click', openEventModal);
+      document.querySelectorAll('[data-ev-quick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.evQuick;
+          document.querySelectorAll('.ev-staff-chk').forEach(cb => {
+            if (mode === 'ALL') cb.checked = true;
+            else if (mode === 'NONE') cb.checked = false;
+            else cb.checked = (cb.dataset.floor === mode);
+          });
+        });
+      });
       document.getElementById('btn-close-event-modal').addEventListener('click', closeEventModal);
       document.getElementById('btn-ev-cancel-edit').addEventListener('click', () => populateEventModalControls(null));
       document.getElementById('events-banner').addEventListener('click', (e) => {
@@ -6447,7 +6672,7 @@ ${clone.outerHTML}
           currentUserUid: state.currentUserUid || null,
           accounts,
           resetRequests: Array.isArray(parsed.resetRequests) ? parsed.resetRequests : [],
-          changeHistory: Array.isArray(parsed.changeHistory) ? parsed.changeHistory.slice(0, 60) : [],
+          changeHistory: Array.isArray(parsed.changeHistory) ? parsed.changeHistory.slice(0, 30) : [],
           adminPin,
           superAdminPin,
           currentMonth: validMonth,
@@ -6692,7 +6917,7 @@ ${clone.outerHTML}
           months: state.months,
           accounts: state.accounts,
           resetRequests: state.resetRequests || [],
-          changeHistory: Array.isArray(state.changeHistory) ? state.changeHistory.slice(0, 60) : [],
+          changeHistory: Array.isArray(state.changeHistory) ? state.changeHistory.slice(0, 30) : [],
           adminPin: state.adminPin,
           superAdminPin: state.superAdminPin
         };
@@ -6712,7 +6937,7 @@ ${clone.outerHTML}
             for (const h of [...localArr, ...remoteArr]) {
               if (h && h.id) byId.set(String(h.id), h);
             }
-            return Array.from(byId.values()).sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 60);
+            return Array.from(byId.values()).sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 30);
           })(),
           adminPin: remoteData.adminPin || state.adminPin,
           superAdminPin: remoteData.superAdminPin || state.superAdminPin
@@ -6843,6 +7068,21 @@ ${clone.outerHTML}
         fbSyncInFlight = true;
         if (!opts.silent) updateFirebaseStatusUI('syncing', '클라우드에서 불러오는 중...');
         try {
+          // Spark 무료 한도(월 10GB) 절약: RTDB 자동 확인 시 updatedAt(약 30바이트)만 먼저 체크
+          if (opts.onlyIfNewer && cfg.mode === 'rtdb' && fbRemoteUpdatedAt) {
+            const col = encodeURIComponent(cfg.collection || 'care_shift_schedules');
+            const doc = encodeURIComponent(cfg.docId || 'schedule_2027');
+            const base = String(cfg.databaseURL || '').trim().replace(/\/+$/, '');
+            const tsRes = await fetch(`${base}/${col}/${doc}/updatedAt.json`, { method: 'GET' });
+            if (tsRes.ok) {
+              const remoteTs = await tsRes.json();
+              if (remoteTs && typeof remoteTs === 'string' && remoteTs <= fbRemoteUpdatedAt) {
+                fbLastSyncAt = new Date().toISOString();
+                updateFirebaseStatusUI('connected');
+                return { ok: true, exists: true, changed: false };
+              }
+            }
+          }
           const result = await fetchFromFirebase(cfg);
           const nowIso = new Date().toISOString();
           fbLastSyncAt = nowIso;
@@ -6900,7 +7140,7 @@ ${clone.outerHTML}
         fbPollTimer = setInterval(() => {
           if (document.visibilityState === 'hidden') return;
           pullFromFirebase({ silent: true, onlyIfNewer: true, notifyOnChange: true });
-        }, 15000);
+        }, 10000);
       }
 
       function updateFirebaseModeFields() {
