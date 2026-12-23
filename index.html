@@ -3622,7 +3622,13 @@ service cloud.firestore {
           }
 
           const noteKey = `${staffObj.id}-${d}`;
-          const desc = (curM().otNotes && curM().otNotes[noteKey] !== undefined) ? curM().otNotes[noteKey] : defaultDesc;
+          const approvedReqWithReason = (curM().requests || [])
+            .filter(r => r.status === 'approved' && Number(r.staffId) === Number(staffObj.id) && Number(r.day) === d && String(r.reason || '').trim())
+            .sort((a, b) => Number(b.id || 0) - Number(a.id || 0))[0];
+          const reqReasonText = approvedReqWithReason ? String(approvedReqWithReason.reason).trim() : '';
+          const desc = (curM().otNotes && curM().otNotes[noteKey] !== undefined)
+            ? curM().otNotes[noteKey]
+            : (reqReasonText || defaultDesc);
           rows.push({
             day: d,
             dateLabel: `${String(curMonth()).padStart(2, '0')}/${String(d).padStart(2, '0')}(${dayInfo.dow})`,
