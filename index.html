@@ -669,6 +669,11 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
           </button>
         </div>
 
+        <button id="btn-page-refresh" type="button" title="최신 근무표 데이터 새로고침 (현재 탭 유지)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+          <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+          <span>새로고침</span>
+        </button>
+
         <button id="btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>CSV</span>
@@ -7394,6 +7399,76 @@ ${clone.outerHTML}
         }
         pullFromFirebase({ silent: false, onlyIfNewer: false });
       });
+
+      const refreshBtnEl = document.getElementById('btn-page-refresh');
+      if (refreshBtnEl) {
+        refreshBtnEl.addEventListener('click', async () => {
+          const icon = refreshBtnEl.querySelector('svg, i');
+          if (icon) icon.style.transition = 'transform 0.45s ease';
+          if (icon) icon.style.transform = 'rotate(360deg)';
+          setTimeout(() => { if (icon) icon.style.transform = ''; }, 460);
+          try {
+            if (fbConfig) {
+              await pullFromFirebase({ silent: false, onlyIfNewer: true });
+            }
+            renderAll();
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+            if (!fbConfig) showToast('화면을 새로고침했습니다.');
+          } catch (e) {
+            renderAll();
+            showToast('화면을 새로고침했습니다.');
+          }
+        });
+      }
+
+      // 탭(Tab) 키 이동 보강: 로그인 폼 및 상단 메인 탭
+      (function setupTabNavigation() {
+        const bindTabCycle = (containerSelector, ids) => {
+          const box = document.querySelector(containerSelector);
+          if (!box) return;
+          box.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab') return;
+            const els = ids.map(id => document.getElementById(id)).filter(el => el && !el.disabled && el.offsetParent !== null);
+            if (els.length < 2) return;
+            const idx = els.indexOf(document.activeElement);
+            if (idx === -1) return;
+            e.preventDefault();
+            const nextIdx = e.shiftKey ? (idx - 1 + els.length) % els.length : (idx + 1) % els.length;
+            els[nextIdx].focus();
+          });
+        };
+        bindTabCycle('#gate-login-form', ['gate-login-id', 'gate-login-pw', 'btn-gate-login-submit']);
+        bindTabCycle('#admin-login-modal', ['admin-id-input', 'admin-pin-input', 'btn-admin-login-submit']);
+        // 탭 전환 시 마지막 활성 탭 기억 및 새로고침 시 복원
+        try {
+          const savedTab = localStorage.getItem('care_shift_active_tab_2027');
+          if (savedTab && ['schedule', 'request', 'overtime', 'approvals', 'members'].includes(savedTab)) {
+            state.activeTab = savedTab;
+          }
+        } catch (_) {}
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            try { localStorage.setItem('care_shift_active_tab_2027', btn.dataset.tab || 'schedule'); } catch (_) {}
+          });
+          btn.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            const visibleTabs = Array.from(document.querySelectorAll('.tab-btn')).filter(el => !el.classList.contains('hidden'));
+            const idx = visibleTabs.indexOf(btn);
+            if (idx === -1 || visibleTabs.length < 2) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const next = e.key === 'ArrowRight' ? (idx + 1) % visibleTabs.length : (idx - 1 + visibleTabs.length) % visibleTabs.length;
+              visibleTabs[next].focus();
+              visibleTabs[next].click();
+            } else if (e.key === 'Tab') {
+              e.preventDefault();
+              const next = e.shiftKey ? (idx - 1 + visibleTabs.length) % visibleTabs.length : (idx + 1) % visibleTabs.length;
+              visibleTabs[next].focus();
+              visibleTabs[next].click();
+            }
+          });
+        });
+      })();
 
       document.getElementById('btn-fb-parse-snippet').addEventListener('click', () => {
         const raw = (document.getElementById('input-fb-snippet').value || '').trim();
