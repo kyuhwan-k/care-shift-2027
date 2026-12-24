@@ -849,6 +849,9 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
               <li><strong class="text-orange-700">D반차</strong>: 10:00~15:00 반차 (06:00~10:00 근무 · 4h · 파트너 E2/N)</li>
               <li><strong class="text-orange-700">E반차</strong>: 16:00~21:00 반차 (12:00~16:00 근무 · 4h · 파트너 D3/N3)</li>
               <li><strong class="text-amber-800">지원조 (선임·신규)</strong>: D 09:00~18:00 · D3 06:00~09:00 연장(3h) · 외 동일</li>
+              <li><strong class="text-purple-700">D-2/D-3 (시간 대휴)</strong>: 2h/3h 조기퇴근 (실근무 6h/5h · 파트너 변경 없음)</li>
+              <li><strong class="text-purple-700">E-2/E-3 (시간 대휴)</strong>: 2h/3h 늦은출근 (실근무 6h/5h · 파트너 변경 없음)</li>
+              <li><strong class="text-emerald-700">출2/출3 (출장 후 연장)</strong>: 출장(8h) + 연장 2h/3h (1.5배)</li>
               <li><strong class="text-slate-900">교육·출장</strong>: 소정근로 8h 인정 · <strong class="text-slate-900">대휴·연차·근속·휴</strong>: 휴무(0h)</li>
             </ul>
           </div>
@@ -891,7 +894,8 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
           <div class="space-y-2">
             <div class="font-bold text-blue-950 text-[12px] border-b border-slate-200 pb-1">3. 법정근로 및 공휴일 편성 기준</div>
             <ul class="space-y-1 text-[11.5px] leading-relaxed">
-              <li><strong class="text-slate-900">주 52시간 한도</strong>: 월~일 소정 40h + 연장 최대 12h (주 40h 초과분 연장 자동 합산)</li>
+              <li><strong class="text-slate-900">주 52시간 · 연장(1.0/1.5)</strong>: 토·일 고정휴무자의 토요일 근무는 주 40h 이내 <strong>1.0배</strong>·초과 <strong>1.5배</strong>, 일요일(주휴일)은 40h와 무관하게 <strong>무조건 1.5배</strong></li>
+              <li><strong class="text-slate-900">월 40h 수당·대휴</strong>: 연장(1.5) 40h까지 수당, 초과분은 <strong>×1.5배</strong> 대휴 환산 (전액 대휴 선택 시 전체 ×1.5배)</li>
               <li><strong class="text-slate-900">연속근무·역교대</strong>: 원칙 최대 5일 연속 근무 · 야간(N·N3) 익일 주간·저녁(D·D3·E) 배치 금지</li>
               <li><strong class="text-slate-900">법정공휴일(24일)</strong>: 층별 <strong>D3 2명 · N3 2명 · 휴 5명</strong> 편성, 연간 연장시간·휴무 균등 배분</li>
               <li><strong class="text-slate-900">최소 인원 유지</strong>: 층별 일일 최소 4명(공휴일 2D3·2N3), 평상시 6명 이상 유지</li>
@@ -941,30 +945,36 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
             <div>
               <label for="req-code" class="block text-xs font-semibold text-slate-700 mb-1">신청 구분</label>
               <select id="req-code" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <optgroup label="휴가 · 교육 · 휴무 신청">
-                  <option value="연차">연차</option>
-                  <option value="D반차">D반차 (10~15시 반차 · 06~10시 근무)</option>
-                  <option value="E반차">E반차 (16~21시 반차 · 12~16시 근무)</option>
-                  <option value="대휴">대휴</option>
-                  <option value="근속">장기근속휴가 (근속)</option>
-                  <option value="교육">교육</option>
-                  <option value="출장">출장</option>
-                  <option value="휴">일반 휴무 변경 (휴)</option>
-                </optgroup>
-                <optgroup label="근무 복귀 · 변경 (연차·교육 취소 포함)">
+                <optgroup label="근무 · 휴가 · 휴무">
                   <option value="D">주간 근무 (D)</option>
                   <option value="E">저녁 근무 (E)</option>
                   <option value="N">야간 근무 (N)</option>
+                  <option value="D반차">D반차 (10~15시 반차 · 06~10시 근무)</option>
+                  <option value="E반차">E반차 (16~21시 반차 · 12~16시 근무)</option>
+                  <option value="연차">연차</option>
+                  <option value="근속">장기근속휴가 (근속)</option>
+                  <option value="휴">일반 휴무 변경 (휴)</option>
                 </optgroup>
-                <optgroup label="연장근무 신청 (기본 8h + 연장 2h)">
+                <optgroup label="대휴 (시간외 대휴 사용)">
+                  <option value="대휴">대휴 (전일 8h)</option>
+                  <option value="D-2">D-2 (2h 조기퇴근 · 대휴 2h)</option>
+                  <option value="D-3">D-3 (3h 조기퇴근 · 대휴 3h)</option>
+                  <option value="E-2">E-2 (2h 늦은출근 · 대휴 2h)</option>
+                  <option value="E-3">E-3 (3h 늦은출근 · 대휴 3h)</option>
+                </optgroup>
+                <optgroup label="연장 근무">
                   <option value="D2">D2 오후 연장 (06:00~17:00 · +2h)</option>
-                  <option value="E2">E2 오전 연장 (10:00~21:00 · +2h)</option>
-                  <option value="N2">N2 저녁 연장 (19:00~06:00 · +2h)</option>
-                </optgroup>
-                <optgroup label="연장근무 신청 (기본 8h + 연장 3h)">
                   <option value="D3">D3 오후 연장 (06:00~18:00 · +3h)</option>
+                  <option value="E2">E2 오전 연장 (10:00~21:00 · +2h)</option>
                   <option value="E3">E3 오전 연장 (09:00~21:00 · +3h)</option>
+                  <option value="N2">N2 저녁 연장 (19:00~06:00 · +2h)</option>
                   <option value="N3">N3 저녁 연장 (18:00~06:00 · +3h)</option>
+                </optgroup>
+                <optgroup label="교육 및 출장">
+                  <option value="교육">교육</option>
+                  <option value="출장">출장</option>
+                  <option value="출2">출2 (출장 8h + 연장 2h)</option>
+                  <option value="출3">출3 (출장 8h + 연장 3h)</option>
                 </optgroup>
               </select>
             </div>
@@ -1060,7 +1070,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
         </div>
 
         <!-- Overtime Order Summary Strip -->
-        <div id="ot-summary-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-slate-50 rounded-xl p-3 border border-slate-200 text-center"></div>
+        <div id="ot-summary-strip" class="space-y-2.5"></div>
 
         <!-- Overtime Order Document Preview / Editor -->
         <div class="table-scroll-wrap overflow-x-auto rounded-lg border border-slate-300">
@@ -1181,7 +1191,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
         </button>
       </div>
 
-      <div class="grid grid-cols-4 gap-2" id="edit-code-grid"></div>
+      <div class="space-y-3" id="edit-code-grid"></div>
 
       <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
@@ -1262,7 +1272,7 @@ table{text-indent:0;border-color:inherit;border-collapse:collapse}
       <div class="flex flex-wrap items-center gap-1.5">
         <button id="btn-sum-select-all" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100">전체 선택</button>
         <button id="btn-sum-clear-all" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">전체 해제</button>
-        <button id="btn-sum-reset-default" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100">기본값 (휴일·연장·야간·연장합계)</button>
+        <button id="btn-sum-reset-default" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100">기본값 (연장1.0·1.5·야간·합계·대휴사용·수당)</button>
       </div>
       <div id="summary-cols-checkbox-grid" class="grid grid-cols-3 gap-2 pr-1" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;"></div>
       <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
@@ -1903,6 +1913,103 @@ service cloud.firestore {
       ];
       const HALF_LEAVE_CODES = new Set(['반차', 'D반차', 'E반차']);
       const isHalfLeave = (c) => HALF_LEAVE_CODES.has(c);
+      const SPLIT_ALT_OFF_HOURS = { 'D-2': 2, 'D-3': 3, 'E-2': 2, 'E-3': 3 };
+      const isSplitAltOff = (c) => Object.prototype.hasOwnProperty.call(SPLIT_ALT_OFF_HOURS, c);
+      // 대휴 일.시간 진법 표기 (1시간=0.1, 8시간=1일, 예: 11h -> 1.3)
+      function formatAltOffDayHour(totalHours) {
+        const h = Math.max(0, Number(totalHours || 0));
+        const wholeHours = Math.round(h);
+        const days = Math.floor(wholeHours / 8);
+        const rem = wholeHours % 8;
+        return Number((days + rem * 0.1).toFixed(1));
+      }
+      const BIZ_OT_HOURS = { '출2': 2, '출3': 3 };
+      const isBizOt = (c) => Object.prototype.hasOwnProperty.call(BIZ_OT_HOURS, c);
+      function isSatSunFixedOff(staffId) {
+        const id = Number(staffId);
+        if (id >= 19) return true; // 지원조 (선임·신규)
+        if (id >= 1 && id <= 18) return ((id - 1) % 9) < 3; // 1·2·3번 (3층 1~3, 2층 10~12)
+        return false;
+      }
+      function getBaseWorkHours(code) {
+        if (isHalfLeave(code)) return 4;
+        if (isSplitAltOff(code)) return 8 - SPLIT_ALT_OFF_HOURS[code];
+        if (WORK_CODES.has(code)) return 8;
+        return 0;
+      }
+      function getExtraOtHours(code) {
+        if (code === 'D2' || code === 'E2' || code === 'N2' || code === '출2') return 2;
+        if (code === 'D3' || code === 'E3' || code === 'N3' || code === '출3') return 3;
+        return 0;
+      }
+      // 주간(월~일) 일자별 연장(1.0배) / 연장(1.5배) 계산 (토·일 고정휴무자 규칙 반영)
+      function computeWeeklyOtSplitMap(shifts, staffId) {
+        const result = new Map();
+        const daysMeta = curDays();
+        const satSun = staffId && isSatSunFixedOff(staffId);
+        for (const week of getWeekBuckets(daysMeta)) {
+          let wBase = 0;
+          if (satSun) {
+            // 1) 월~금 기본근로 먼저 누적 (40h 초과분만 연장 1.5)
+            for (const day of week) {
+              const dow = daysMeta[day - 1]?.dow;
+              if (dow === '토' || dow === '일') continue;
+              if (isTripSwapBaseDay(staffId, day)) continue;
+              const sc = shifts[day - 1];
+              const bh = getBaseWorkHours(sc);
+              if (bh <= 0) continue;
+              const prev = wBase;
+              wBase += bh;
+              if (wBase > 40) {
+                const excess = wBase - Math.max(prev, 40);
+                result.set(day, { ot10: 0, ot15: excess, isExcess: true });
+              }
+            }
+            // 2) 토요일(무급휴무일): 주 40h 범위 내 1.0배, 초과분 1.5배
+            for (const day of week) {
+              const dow = daysMeta[day - 1]?.dow;
+              if (dow !== '토') continue;
+              const sc = shifts[day - 1];
+              const bh = getBaseWorkHours(sc);
+              if (bh <= 0) continue;
+              if (isKimHyunMoonSpecialOt(staffId, day)) {
+                result.set(day, { ot10: 0, ot15: bh, isExcess: true });
+              } else {
+                const rem = Math.max(0, 40 - wBase);
+                const part10 = Math.min(bh, rem);
+                const part15 = Math.max(0, bh - part10);
+                wBase += bh;
+                result.set(day, { ot10: part10, ot15: part15, isExcess: true });
+              }
+            }
+            // 3) 일요일(주휴일): 주 40h 충족 여부와 무관하게 무조건 1.5배
+            for (const day of week) {
+              const dow = daysMeta[day - 1]?.dow;
+              if (dow !== '일') continue;
+              const sc = shifts[day - 1];
+              const bh = getBaseWorkHours(sc);
+              if (bh <= 0) continue;
+              result.set(day, { ot10: 0, ot15: bh, isExcess: true });
+            }
+          } else {
+            // 기존 교대조(4~9번): 주 40h 초과분 연장 1.5
+            for (const day of week) {
+              if (staffId && isTripSwapBaseDay(staffId, day)) continue;
+              if (staffId && isKimHyunMoonSpecialOt(staffId, day)) continue;
+              const sc = shifts[day - 1];
+              const bh = getBaseWorkHours(sc);
+              if (bh <= 0) continue;
+              const prev = wBase;
+              wBase += bh;
+              if (wBase > 40) {
+                const excess = wBase - Math.max(prev, 40);
+                result.set(day, { ot10: 0, ot15: excess, isExcess: true });
+              }
+            }
+          }
+        }
+        return result;
+      }
       const PARTNER_TRIGGER_CODES = new Set(['연차', '반차', 'D반차', 'E반차', '대휴', '근속', '교육', '출장', '휴']);
 
       function isSeniorStaff(s) {
@@ -2185,8 +2292,8 @@ service cloud.firestore {
           });
         }
       }
-      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '반차', 'D반차', 'E반차']);
-      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', 'D반차', 'E반차', '연차', '근속', '휴', '대휴', '교육', '출장'];
+      const WORK_CODES = new Set(['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', 'D-2', 'D-3', 'E-2', 'E-3', '교육', '출장', '출2', '출3', '반차', 'D반차', 'E반차']);
+      const ALL_CODES = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', 'D-2', 'D-3', 'E-2', 'E-3', 'D반차', 'E반차', '연차', '근속', '휴', '대휴', '교육', '출장', '출2', '출3'];
 
       function dedupePendingRequests(reqs) {
         if (!Array.isArray(reqs)) return [];
@@ -2422,22 +2529,19 @@ service cloud.firestore {
         if (code === 'N3') return 'cell-n3';
         if (code === '연차') return 'cell-leave';
         if (isHalfLeave(code)) return 'cell-half-leave';
-        if (code === '대휴') return 'cell-alt-off';
+        if (code === '대휴' || isSplitAltOff(code)) return 'cell-alt-off';
         if (code === '근속') return 'cell-leave';
         if (code === '교육') return 'cell-edu';
-        if (code === '출장') return 'cell-biz';
+        if (code === '출장' || isBizOt(code)) return 'cell-biz';
         return '';
       }
 
       function computeStaffStats(shifts, staffId) {
-        let d = 0, e = 0, n = 0, d2 = 0, e2 = 0, n2 = 0, d3 = 0, e3 = 0, n3 = 0, halfLeave = 0, leave = 0, altOff = 0, edu = 0, biz = 0, off = 0, holWork = 0;
-        let specialOt = 0;
+        let d = 0, e = 0, n = 0, d2 = 0, e2 = 0, n2 = 0, d3 = 0, e3 = 0, n3 = 0, halfLeave = 0, leave = 0, altOff = 0, altOffHours = 0, altOffDeductOt = 0, splitWork = 0, edu = 0, biz = 0, bizOt = 0, off = 0, holWork = 0;
         const daysMeta = curDays();
         for (let i = 0; i < shifts.length; i++) {
           const c = shifts[i];
-          const dayNum = i + 1;
           if (daysMeta[i] && daysMeta[i].isHoliday && WORK_CODES.has(c)) holWork++;
-          if (staffId && isKimHyunMoonSpecialOt(staffId, dayNum) && WORK_CODES.has(c)) specialOt += 8;
           if (c === 'D') d++;
           else if (c === 'E') e++;
           else if (c === 'N') n++;
@@ -2449,30 +2553,33 @@ service cloud.firestore {
           else if (c === 'N3') n3++;
           else if (isHalfLeave(c)) halfLeave++;
           else if (c === '연차' || c === '근속') leave++;
-          else if (c === '대휴') altOff++;
+          else if (c === '대휴') { altOff++; altOffHours += 8; altOffDeductOt += 5.34; }
+          else if (isSplitAltOff(c)) { const ah = SPLIT_ALT_OFF_HOURS[c]; altOff += ah / 8; altOffHours += ah; altOffDeductOt += (ah === 2 ? 1.34 : (ah === 3 ? 2 : ah / 1.5)); splitWork += (8 - ah) / 8; }
           else if (c === '교육') edu++;
           else if (c === '출장') biz++;
+          else if (isBizOt(c)) { biz++; bizOt += BIZ_OT_HOURS[c]; }
           else if (c === '휴') off++;
         }
-        const work = Number((d + e + n + d2 + e2 + n2 + d3 + e3 + n3 + edu + biz + halfLeave * 0.5).toFixed(1));
-        const dailyOt = (d2 + e2 + n2) * 2.0 + (d3 + e3 + n3) * 3.0 + specialOt;
-        let weeklyExcessOt = 0;
-        for (const week of getWeekBuckets(curDays())) {
-          let wBase = 0;
-          for (const day of week) {
-            if (staffId && isTripSwapBaseDay(staffId, day)) continue;
-            if (staffId && isKimHyunMoonSpecialOt(staffId, day)) continue;
-            const sc = shifts[day - 1];
-            if (isHalfLeave(sc)) wBase += 4;
-            else if (WORK_CODES.has(sc)) wBase += 8;
-          }
-          if (wBase > 40) weeklyExcessOt += (wBase - 40);
+        altOff = Number(altOff.toFixed(3));
+        const work = Number((d + e + n + d2 + e2 + n2 + d3 + e3 + n3 + edu + biz + halfLeave * 0.5 + splitWork).toFixed(3));
+        const dailyOt = (d2 + e2 + n2) * 2.0 + (d3 + e3 + n3) * 3.0 + bizOt;
+        const splitMap = computeWeeklyOtSplitMap(shifts, staffId);
+        let ot10 = 0;
+        let weeklyOt15 = 0;
+        for (const info of splitMap.values()) {
+          ot10 += info.ot10 || 0;
+          weeklyOt15 += info.ot15 || 0;
         }
-        const ot = dailyOt + weeklyExcessOt;
+        ot10 = Number(ot10.toFixed(1));
+        const ot = Number((dailyOt + weeklyOt15).toFixed(1)); // 연장(1.5배) 총합
+        const compOver40Ot = Math.max(0, Number((ot - 40).toFixed(1)));
+        const compAltHours = Number((compOver40Ot * 1.5).toFixed(1)); // 40h 초과분 × 1.5배 대휴 환산시간
         const night = Number(((n + n2 + n3) * 2.3).toFixed(1));
-        const otTotal = Number((ot + night).toFixed(1));
+        const otTotal = Number((ot + ot10 + night).toFixed(1));
+        const altOffDisplay = formatAltOffDayHour(altOffHours);
+        const otPayHours = Math.max(0, Number((otTotal - altOffDeductOt).toFixed(2)));
         const hours = Number((work * 8 + dailyOt).toFixed(1));
-        return { d, e, n, d2, e2, n2, d3, e3, n3, halfLeave, leave, altOff, edu, biz, off, work, holWork, ot, night, otTotal, hours };
+        return { d, e, n, d2, e2, n2, d3, e3, n3, halfLeave, leave, altOff, altOffHours, altOffDisplay, edu, biz, off, work, holWork, ot10, ot, compAltHours, night, otTotal, otPayHours, hours };
       }
 
       function analyzeStaffViolations(shifts, staffId) {
@@ -2510,9 +2617,10 @@ service cloud.firestore {
           for (const day of week) {
             const c = shifts[day - 1];
             if (isHalfLeave(c)) wBase += 4;
+            else if (isSplitAltOff(c)) wBase += (8 - SPLIT_ALT_OFF_HOURS[c]);
             else if (WORK_CODES.has(c)) wBase += 8;
-            if (c === 'D2' || c === 'E2' || c === 'N2') wDailyOt += 2;
-            else if (c === 'D3' || c === 'E3' || c === 'N3') wDailyOt += 3;
+            if (c === 'D2' || c === 'E2' || c === 'N2' || c === '출2') wDailyOt += 2;
+            else if (c === 'D3' || c === 'E3' || c === 'N3' || c === '출3') wDailyOt += 3;
           }
           const wTotal = wBase + wDailyOt;
           const wOt = wDailyOt + Math.max(0, wBase - 40);
@@ -2879,7 +2987,7 @@ service cloud.firestore {
         const tbody = document.getElementById('schedule-tbody');
 
         const activeSumCols = getActiveSummaryColDefs();
-        const sumHeaders = activeSumCols.map(c => c.label);
+        const sumHeaders = activeSumCols.map(c => c.headerHtml || c.label);
         const sumBadgeEl = document.getElementById('summary-cols-count-badge');
         if (sumBadgeEl) sumBadgeEl.textContent = String(activeSumCols.length);
 
@@ -2903,7 +3011,7 @@ service cloud.firestore {
         }
 
         sumHeaders.forEach((sh, idx) => {
-          h2 += `<th rowspan="2" class="header-divider ${idx === 0 ? 'summary-divider ' : ''}bg-slate-700 text-white font-semibold px-1.5 min-w-[34px]">${sh}</th>`;
+          h2 += `<th rowspan="2" class="header-divider ${idx === 0 ? 'summary-divider ' : ''}bg-slate-700 text-white font-semibold px-1 min-w-[30px] leading-tight text-[10px]">${sh}</th>`;
         });
         h2 += '</tr>';
 
@@ -3282,7 +3390,7 @@ service cloud.firestore {
       function getRequestCategoryBadge(currentCode, requestedCode) {
         const isOtReq = ['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
         const isShiftReq = ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode);
-        const isLeaveOrEduCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '근속', '출장', '휴'].includes(currentCode);
+        const isLeaveOrEduCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', 'D-2', 'D-3', 'E-2', 'E-3', '근속', '출장', '휴'].includes(currentCode);
         if (isOtReq) {
           return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800">연장근무 신청</span>';
         }
@@ -3317,7 +3425,7 @@ service cloud.firestore {
 
         const impact = evaluateChangeImpact(staffId, day, code);
         const origCode = getOriginalShiftFor(staffId, day);
-        const isCancelableCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', '근속', '출장', '휴'].includes(impact.prevCode);
+        const isCancelableCur = ['연차', '반차', 'D반차', 'E반차', '교육', '대휴', 'D-2', 'D-3', 'E-2', 'E-3', '근속', '출장', '휴'].includes(impact.prevCode);
         if (restoreBar) {
           if (isCancelableCur) {
             const hasOrigWork = origCode && origCode !== impact.prevCode && ['D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(origCode);
@@ -3479,13 +3587,41 @@ service cloud.firestore {
       function renderEditModalCodes() {
         if (!modalEditCtx) return;
         const grid = document.getElementById('edit-code-grid');
-        grid.innerHTML = ALL_CODES.map(c => {
-          const active = modalEditCtx.selectedCode === c;
-          const label = c;
-          return `<button type="button" data-pick-code="${c}" class="py-2 px-1 rounded-lg text-xs font-bold border transition-all ${
-            active ? 'bg-blue-900 text-white border-blue-900 shadow-xs' : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
-          }">${label}</button>`;
-        }).join('');
+        const categories = [
+          {
+            title: '근무 · 휴가 · 휴무',
+            titleCls: 'text-slate-700 bg-slate-100 border-slate-200',
+            codes: ['D', 'E', 'N', 'D반차', 'E반차', '연차', '근속', '휴']
+          },
+          {
+            title: '대휴 (시간외 대휴 사용)',
+            titleCls: 'text-purple-800 bg-purple-50 border-purple-200',
+            codes: ['대휴', 'D-2', 'D-3', 'E-2', 'E-3']
+          },
+          {
+            title: '연장 근무',
+            titleCls: 'text-blue-800 bg-blue-50 border-blue-200',
+            codes: ['D2', 'D3', 'E2', 'E3', 'N2', 'N3']
+          },
+          {
+            title: '교육 및 출장',
+            titleCls: 'text-emerald-800 bg-emerald-50 border-emerald-200',
+            codes: ['교육', '출장', '출2', '출3']
+          }
+        ];
+        grid.innerHTML = categories.map(cat => `
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border ${cat.titleCls}">${cat.title}</div>
+            <div class="grid grid-cols-4 sm:grid-cols-5 gap-1.5">
+              ${cat.codes.map(c => {
+                const active = modalEditCtx.selectedCode === c;
+                return `<button type="button" data-pick-code="${c}" class="py-2 px-1 rounded-lg text-xs font-bold border transition-all ${
+                  active ? 'bg-blue-900 text-white border-blue-900 shadow-xs' : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
+                }">${c}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
 
         const impact = evaluateChangeImpact(modalEditCtx.staffId, modalEditCtx.day, modalEditCtx.selectedCode);
         const box = document.getElementById('edit-impact-box');
@@ -3506,11 +3642,11 @@ service cloud.firestore {
       }
 
       function exportCsv() {
-        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '반차', '연차', '휴무', '근무', '휴일', '연장', '야간', '연장합계', '근무시간'];
+        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '반차', '연차', '휴무', '근무', '휴일', '연장(1.0)', '연장(1.5)', '초과대휴(h)', '야간', '연장합계', '근무시간'];
         const rows = [headers];
         for (const s of curM().staff) {
           const st = computeStaffStats(s.shifts, s.id);
-          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.halfLeave, st.leave, st.off, st.work, st.holWork, st.ot.toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
+          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.halfLeave, st.leave, st.off, st.work, st.holWork, (st.ot10 || 0).toFixed(1), st.ot.toFixed(1), (st.compAltHours || 0).toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
         }
         const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3527,98 +3663,90 @@ service cloud.firestore {
 
       function getOvertimeRowsForStaff(staffObj) {
         const rows = [];
-        // Identify days where weekly regular hours exceed 40h (e.g. 6th workday in a week -> +8h OT)
-        const weeklyExcessDays = new Set();
-        for (const week of getWeekBuckets(curDays())) {
-          let wBase = 0;
-          for (const day of week) {
-            if (isTripSwapBaseDay(staffObj.id, day)) continue;
-            if (isKimHyunMoonSpecialOt(staffObj.id, day)) continue;
-            const sc = staffObj.shifts[day - 1];
-            if (isHalfLeave(sc)) {
-              wBase += 4;
-              if (wBase > 40) weeklyExcessDays.add(day);
-            } else if (WORK_CODES.has(sc)) {
-              wBase += 8;
-              if (wBase > 40) weeklyExcessDays.add(day);
-            }
-          }
-        }
+        const splitMap = computeWeeklyOtSplitMap(staffObj.shifts, staffObj.id);
         const isSupport = isSeniorStaff(staffObj);
         for (let d = 1; d <= curNdays(); d++) {
           const code = staffObj.shifts[d - 1];
           const dayInfo = curDays()[d - 1];
           const isHol = dayInfo.isHoliday;
-          const isWeeklyExcess = weeklyExcessDays.has(d);
+          const sp = splitMap.get(d);
+          const wkOt10 = sp ? (sp.ot10 || 0) : 0;
+          const wkOt15 = sp ? (sp.ot15 || 0) : 0;
+          const hasWeeklyOt = wkOt10 > 0 || wkOt15 > 0;
           const isSpecialKimOt = isKimHyunMoonSpecialOt(staffObj.id, d) && WORK_CODES.has(code);
-          const isOtShift = code === 'D2' || code === 'E2' || code === 'N2' || code === 'D3' || code === 'E3' || code === 'N3' || code === 'N' || (isHol && WORK_CODES.has(code)) || isWeeklyExcess || isSpecialKimOt;
+          const extraOt = getExtraOtHours(code);
+          const isOtShift = extraOt > 0 || code === 'N' || (isHol && WORK_CODES.has(code)) || hasWeeklyOt || isSpecialKimOt;
           if (!isOtShift) continue;
 
           let timeStr = '06:00 ~ 15:00';
           let defaultDesc = '근무';
-          let holH = isHol && WORK_CODES.has(code) ? (isHalfLeave(code) ? 4 : 8) : 0;
-          let ot15 = 0;
-          let ot10 = 0;
+          let holH = isHol && WORK_CODES.has(code) ? getBaseWorkHours(code) : 0;
+          let ot10 = wkOt10;
+          let ot15 = extraOt + wkOt15;
           let nightH = 0;
 
           if (code === 'D2') {
             timeStr = '06:00 ~ 17:00';
             defaultDesc = '식사 지원 및 위생관리';
-            ot15 = 2 + (isWeeklyExcess ? 8 : 0);
           } else if (code === 'E2') {
             timeStr = '10:00 ~ 21:00';
             defaultDesc = '식사 지원 및 위생관리';
-            ot15 = 2 + (isWeeklyExcess ? 8 : 0);
           } else if (code === 'N2') {
             timeStr = '19:00 ~ 06:00';
             defaultDesc = '야간 프로그램 지원 및 위생관리';
-            ot15 = 2 + (isWeeklyExcess ? 8 : 0);
             nightH = 2.3;
           } else if (code === 'D3') {
-            timeStr = isSupport ? '06:00 ~ 09:00' : '06:00 ~ 18:00';
-            defaultDesc = '식사 지원 및 위생관리';
-            ot15 = 3 + (isWeeklyExcess ? 8 : 0);
+            timeStr = isSupport ? (isSpecialKimOt ? '06:00 ~ 18:00' : '06:00 ~ 09:00') : '06:00 ~ 18:00';
+            defaultDesc = isSpecialKimOt ? '출장 및 추가 연장근무 (8h + 3h)' : '식사 지원 및 위생관리';
           } else if (code === 'E3') {
             timeStr = '09:00 ~ 21:00';
             defaultDesc = '식사 지원 및 위생관리';
-            ot15 = 3 + (isWeeklyExcess ? 8 : 0);
           } else if (code === 'N3') {
             timeStr = '18:00 ~ 06:00';
             defaultDesc = '야간 프로그램 지원 및 위생관리';
-            ot15 = 3 + (isWeeklyExcess ? 8 : 0);
             nightH = 2.3;
+          } else if (code === '출2') {
+            timeStr = '09:00 ~ 20:00';
+            defaultDesc = '출장 후 연장근무 (+2h)';
+          } else if (code === '출3') {
+            timeStr = '09:00 ~ 21:00';
+            defaultDesc = '출장 후 연장근무 (+3h)';
           } else if (code === 'N') {
             timeStr = '21:00 ~ 06:00';
             defaultDesc = '야간 프로그램 지원 및 위생관리';
-            if (isWeeklyExcess) ot15 = 8;
             nightH = 2.3;
           } else if (code === 'E') {
             timeStr = '12:00 ~ 21:00';
             defaultDesc = '식사 지원 및 위생관리';
-            if (isWeeklyExcess) ot15 = 8;
           } else if (code === 'D') {
             timeStr = isSupport ? '09:00 ~ 18:00' : '06:00 ~ 15:00';
             defaultDesc = '식사 지원 및 위생관리';
-            if (isWeeklyExcess || isSpecialKimOt) ot15 = 8;
+          } else if (code === 'D-2') {
+            timeStr = isSupport ? '09:00 ~ 16:00' : '06:00 ~ 13:00';
+            defaultDesc = '식사 지원 및 위생관리 (D-2 시간대휴 2h)';
+          } else if (code === 'D-3') {
+            timeStr = isSupport ? '09:00 ~ 15:00' : '06:00 ~ 12:00';
+            defaultDesc = '식사 지원 및 위생관리 (D-3 시간대휴 3h)';
+          } else if (code === 'E-2') {
+            timeStr = '14:00 ~ 21:00';
+            defaultDesc = '식사 지원 및 위생관리 (E-2 시간대휴 2h)';
+          } else if (code === 'E-3') {
+            timeStr = '15:00 ~ 21:00';
+            defaultDesc = '식사 지원 및 위생관리 (E-3 시간대휴 3h)';
           } else if (code === 'D반차') {
             timeStr = '06:00 ~ 10:00';
             defaultDesc = '식사 지원 및 위생관리 (D반차)';
-            if (isWeeklyExcess) ot15 = 4;
           } else if (code === 'E반차') {
             timeStr = '12:00 ~ 16:00';
             defaultDesc = '식사 지원 및 위생관리 (E반차)';
-            if (isWeeklyExcess) ot15 = 4;
           } else if (code === '반차') {
             timeStr = '06:00 ~ 10:00 / 12:00 ~ 16:00';
             defaultDesc = '식사 지원 및 위생관리';
-            if (isWeeklyExcess) ot15 = 4;
-          } else if (isSpecialKimOt) {
+          } else if (code === '출장') {
             timeStr = isSupport ? '09:00 ~ 18:00' : '06:00 ~ 15:00';
-            defaultDesc = code === '출장' ? '출장 (고정휴무일 연장근무)' : '식사 지원 및 위생관리';
-            ot15 = 8;
-          } else if (isWeeklyExcess) {
-            defaultDesc = `주 40시간 초과 연장근무 (${code})`;
-            ot15 = 8;
+            defaultDesc = isSpecialKimOt ? '출장 (고정휴무일 연장근무)' : (wkOt10 > 0 && wkOt15 === 0 ? '출장 (주40h 이내 1.0배)' : '출장 (연장근무)');
+          } else if (hasWeeklyOt) {
+            defaultDesc = wkOt10 > 0 && wkOt15 === 0 ? `휴무일 근무 (주40h 이내 1.0배 · ${code})` : `주 40시간 초과/주휴일 연장근무 (${code})`;
           }
 
           const noteKey = `${staffObj.id}-${d}`;
@@ -3680,12 +3808,34 @@ service cloud.firestore {
         const sumNight = Number(rows.reduce((a, r) => a + r.nightH, 0).toFixed(1));
         const sumOtTotal = Number((sumOt15 + sumOt10 + sumNight).toFixed(1));
 
+        const staffStatForOt = computeStaffStats(staffObj.shifts, staffObj.id);
+        const usedAltHours = Number((staffStatForOt.altOff * 8).toFixed(1));
+        const payCapOt15 = Math.min(40, sumOt15);
+        const over40Ot15 = Math.max(0, Number((sumOt15 - 40).toFixed(1)));
+        const over40AltHours = Number((over40Ot15 * 1.5).toFixed(1));
+        const fullAltHours = Number((sumOt15 * 1.5 + sumOt10).toFixed(1));
+        const remainAltAfterUsed = Number((over40AltHours - usedAltHours).toFixed(1));
         document.getElementById('ot-summary-strip').innerHTML = `
-          <div><div class="text-[11px] text-slate-500">대상 직원</div><div class="text-sm font-bold text-slate-900">${staffObj.floor} ${staffObj.name}</div></div>
-          <div><div class="text-[11px] text-slate-500">휴일근무</div><div class="text-sm font-bold text-slate-800">${sumHol}h</div></div>
-          <div><div class="text-[11px] text-slate-500">연장(1.5)</div><div class="text-sm font-bold text-blue-800">${sumOt15.toFixed(1)}h</div></div>
-          <div><div class="text-[11px] text-slate-500">야간근무</div><div class="text-sm font-bold text-indigo-800">${sumNight.toFixed(1)}h</div></div>
-          <div><div class="text-[11px] text-slate-500">월 연장합계</div><div class="text-sm font-bold text-blue-950">${sumOtTotal.toFixed(1)}h</div></div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 bg-slate-50 rounded-xl p-3 border border-slate-200 text-center">
+            <div><div class="text-[11px] text-slate-500">대상 직원</div><div class="text-sm font-bold text-slate-900">${staffObj.floor} ${staffObj.name}</div></div>
+            <div><div class="text-[11px] text-slate-500">휴일근무</div><div class="text-sm font-bold text-slate-800">${sumHol}h</div></div>
+            <div><div class="text-[11px] text-slate-500">연장(1.0배)</div><div class="text-sm font-bold text-amber-700">${sumOt10.toFixed(1)}h</div></div>
+            <div><div class="text-[11px] text-slate-500">연장(1.5배)</div><div class="text-sm font-bold text-blue-800">${sumOt15.toFixed(1)}h</div></div>
+            <div><div class="text-[11px] text-slate-500">야간근무</div><div class="text-sm font-bold text-indigo-800">${sumNight.toFixed(1)}h</div></div>
+            <div><div class="text-[11px] text-slate-500">사용 대휴</div><div class="text-sm font-bold text-purple-700">${usedAltHours.toFixed(1)}h (${staffStatForOt.altOff}일)</div></div>
+          </div>
+          <div class="rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2 text-[11.5px] text-blue-950 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong>수당·대휴 정산 안내</strong> ·
+              연장(1.5) 수당 대상: <strong>${payCapOt15.toFixed(1)}h</strong> (40h 상한${sumOt10 > 0 ? ` · 연장(1.0) 별도 <strong>${sumOt10.toFixed(1)}h</strong>` : ''})
+              ${over40Ot15 > 0
+                ? ` / <strong>40h 초과 ${over40Ot15.toFixed(1)}h × 1.5 = 대휴 ${over40AltHours.toFixed(1)}h (${(over40AltHours / 8).toFixed(2)}일)</strong>`
+                : ` / 전액 대휴 선택 시 <strong>${fullAltHours.toFixed(1)}h (${(fullAltHours / 8).toFixed(2)}일)</strong>`}
+            </div>
+            <div class="font-semibold ${over40Ot15 > 0 && remainAltAfterUsed < 0 ? 'text-red-700' : 'text-purple-800'}">
+              ${over40Ot15 > 0 ? `초과 대휴 잔여: ${remainAltAfterUsed.toFixed(1)}h` : `40h 수당 환산: 통상시급 ${(payCapOt15 * 1.5 + sumOt10).toFixed(1)}h분`}
+            </div>
+          </div>
         `;
 
         const tbody = document.getElementById('overtime-order-tbody');
@@ -4904,10 +5054,16 @@ ${verifyHtml}
           'E3': '09:00~21:00 (11h · +3h)',
           'N3': '18:00~06:00 (11h · +3h)',
           '연차': '전일 연차휴가',
-          '대휴': '대체휴무',
+          '대휴': '대체휴무 (전일 8h)',
+          'D-2': '06:00~13:00 (6h · 2h 조기퇴근 / 대휴 2h)',
+          'D-3': '06:00~12:00 (5h · 3h 조기퇴근 / 대휴 3h)',
+          'E-2': '14:00~21:00 (6h · 2h 늦은출근 / 대휴 2h)',
+          'E-3': '15:00~21:00 (5h · 3h 늦은출근 / 대휴 3h)',
           '근속': '장기근속휴가',
           '교육': '교육 (8h 인정)',
           '출장': '출장 (8h 인정)',
+          '출2': '출장 (8h) + 연장 2h (09:00~20:00)',
+          '출3': '출장 (8h) + 연장 3h (09:00~21:00)',
           '휴': '휴무'
         };
         if (code === 'D반차') return '10:00~15:00 반차 (06:00~10:00 근무)';
@@ -4921,8 +5077,9 @@ ${verifyHtml}
       }
 
       function getRequestTypeText(currentCode, requestedCode) {
-        if (['D2', 'E2', 'N2', 'D3', 'E3', 'N3'].includes(requestedCode)) return '연장근무 신청';
-        if (['연차', '반차', 'D반차', 'E반차', '대휴', '근속', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
+        if (['D2', 'E2', 'N2', 'D3', 'E3', 'N3', '출2', '출3'].includes(requestedCode)) return '연장근무 신청';
+        if (['연차', '반차', 'D반차', 'E반차', '대휴', 'D-2', 'D-3', 'E-2', 'E-3', '근속', '교육', '출장', '휴'].includes(currentCode) && ['D', 'E', 'N'].includes(requestedCode)) return '취소 · 근무복귀';
+        if (['D-2', 'D-3', 'E-2', 'E-3'].includes(requestedCode)) return `시간 단위 대휴 신청 (${requestedCode})`;
         if (['연차', '반차', 'D반차', 'E반차', '대휴', '근속', '교육', '출장', '휴'].includes(requestedCode)) return requestedCode === '근속' ? '장기근속휴가 신청' : `${requestedCode} 신청`;
         return '근무변경 신청';
       }
@@ -5739,22 +5896,27 @@ ${clone.outerHTML}
         { key: 'n3', label: 'N3', cls: 'bg-white text-slate-700', fmt: st => st.n3 },
         { key: 'edu', label: '교육', cls: 'bg-white text-sky-700', fmt: st => st.edu },
         { key: 'biz', label: '출장', cls: 'bg-white text-emerald-700', fmt: st => st.biz },
-        { key: 'altOff', label: '대휴', cls: 'bg-white text-purple-700', fmt: st => st.altOff },
         { key: 'halfLeave', label: '반차', cls: 'bg-white text-orange-600', fmt: st => st.halfLeave },
         { key: 'leave', label: '연차', cls: 'bg-white text-slate-700', fmt: st => st.leave },
         { key: 'off', label: '휴무', cls: 'bg-white text-slate-700', fmt: st => st.off },
         { key: 'work', label: '근무', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.work },
         { key: 'holWork', label: '휴일', cls: 'bg-blue-50/70 font-bold text-blue-900', fmt: st => st.holWork },
-        { key: 'ot', label: '연장', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.ot.toFixed(1) },
+        { key: 'ot10', label: '연장(1.0)', headerHtml: '연장<br>(1.0)', cls: 'bg-amber-50/70 font-bold text-amber-800', fmt: st => (st.ot10 || 0).toFixed(1) },
+        { key: 'ot', label: '연장(1.5)', headerHtml: '연장<br>(1.5)', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.ot.toFixed(1) },
+        { key: 'compAltHours', label: '초과대휴(h)', headerHtml: '초과<br>대휴(h)', cls: 'bg-purple-50/70 font-bold text-purple-800', fmt: st => (st.compAltHours || 0).toFixed(1) },
         { key: 'night', label: '야간', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.night.toFixed(1) },
-        { key: 'otTotal', label: '연장합계', cls: 'bg-blue-50 font-bold text-blue-900', fmt: st => st.otTotal.toFixed(1) },
-        { key: 'hours', label: '근무시간', cls: 'bg-slate-50 font-bold text-blue-950', fmt: st => st.hours.toLocaleString() }
+        { key: 'otTotal', label: '연장합계', headerHtml: '연장<br>합계', cls: 'bg-blue-50 font-bold text-blue-900', fmt: st => st.otTotal.toFixed(1) },
+        { key: 'altOff', label: '대휴사용', headerHtml: '대휴<br>사용', cls: 'bg-purple-50/60 font-bold text-purple-700', fmt: st => (st.altOffHours !== undefined ? st.altOffHours : Math.round(st.altOff * 8)) },
+        { key: 'otPayHours', label: '연장수당', headerHtml: '연장<br>수당', cls: 'bg-emerald-50 font-bold text-emerald-800', fmt: st => { const raw = Number((st.otPayHours !== undefined ? st.otPayHours : st.otTotal).toFixed(2)); const s = raw.toFixed(2); const disp = s.endsWith('.00') ? s.slice(0, -3) : s.slice(0, -1); return `<span title="실제 계산값: ${raw}">${disp}</span>`; } },
+        { key: 'hours', label: '근무시간', headerHtml: '근무<br>시간', cls: 'bg-slate-50 font-bold text-blue-950', fmt: st => st.hours.toLocaleString() }
       ];
-      const DEFAULT_SUMMARY_COL_KEYS = ['holWork', 'ot', 'night', 'otTotal'];
+      const DEFAULT_SUMMARY_COL_KEYS = ['ot10', 'ot', 'night', 'otTotal', 'altOff', 'otPayHours'];
 
       function getActiveSummaryColDefs() {
         const keys = Array.isArray(state.visibleSummaryCols) ? state.visibleSummaryCols : DEFAULT_SUMMARY_COL_KEYS;
         const keySet = new Set(keys);
+        keySet.add('altOff');     // 월간 합산에서 대휴는 상시 표시
+        keySet.add('otPayHours'); // 대휴 차감 후 연장수당 상시 표시
         return SUMMARY_COL_DEFS.filter(c => keySet.has(c.key));
       }
 
