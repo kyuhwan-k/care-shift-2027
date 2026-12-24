@@ -2572,14 +2572,12 @@ service cloud.firestore {
         }
         ot10 = Number(ot10.toFixed(1));
         const ot = Number((dailyOt + weeklyOt15).toFixed(1)); // 연장(1.5배) 총합
-        const compOver40Ot = Math.max(0, Number((ot - 40).toFixed(1)));
-        const compAltHours = Number((compOver40Ot * 1.5).toFixed(1)); // 40h 초과분 × 1.5배 대휴 환산시간
         const night = Number(((n + n2 + n3) * 2.3).toFixed(1));
         const otTotal = Number((ot + ot10 + night).toFixed(1));
         const altOffDisplay = formatAltOffDayHour(altOffHours);
         const otPayHours = Math.max(0, Number((otTotal - altOffDeductOt).toFixed(2)));
         const hours = Number((work * 8 + dailyOt).toFixed(1));
-        return { d, e, n, d2, e2, n2, d3, e3, n3, halfLeave, leave, altOff, altOffHours, altOffDisplay, edu, biz, off, work, holWork, ot10, ot, compAltHours, night, otTotal, otPayHours, hours };
+        return { d, e, n, d2, e2, n2, d3, e3, n3, halfLeave, leave, altOff, altOffHours, altOffDisplay, edu, biz, off, work, holWork, ot10, ot, night, otTotal, otPayHours, hours };
       }
 
       function analyzeStaffViolations(shifts, staffId) {
@@ -3642,11 +3640,11 @@ service cloud.firestore {
       }
 
       function exportCsv() {
-        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '반차', '연차', '휴무', '근무', '휴일', '연장(1.0)', '연장(1.5)', '초과대휴(h)', '야간', '연장합계', '근무시간'];
+        const headers = ['순번', '층', '성명', ...curDays().map(d => `${curMonth()}/${d.day}(${d.dow})`), 'D', 'E', 'N', 'D2', 'E2', 'N2', 'D3', 'E3', 'N3', '교육', '출장', '대휴', '반차', '연차', '휴무', '근무', '휴일', '연장(1.0)', '연장(1.5)', '야간', '연장합계', '근무시간'];
         const rows = [headers];
         for (const s of curM().staff) {
           const st = computeStaffStats(s.shifts, s.id);
-          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.halfLeave, st.leave, st.off, st.work, st.holWork, (st.ot10 || 0).toFixed(1), st.ot.toFixed(1), (st.compAltHours || 0).toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
+          rows.push([s.id, s.floor, s.name, ...s.shifts, st.d, st.e, st.n, st.d2, st.e2, st.n2, st.d3, st.e3, st.n3, st.edu, st.biz, st.altOff, st.halfLeave, st.leave, st.off, st.work, st.holWork, (st.ot10 || 0).toFixed(1), st.ot.toFixed(1), st.night.toFixed(1), st.otTotal.toFixed(1), st.hours]);
         }
         const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -5903,7 +5901,6 @@ ${clone.outerHTML}
         { key: 'holWork', label: '휴일', cls: 'bg-blue-50/70 font-bold text-blue-900', fmt: st => st.holWork },
         { key: 'ot10', label: '연장(1.0)', headerHtml: '연장<br>(1.0)', cls: 'bg-amber-50/70 font-bold text-amber-800', fmt: st => (st.ot10 || 0).toFixed(1) },
         { key: 'ot', label: '연장(1.5)', headerHtml: '연장<br>(1.5)', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.ot.toFixed(1) },
-        { key: 'compAltHours', label: '초과대휴(h)', headerHtml: '초과<br>대휴(h)', cls: 'bg-purple-50/70 font-bold text-purple-800', fmt: st => (st.compAltHours || 0).toFixed(1) },
         { key: 'night', label: '야간', cls: 'bg-slate-50 font-bold text-slate-900', fmt: st => st.night.toFixed(1) },
         { key: 'otTotal', label: '연장합계', headerHtml: '연장<br>합계', cls: 'bg-blue-50 font-bold text-blue-900', fmt: st => st.otTotal.toFixed(1) },
         { key: 'altOff', label: '대휴사용', headerHtml: '대휴<br>사용', cls: 'bg-purple-50/60 font-bold text-purple-700', fmt: st => (st.altOffHours !== undefined ? st.altOffHours : Math.round(st.altOff * 8)) },
@@ -5912,11 +5909,20 @@ ${clone.outerHTML}
       ];
       const DEFAULT_SUMMARY_COL_KEYS = ['ot10', 'ot', 'night', 'otTotal', 'altOff', 'otPayHours'];
 
+      function canViewPayrollSummaryCols() {
+        return isManager() || isPayroll();
+      }
+
       function getActiveSummaryColDefs() {
         const keys = Array.isArray(state.visibleSummaryCols) ? state.visibleSummaryCols : DEFAULT_SUMMARY_COL_KEYS;
         const keySet = new Set(keys);
-        keySet.add('altOff');     // 월간 합산에서 대휴는 상시 표시
-        keySet.add('otPayHours'); // 대휴 차감 후 연장수당 상시 표시
+        if (canViewPayrollSummaryCols()) {
+          keySet.add('altOff');     // 관리자·최고관리자·급여담당자 상시 표시
+          keySet.add('otPayHours'); // 관리자·최고관리자·급여담당자 상시 표시
+        } else {
+          keySet.delete('altOff');
+          keySet.delete('otPayHours');
+        }
         return SUMMARY_COL_DEFS.filter(c => keySet.has(c.key));
       }
 
@@ -5932,7 +5938,10 @@ ${clone.outerHTML}
         const grid = document.getElementById('summary-cols-checkbox-grid');
         if (!grid) return;
         const selSet = new Set(selectedKeys);
-        grid.innerHTML = SUMMARY_COL_DEFS.map(c => `
+        const visiblePool = canViewPayrollSummaryCols()
+          ? SUMMARY_COL_DEFS
+          : SUMMARY_COL_DEFS.filter(c => c.key !== 'altOff' && c.key !== 'otPayHours');
+        grid.innerHTML = visiblePool.map(c => `
           <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50/60 cursor-pointer text-xs font-semibold text-slate-800">
             <input type="checkbox" data-sum-col-key="${c.key}" ${selSet.has(c.key) ? 'checked' : ''} class="rounded border-slate-300 text-blue-900 focus:ring-blue-500" />
             <span>${c.label}</span>
